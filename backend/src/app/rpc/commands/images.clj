@@ -85,8 +85,13 @@
 (def ^:private coerce-result
   (sm/coercer schema:generated-image :type :validation :hint "invalid image received from the engine"))
 
+(def max-frame-chars
+  "A first or last frame as a URL or data URI; the engine takes no more."
+  11000000)
+
 (def ^:private schema:frame
   [:and ::sm/text
+   [:fn {:error/message "too large"} #(<= (count %) max-frame-chars)]
    [:fn {:error/message "must be an https URL or a data:image base64 URI"}
     #(boolean (re-matches #"(?s)https://\S+|data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+" %))]])
 
@@ -159,7 +164,7 @@
                          "x-shared-key" key
                          "x-profile-id" (str profile-id)}
                :timeout timeout
-               :body (json/encode (assoc params :request-id (str (uuid/next)))
+               :body (json/encode (update params :request-id #(or % (str (uuid/next))))
                                   :key-fn json/write-camel-key)}
               {:skip-ssrf-check? true})))
 
@@ -250,14 +255,42 @@
      :expires-at expires
      :size size}))
 
+(defn- refund-clip!
+  "Ask the engine to give back the credits of a clip that never reached
+   the user. Keyed by the request, so a repeat refunds once. Returns
+   true when the engine took it."
+  [cfg profile-id request-id credits]
+  (letfn [(attempt []
+            (try
+              (= 200 (:status (request-engine cfg profile-id "videos/refund"
+                                              {:request-id request-id :credits credits}
+                                              30000)))
+              (catch Throwable cause
+                (l/error :hint "clip refund request failed" :request-id request-id :cause cause)
+                false)))]
+    (or (attempt) (attempt))))
+
 (defn- keep-clip!
-  "Copy a clip the user has already paid for, trying the download twice."
-  [cfg profile-id {:keys [url] :as video}]
+  "Copy a clip the user has already paid for, trying the download twice.
+   When both fail the clip is lost: its credits are refunded and the
+   error says whether that worked."
+  [cfg profile-id request-id {:keys [url credits] :as video}]
   (let [clip (try
                (download-clip cfg url)
                (catch Throwable cause
                  (l/warn :hint "clip download failed, retrying" :cause cause)
-                 (download-clip cfg url)))]
+                 (try
+                   (download-clip cfg url)
+                   (catch Throwable cause
+                     (let [refunded (refund-clip! cfg profile-id request-id credits)]
+                       (when-not refunded
+                         (l/error :hint "lost a paid clip and could not refund it"
+                                  :request-id request-id :credits credits))
+                       (ex/raise :type :internal
+                                 :code :video-download-failed
+                                 :hint "the clip was made but could not be kept"
+                                 :refunded refunded
+                                 :cause cause))))))]
     (-> (dissoc video :url)
         (merge (store-clip! cfg profile-id clip)))))
 
@@ -269,9 +302,11 @@
    ::sm/params schema:generate-video-params
    ::sm/result schema:generated-video}
   [cfg {:keys [::rpc/profile-id] :as params}]
-  ;; A clip takes minutes; the engine gives Workers AI up to 5.
-  (-> (request-engine cfg profile-id "videos"
-                      (select-keys params [:prompt :duration :resolution :aspect-ratio :audio :image :last-frame-image])
-                      360000)
-      (engine-result coerce-video :video-generation-failed)
-      (->> (keep-clip! cfg profile-id))))
+  (let [request-id (str (uuid/next))]
+    ;; A clip takes minutes; the engine gives Workers AI up to 5.
+    (-> (request-engine cfg profile-id "videos"
+                        (-> (select-keys params [:prompt :duration :resolution :aspect-ratio :audio :image :last-frame-image])
+                            (assoc :request-id request-id))
+                        360000)
+        (engine-result coerce-video :video-generation-failed)
+        (->> (keep-clip! cfg profile-id request-id)))))

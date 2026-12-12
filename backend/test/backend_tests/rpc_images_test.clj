@@ -12,7 +12,8 @@
    [app.rpc.commands.images :as images]
    [app.storage :as sto]
    [backend-tests.helpers :as th]
-   [clojure.test :as t]))
+   [clojure.test :as t]
+   [cuerdas.core :as str]))
 
 (t/use-fixtures :once (t/compose-fixtures
                        (partial th/init-config [:enable-admin-console])
@@ -124,7 +125,7 @@
 (def ^:private good-video {:prompt "A lime can on marble, slow push-in" :duration 5})
 
 (defn- video!
-  [params status body & {:keys [n download] :or {n 1}}]
+  [params status body & {:keys [n download refund-status] :or {n 1 refund-status 200}}]
   (let [profile  (with-redefs [nitrate/call (constantly nil)]
                    (th/create-profile* n {:is-active true}))
         requests (atom [])
@@ -139,8 +140,14 @@
                   images/admin-console-key (constantly "shared-key")
                   http/req (fn [_ request opts]
                              (swap! requests conj (assoc request ::opts opts))
-                             (if (= :get (:method request))
+                             (cond
+                               (= :get (:method request))
                                (download)
+
+                               (str/ends-with? (str (:uri request)) "/videos/refund")
+                               {:status refund-status :body (json/encode {:refunded 1236})}
+
+                               :else
                                {:status status :body (json/encode body)}))]
       {:out (th/command! (merge {::th/type :generate-video
                                  ::rpc/profile-id (:id profile)}
@@ -195,6 +202,34 @@
     (t/is (th/success? out))
     (t/is (= 2 @tries))))
 
+(defn- refund-requests
+  [requests]
+  (filter #(str/ends-with? (str (:uri %)) "/videos/refund") requests))
+
+(t/deftest generate-video-refunds-a-clip-it-could-not-keep
+  (let [{:keys [out requests]} (video! good-video 200 clip
+                                       :download (fn [] {:status 503 :headers {} :body nil}))
+        [engine-req] requests
+        refunds (refund-requests requests)
+        sent    (json/decode (:body (first refunds)) :key-fn keyword)]
+    (t/is (= :video-download-failed (th/ex-code (:error out))))
+    (t/is (true? (:refunded (ex-data (:error out)))))
+    (t/is (= 1 (count refunds)))
+    (t/testing "the refund names the clip's own request and what it cost"
+      (t/is (= (:requestId (json/decode (:body engine-req) :key-fn keyword)) (:requestId sent)))
+      (t/is (= 1236 (:credits sent)))
+      (t/is (= "https://engine.test/api/ostrae-v2/videos/refund" (str (:uri (first refunds)))))
+      (t/is (= "shared-key" (get-in (first refunds) [:headers "x-shared-key"]))))))
+
+(t/deftest generate-video-says-when-the-refund-failed-too
+  (let [{:keys [out requests]} (video! good-video 200 clip
+                                       :refund-status 503
+                                       :download (fn [] {:status 503 :headers {} :body nil}))]
+    (t/is (= :video-download-failed (th/ex-code (:error out))))
+    (t/is (false? (:refunded (ex-data (:error out)))))
+    (t/testing "the refund is tried twice"
+      (t/is (= 2 (count (refund-requests requests)))))))
+
 (t/deftest generate-video-rejects-what-is-not-an-mp4
   (doseq [[n download] (map-indexed vector
                                     [(fn [] {:status 404 :headers {} :body nil})
@@ -221,6 +256,7 @@
                                           (assoc good-video :duration 3)
                                           (assoc good-video :resolution "4k")
                                           (assoc good-video :image "file:///etc/passwd")
+                                          (assoc good-video :image (str "https://example.test/" (apply str (repeat images/max-frame-chars "a"))))
                                           (assoc good-video :last-frame-image "https://example.test/end.jpg")])]
     (let [{:keys [out requests]} (video! params 200 clip :n (inc n))]
       (t/is (= :validation (th/ex-type (:error out))) (pr-str params))
