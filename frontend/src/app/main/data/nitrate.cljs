@@ -74,17 +74,16 @@
       (seq query-params) (assoc :query (u/map->query-string query-params))))))
 
 (defn build-admin-console-href
+  "Where an organization is administered. In Ostrae an organization is a
+  Taskclan workspace, whose people, roles and billing live in Business
+  Center, so this is its Team & access settings. Business Center opens
+  the workspace the user picks there; it takes no workspace in the URL,
+  so the organization in `_options` does not change the link."
   ([]
-   (build-admin-console-url ""))
-  ([{:keys [organization-id organization-slug]}]
-   (if (and organization-id organization-slug)
-     (let [path (dm/str "organization/"
-                        (u/percent-encode organization-slug)
-                        "/"
-                        (u/percent-encode (str organization-id))
-                        "/people/")]
-       (build-admin-console-url path))
-     (build-admin-console-url ""))))
+   (dm/str (-> (u/join cf/business-center-uri "settings")
+               (assoc :query "tab=team"))))
+  ([_options]
+   (build-admin-console-href)))
 
 (defn go-to-nitrate-ac
   ([]
@@ -92,11 +91,30 @@
   ([options]
    (st/emit! (rt/nav-raw :href (build-admin-console-href options)))))
 
-(defn go-to-nitrate-ac-create-organization
+(defn show-create-organization
+  "Opens the dialog that creates an organization. In Ostrae an
+  organization is a Taskclan workspace, made by the backend through the
+  engine, so there is no admin console to send the user to."
   [event-origin]
-  (let [href (build-admin-console-url "" {:action "create-organization"
-                                          :origin event-origin})]
-    (st/emit! (rt/nav-raw :href href))))
+  (st/emit! (modal/show :organization-form {:origin event-origin})))
+
+(defn create-organization
+  "Creates the organization `name` with the profile's default team in
+  it, then opens that team. `on-error` in the metadata gets a refusal."
+  [{:keys [name origin] :as params}]
+  (ptk/reify ::create-organization
+    ptk/WatchEvent
+    (watch [_ _ _]
+      (let [{:keys [on-error] :or {on-error rx/throw}} (meta params)]
+        (->> (rp/cmd! :create-organization {:name name})
+             (rx/mapcat (fn [{:keys [organization-id team-id]}]
+                          (rx/of (ev/event {::ev/name "create-organization"
+                                            ::ev/origin origin
+                                            :organization-id organization-id})
+                                 (modal/hide)
+                                 (dt/fetch-teams)
+                                 (dcm/go-to-dashboard-recent :team-id team-id))))
+             (rx/catch on-error))))))
 
 (defn can-send-invitations?
   [{:keys [organization profile-id team-permissions]}]

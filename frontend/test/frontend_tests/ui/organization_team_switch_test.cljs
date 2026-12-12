@@ -154,19 +154,19 @@
     (t/is (false? (dts/show-subscription-badge? {:subscription {:type "professional"}})))))
 
 (t/deftest admin-console-href-resolution-matrix
-  (t/testing "owner of the previewed organization: organization-specific href"
-    (let [organization {:id "org-a" :slug "org-a-slug" :owner-id "profile-1"}
-          profile {:id "profile-1"}]
-      (t/is (= (dnt/build-admin-console-href {:organization-id "org-a"
-                                              :organization-slug "org-a-slug"})
-               (dts/resolve-admin-console-href organization profile)))))
+  (let [business-center "https://business.taskclan.com/settings?tab=team"]
+    (t/testing "owner of the previewed organization: Business Center team settings"
+      (let [organization {:id "org-a" :slug "org-a-slug" :owner-id "profile-1"}
+            profile {:id "profile-1"}]
+        (t/is (= business-center
+                 (dts/resolve-admin-console-href organization profile)))))
 
-  (t/testing "non-owner of the previewed organization: generic href"
-    (let [organization {:id "org-a" :slug "org-a-slug" :owner-id "profile-1"}
-          profile {:id "profile-2"}]
-      (t/is (= (dnt/build-admin-console-href)
-               (dts/resolve-admin-console-href organization profile)))))
+    (t/testing "non-owner of the previewed organization: the same page"
+      (let [organization {:id "org-a" :slug "org-a-slug" :owner-id "profile-1"}
+            profile {:id "profile-2"}]
+        (t/is (= business-center
+                 (dts/resolve-admin-console-href organization profile)))))
 
-  (t/testing "no organization previewed: generic href"
-    (t/is (= (dnt/build-admin-console-href)
-             (dts/resolve-admin-console-href nil {:id "profile-1"})))))
+    (t/testing "no organization previewed: the same page"
+      (t/is (= business-center
+               (dts/resolve-admin-console-href nil {:id "profile-1"}))))))

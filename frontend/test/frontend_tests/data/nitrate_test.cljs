@@ -419,3 +419,31 @@
     (let [target (await (observe-retry-organization-sso {:authorized false
                                                          :redirect-uri "https://idp.example.com/authorize"}))]
       (t/is (= "https://idp.example.com/authorize" target)))))
+
+(t/deftest create-organization-opens-the-new-default-team
+  (let [requests (atom [])
+        event    (dnt/create-organization {:name "Studio North" :origin "test"})]
+    (with-redefs [rp/cmd! (mock/stub
+                           (fn [cmd params]
+                             (swap! requests conj [cmd params])
+                             (rx/of {:organization-id "org-1" :team-id "team-1"})))]
+      (let [emitted (atom [])]
+        (rx/sub! (ptk/watch event nil nil) #(swap! emitted conj %))
+        (t/is (= [[:create-organization {:name "Studio North"}]] @requests))
+        (t/is (= [::ev/event ::modal/hide-modal ::dt/fetch-teams]
+                 (mapv ptk/type (take 3 @emitted))))
+        (t/is (= "org-1" (:organization-id (deref (first @emitted)))))
+        (t/is (= 4 (count @emitted)))))))
+
+(t/deftest create-organization-hands-a-refusal-to-on-error
+  (let [refusal (ex-info "refused" {:type :validation
+                                    :code :organization-needs-taskclan-account})
+        seen    (atom nil)
+        event   (dnt/create-organization
+                 (with-meta {:name "Studio North" :origin "test"}
+                   {:on-error (fn [cause] (reset! seen cause) (rx/empty))}))]
+    (with-redefs [rp/cmd! (mock/stub (fn [_ _] (rx/throw refusal)))]
+      (let [emitted (atom [])]
+        (rx/sub! (ptk/watch event nil nil) #(swap! emitted conj %))
+        (t/is (= refusal @seen))
+        (t/is (empty? @emitted))))))

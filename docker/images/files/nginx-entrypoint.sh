@@ -34,6 +34,10 @@ update_flags() {
   if [ -n "$PENPOT_PUBLIC_URI" ]; then
       echo "var penpotPublicURI = \"$PENPOT_PUBLIC_URI\";" >> "$1";
   fi
+
+  if [ -n "${PENPOT_BUSINESS_CENTER_URI:-}" ]; then
+      echo "var penpotBusinessCenterURI = \"$PENPOT_BUSINESS_CENTER_URI\";" >> "$1";
+  fi
 }
 
 update_oidc_name() {

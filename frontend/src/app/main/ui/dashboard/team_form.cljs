@@ -13,6 +13,7 @@
    [app.main.data.common :as dcm]
    [app.main.data.event :as ev]
    [app.main.data.modal :as modal]
+   [app.main.data.nitrate :as dnt]
    [app.main.data.notifications :as ntf]
    [app.main.data.team :as dtm]
    [app.main.refs :as refs]
@@ -24,6 +25,7 @@
    [app.util.i18n :as i18n :refer [tr]]
    [app.util.keyboard :as kbd]
    [beicon.v2.core :as rx]
+   [cuerdas.core :as str]
    [rumext.v2 :as mf]))
 
 (def ^:private schema:team-form
@@ -145,6 +147,76 @@
                     (tr "labels.create-team"))
            :class (stl/css :accept-btn)}]]]]]]))
 
+
+(def ^:private max-organization-name-length
+  "As `max-organization-name-length` in the backend."
+  120)
+
+(def ^:private schema:organization-form
+  [:map {:title "OrganizationForm"}
+   [:name [:and ::sm/text [:fn #(<= 2 (count (str/trim %)) max-organization-name-length)]]]])
+
+(mf/defc organization-form-modal*
+  "Names a new organization: in Ostrae, a Taskclan workspace that Cloud,
+  Platform and Business Center share."
+  {::mf/register modal/components
+   ::mf/register-as :organization-form}
+  [{:keys [origin]}]
+  (let [form   (fm/use-form :schema schema:organization-form :initial {})
+        error* (mf/use-state nil)
+        error  (deref error*)
+
+        on-error
+        (mf/use-fn
+         (fn [cause]
+           (reset! error*
+                   (if (= :organization-needs-taskclan-account (-> cause ex-data :code))
+                     (tr "dashboard.create-organization.needs-taskclan-account")
+                     (tr "dashboard.create-organization.failed")))
+           (rx/empty)))
+
+        on-submit
+        (mf/use-fn
+         (mf/deps origin on-error)
+         (fn [form _]
+           (reset! error* nil)
+           (let [name (str/trim (get-in @form [:clean-data :name]))]
+             (st/emit! (dnt/create-organization
+                        (with-meta {:name name :origin origin}
+                          {:on-error on-error}))))))]
+
+    [:div {:class (stl/css :modal-overlay)}
+     [:div {:class (stl/css :modal-container)}
+      [:& fm/form {:form form
+                   :on-submit on-submit
+                   :class (stl/css :team-form)}
+       [:div {:class (stl/css :modal-header)}
+        [:h2 {:class (stl/css :modal-title)}
+         (tr "nitrate.activation-success.create-organization")]
+        [:> icon-button* {:variant "ghost"
+                          :tooltip-class (stl/css :modal-close-btn)
+                          :aria-label (tr "labels.close")
+                          :icon i/close
+                          :on-click modal/hide!}]]
+
+       [:div {:class (stl/css :modal-content)}
+        [:p {:class (stl/css :organization-info)}
+         (tr "dashboard.create-organization.info")]
+        [:& fm/input {:type "text"
+                      :auto-focus? true
+                      :class (stl/css :group-name-input)
+                      :form form
+                      :name :name
+                      :placeholder (tr "dashboard.create-organization.placeholder")
+                      :label (tr "dashboard.create-organization.label")}]
+        (when error
+          [:p {:class (stl/css :organization-error) :role "alert"} error])]
+
+       [:div {:class (stl/css :modal-footer)}
+        [:div {:class (stl/css :action-buttons)}
+         [:> fm/submit-button*
+          {:label (tr "nitrate.activation-success.create-organization")
+           :class (stl/css :accept-btn)}]]]]]]))
 
 (mf/defc no-permission-modal*
   "Generic modal for displaying permission-related messages based on error type"

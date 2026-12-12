@@ -267,7 +267,7 @@
 
         handle-go-to-cc
         (mf/use-fn
-         #(dnt/go-to-nitrate-ac-create-organization
+         #(dnt/show-create-organization
            "dashboard:first-organization-promotional-banner"))
 
         handle-open-renew-modal

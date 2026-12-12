@@ -27,7 +27,8 @@
    [app.rpc.nitrate.organization-helper :as noh]
    [app.rpc.notifications :as notifications]
    [app.util.services :as sv]
-   [buddy.core.codecs :as bc]))
+   [buddy.core.codecs :as bc]
+   [cuerdas.core :as str]))
 
 
 (defn assert-is-owner [cfg profile-id team-id]
@@ -629,6 +630,65 @@
        cfg organization-id team-id organization-member-ids-before)))
 
   nil)
+
+(def max-organization-name-length
+  "The longest organization name Nitrate takes (MAX_ORG_NAME in the
+  engine)."
+  120)
+
+(def ^:private schema:create-organization
+  [:map {:title "create-organization"}
+   [:name [:and ::sm/text [:fn {:error/message "2 to 120 characters"}
+                           #(<= 2 (count (str/trim %)) max-organization-name-length)]]]])
+
+(defn- nitrate-refusal
+  "The error a refused organization request is to the user: 409 means the
+  profile has no Taskclan account to own it."
+  [cause]
+  (case (:status (ex-data cause))
+    409 (ex/error :type :validation
+                  :code :organization-needs-taskclan-account
+                  :hint "sign in with Taskclan to create an organization"
+                  :cause cause)
+    400 (ex/error :type :validation
+                  :code :invalid-organization-name
+                  :hint "the organization name was refused"
+                  :cause cause)
+    cause))
+
+(sv/defmethod ::create-organization
+  "Creates an organization owned by the profile, with the profile's
+  default team in it. In Ostrae the organization is a Taskclan workspace,
+  the same one Cloud, Platform and Business Center show."
+  {::rpc/auth true
+   ::doc/added "2.20"
+   ::sm/params schema:create-organization
+   ::db/transaction true}
+  [cfg {:keys [::rpc/profile-id name]}]
+  (when-not (contains? cf/flags :admin-console)
+    (ex/raise :type :restriction
+              :code :organizations-not-enabled
+              :hint "organizations are not enabled on this server"))
+  (let [organization (try
+                       (nitrate/call cfg :create-organization {::rpc/profile-id profile-id
+                                                               :name (str/trim name)})
+                       (catch Exception cause
+                         (if (= :nitrate-http-error (:type (ex-data cause)))
+                           (throw (nitrate-refusal cause))
+                           (throw cause))))
+        org-id       (:id organization)
+        team         (teams/create-default-organization-team cfg profile-id org-id)
+        ;; As `teams/initialize-user-in-organization` does: this records the
+        ;; team as the owner's default one in the organization.
+        membership   (nitrate/call cfg :add-profile-to-organization {:profile-id profile-id
+                                                                     :team-id (:id team)
+                                                                     :organization-id org-id})]
+    (when-not (:is-member membership)
+      (ex/raise :type :internal
+                :code :failed-add-profile-organization-nitrate
+                :context {:profile-id profile-id :organization-id org-id}))
+    {:organization-id org-id
+     :team-id (:id team)}))
 
 (def ^:private schema:check-organization-members-params
   [:map {:title "CheckOrganizationMembersParams"}
