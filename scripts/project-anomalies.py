@@ -37,7 +37,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-REPO = "penpot/penpot"
+# Ostrae is a fork of Penpot: the board and links are taskclan/ostrae-v2.
+REPO = "taskclan/ostrae-v2"
 GH_PY = Path(__file__).resolve().parent / "gh.py"
 MAIN_PROJECT = "Main"
 COMMUNITY_LABEL = "community contribution"

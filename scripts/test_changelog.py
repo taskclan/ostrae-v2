@@ -46,7 +46,7 @@ CHANGES = """# CHANGELOG
 
 ### :rocket: Epics and highlights
 
-- Add highlights [#1](https://github.com/penpot/penpot/issues/1)
+- Add highlights [#1](https://github.com/taskclan/ostrae-v2/issues/1)
 """
 
 
@@ -141,16 +141,16 @@ class RenderBoomEntryTests(unittest.TestCase):
         self.assertEqual(
             ch.render_boom_entry(issue, "One.\n\nTwo.", [8, 9]),
             "#### Drop the flag\n\nOne.\n\nTwo.\n\n"
-            "[#7](https://github.com/penpot/penpot/issues/7)"
-            " (PR: [#8](https://github.com/penpot/penpot/pull/8),"
-            " [#9](https://github.com/penpot/penpot/pull/9))",
+            "[#7](https://github.com/taskclan/ostrae-v2/issues/7)"
+            " (PR: [#8](https://github.com/taskclan/ostrae-v2/pull/8),"
+            " [#9](https://github.com/taskclan/ostrae-v2/pull/9))",
         )
 
     def test_entry_without_a_note_keeps_the_heading(self):
         issue = {"number": 7, "title": "Drop the flag", "labels": []}
         self.assertEqual(
             ch.render_boom_entry(issue, None, []),
-            "#### Drop the flag\n\n[#7](https://github.com/penpot/penpot/issues/7)",
+            "#### Drop the flag\n\n[#7](https://github.com/taskclan/ostrae-v2/issues/7)",
         )
 
     def test_community_attribution_goes_before_the_issue_link(self):
@@ -159,8 +159,8 @@ class RenderBoomEntryTests(unittest.TestCase):
         self.assertEqual(
             entry,
             "#### Drop the flag\n\nText.\n\n(by @someone)"
-            " [#7](https://github.com/penpot/penpot/issues/7)"
-            " (PR: [#8](https://github.com/penpot/penpot/pull/8))",
+            " [#7](https://github.com/taskclan/ostrae-v2/issues/7)"
+            " (PR: [#8](https://github.com/taskclan/ostrae-v2/pull/8))",
         )
 
 
@@ -297,10 +297,10 @@ class CmdBoomTests(unittest.TestCase):
             "### :boom: Breaking changes & Deprecations\n\n"
             "#### New default\n\n"
             "Deploy the new service.\n\n"
-            "[#21](https://github.com/penpot/penpot/issues/21)"
-            " (PR: [#31](https://github.com/penpot/penpot/pull/31))\n\n"
+            "[#21](https://github.com/taskclan/ostrae-v2/issues/21)"
+            " (PR: [#31](https://github.com/taskclan/ostrae-v2/pull/31))\n\n"
             "#### No note\n\n"
-            "[#22](https://github.com/penpot/penpot/issues/22)\n"
+            "[#22](https://github.com/taskclan/ostrae-v2/issues/22)\n"
         )
         self.assertEqual(out, expected)
         self.assertIn("issue #22 has no", err)
@@ -310,7 +310,7 @@ class CmdBoomTests(unittest.TestCase):
         self.prs = [{"number": 31, "author": "someone", "state": "CLOSED"}]
         out, _ = self.run_boom()
         self.assertNotIn("pull/31", out)
-        self.assertIn("[#21](https://github.com/penpot/penpot/issues/21)", out)
+        self.assertIn("[#21](https://github.com/taskclan/ostrae-v2/issues/21)", out)
 
     def test_no_labelled_issue_clears_the_section_on_write(self):
         self.issues = [ISSUES[3]]
@@ -386,8 +386,8 @@ class CollectTests(unittest.TestCase):
             ("advisories", "--patched-version", "2.19.0"): [],
         }
         content = (
-            "## 2.19.0\n\n[#4](https://github.com/penpot/penpot/issues/4)\n\n"
-            "## 2.18.0\n\n[#1](https://github.com/penpot/penpot/issues/1)\n"
+            "## 2.19.0\n\n[#4](https://github.com/taskclan/ostrae-v2/issues/4)\n\n"
+            "## 2.18.0\n\n[#1](https://github.com/taskclan/ostrae-v2/issues/1)\n"
         )
         with tempfile.TemporaryDirectory() as tmp:
             changes = pathlib.Path(tmp) / "CHANGES.md"
@@ -421,7 +421,7 @@ class CollectTests(unittest.TestCase):
             changes.write_text(
                 content.replace(
                     "## 2.19.0\n\n",
-                    "## 2.19.0\n\n[#10](https://github.com/penpot/penpot/pull/10)\n\n",
+                    "## 2.19.0\n\n[#10](https://github.com/taskclan/ostrae-v2/pull/10)\n\n",
                 )
             )
             args.snapshot = str(snapshot_path)
@@ -491,7 +491,7 @@ class ReportTests(unittest.TestCase):
             "# CHANGELOG\n\n## 2.19.0 (Unreleased)\n\n"
             "### :boom: Breaking changes & Deprecations\n\n"
             "#### Something changed\n\n"
-            "[#1](https://github.com/penpot/penpot/issues/1)\n"
+            "[#1](https://github.com/taskclan/ostrae-v2/issues/1)\n"
         )
         with tempfile.TemporaryDirectory() as tmp:
             changes_path = pathlib.Path(tmp) / "CHANGES.md"
@@ -514,10 +514,56 @@ class ReportTests(unittest.TestCase):
         self.assertIn("issues/2", report)
         self.assertIn("**:boom: entry without breaking change label:** 1", report)
 
+    def test_inherited_penpot_highlights_keep_their_upstream_references(self):
+        # CHANGES.md carries Penpot's history: links to penpot/penpot count
+        # as references there, so only the entry without any is reported.
+        changes = (
+            "# CHANGELOG\n\n## 2.19.0 (Unreleased)\n\n"
+            "## 2.17.0\n\n### :rocket: Epics and highlights\n\n"
+            "- Upstream highlight [#5](https://github.com/penpot/penpot/issues/5)"
+            " (PR: [#6](https://github.com/penpot/penpot/pull/6))\n"
+            "- Highlight without references\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            changes_path = pathlib.Path(tmp) / "CHANGES.md"
+            output_path = pathlib.Path(tmp) / "ISSUES.md"
+            changes_path.write_text(changes)
+            args = argparse.Namespace(
+                milestone="2.19.0",
+                changes=str(changes_path),
+                output=str(output_path),
+            )
+            with patch.object(ch, "run_gh_py", return_value="[]"), \
+                    patch.object(ch, "fetch_milestone_prs", return_value=[]), \
+                    contextlib.redirect_stdout(io.StringIO()), \
+                    contextlib.redirect_stderr(io.StringIO()):
+                ch.cmd_report(args)
+            report = output_path.read_text()
+
+        self.assertIn("Highlight without references", report)
+        self.assertNotIn("Upstream highlight", report)
+
+
+class UpstreamReferenceTests(unittest.TestCase):
+    """Penpot's issue and PR numbers are not ours: they are never counted."""
+
+    SECTION = (
+        "- Ours [#1](https://github.com/taskclan/ostrae-v2/issues/1)"
+        " (PR: [#2](https://github.com/taskclan/ostrae-v2/pull/2))\n"
+        "- Upstream [#900](https://github.com/penpot/penpot/issues/900)"
+        " (PR: [#901](https://github.com/penpot/penpot/pull/901))\n"
+    )
+
+    def test_issues_count_only_this_repository(self):
+        self.assertEqual(ch.collect_changelog_issues(self.SECTION), {1})
+
+    def test_prs_count_only_this_repository(self):
+        self.assertEqual(ch.collect_changelog_prs(self.SECTION), {2})
+
 
 ADVISORY = {
     "ghsa_id": "GHSA-j4vc-cmf6-jhr7",
-    "url": "https://github.com/penpot/penpot/security/advisories/GHSA-j4vc-cmf6-jhr7",
+    "url": "https://github.com/taskclan/ostrae-v2/security/advisories/GHSA-j4vc-cmf6-jhr7",
     "summary": (
         "Missing authorization in mark-all-threads-as-read lets a user update "
         "inaccessible threads"
@@ -530,7 +576,7 @@ SECURITY_CHANGES = """# CHANGELOG
 
 ### :bug: Bugs fixed
 
-- Fix something [#1](https://github.com/penpot/penpot/issues/1)
+- Fix something [#1](https://github.com/taskclan/ostrae-v2/issues/1)
 """
 
 SECURITY_CHANGES_WITH_ROCKET = """# CHANGELOG
@@ -539,11 +585,11 @@ SECURITY_CHANGES_WITH_ROCKET = """# CHANGELOG
 
 ### :rocket: Epics and highlights
 
-- Add highlights [#1](https://github.com/penpot/penpot/issues/1)
+- Add highlights [#1](https://github.com/taskclan/ostrae-v2/issues/1)
 
 ### :bug: Bugs fixed
 
-- Fix something [#2](https://github.com/penpot/penpot/issues/2)
+- Fix something [#2](https://github.com/taskclan/ostrae-v2/issues/2)
 """
 
 SECURITY_CHANGES_WITH_BOOM = """# CHANGELOG
@@ -554,11 +600,11 @@ SECURITY_CHANGES_WITH_BOOM = """# CHANGELOG
 
 #### Old entry
 
-[#1](https://github.com/penpot/penpot/issues/1)
+[#1](https://github.com/taskclan/ostrae-v2/issues/1)
 
 ### :bug: Bugs fixed
 
-- Fix something [#2](https://github.com/penpot/penpot/issues/2)
+- Fix something [#2](https://github.com/taskclan/ostrae-v2/issues/2)
 """
 
 
@@ -592,9 +638,9 @@ class RenderSecurityEntryTests(unittest.TestCase):
             ch.render_security_entry(ADVISORY, [8, 9]),
             "- Fix missing authorization in mark-all-threads-as-read lets a user "
             "update inaccessible threads "
-            "(https://github.com/penpot/penpot/security/advisories/GHSA-j4vc-cmf6-jhr7)"
-            " (PR: [#8](https://github.com/penpot/penpot/pull/8),"
-            " [#9](https://github.com/penpot/penpot/pull/9))",
+            "(https://github.com/taskclan/ostrae-v2/security/advisories/GHSA-j4vc-cmf6-jhr7)"
+            " (PR: [#8](https://github.com/taskclan/ostrae-v2/pull/8),"
+            " [#9](https://github.com/taskclan/ostrae-v2/pull/9))",
         )
 
     def test_entry_without_prs_links_only_the_advisory(self):
@@ -606,7 +652,7 @@ class RenderSecurityEntryTests(unittest.TestCase):
         advisory = dict(ADVISORY)
         del advisory["url"]
         self.assertIn(
-            "(https://github.com/penpot/penpot/security/advisories/GHSA-j4vc-cmf6-jhr7)",
+            "(https://github.com/taskclan/ostrae-v2/security/advisories/GHSA-j4vc-cmf6-jhr7)",
             ch.render_security_entry(advisory, []),
         )
 
@@ -619,7 +665,7 @@ class FetchSecurityPrsTests(unittest.TestCase):
                 "state": "MERGED",
                 "labels": ["internal", "pr pt"],
                 "body": "Relates to [GHSA-4mmc-j8rh-74pf]"
-                "(https://github.com/penpot/penpot/security/advisories/GHSA-4mmc-j8rh-74pf)",
+                "(https://github.com/taskclan/ostrae-v2/security/advisories/GHSA-4mmc-j8rh-74pf)",
             },
             {
                 "number": 11,
@@ -657,7 +703,7 @@ class ReplaceSecuritySectionTests(unittest.TestCase):
         )
         self.assertIn(
             "### :rocket: Epics and highlights\n\n"
-            "- Add highlights [#1](https://github.com/penpot/penpot/issues/1)\n\n"
+            "- Add highlights [#1](https://github.com/taskclan/ostrae-v2/issues/1)\n\n"
             "### :lock: Security fixes\n\n"
             f"{self.ENTRY}\n\n"
             "### :bug: Bugs fixed",
@@ -669,7 +715,7 @@ class ReplaceSecuritySectionTests(unittest.TestCase):
             SECURITY_CHANGES_WITH_BOOM, "2.19.1", [self.ENTRY]
         )
         self.assertIn(
-            "#### Old entry\n\n[#1](https://github.com/penpot/penpot/issues/1)\n\n"
+            "#### Old entry\n\n[#1](https://github.com/taskclan/ostrae-v2/issues/1)\n\n"
             "### :lock: Security fixes\n\n"
             f"{self.ENTRY}\n\n"
             "### :bug: Bugs fixed",
@@ -752,7 +798,7 @@ class CmdSecurityTests(unittest.TestCase):
         out, _ = self.run_security()
         self.assertIn("### :lock: Security fixes", out)
         self.assertIn("security/advisories/GHSA-j4vc-cmf6-jhr7", out)
-        self.assertIn("(PR: [#8](https://github.com/penpot/penpot/pull/8))", out)
+        self.assertIn("(PR: [#8](https://github.com/taskclan/ostrae-v2/pull/8))", out)
         self.assertEqual(
             self.calls[0], ("advisories", "--patched-version", "2.19.1")
         )
@@ -771,7 +817,7 @@ class CmdSecurityTests(unittest.TestCase):
             _, err = self.run_security(changes=str(path), write=True)
             updated = path.read_text()
         self.assertIn("### :lock: Security fixes", updated)
-        self.assertIn("(PR: [#8](https://github.com/penpot/penpot/pull/8))", updated)
+        self.assertIn("(PR: [#8](https://github.com/taskclan/ostrae-v2/pull/8))", updated)
         self.assertIn(":lock: section updated", err)
 
     def test_no_advisories_leaves_the_file_untouched(self):
@@ -872,15 +918,15 @@ class DevOnlyBugsApplyTests(unittest.TestCase):
             ch.cmd_dev_only_bugs(args)
 
         self.assertIn(
-            "Applied `no changelog`: https://github.com/penpot/penpot/issues/1",
+            "Applied `no changelog`: https://github.com/taskclan/ostrae-v2/issues/1",
             out.getvalue(),
         )
         self.assertNotIn(
-            "Applied `no changelog`: https://github.com/penpot/penpot/issues/2",
+            "Applied `no changelog`: https://github.com/taskclan/ostrae-v2/issues/2",
             out.getvalue(),
         )
         self.assertNotIn("Candidates to confirm", out.getvalue())
-        self.assertIn("https://github.com/penpot/penpot/issues/10", out.getvalue())
+        self.assertIn("https://github.com/taskclan/ostrae-v2/issues/10", out.getvalue())
 
 
 if __name__ == "__main__":

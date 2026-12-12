@@ -1,4 +1,4 @@
-You are working on the GitHub project `penpot/penpot`, a monorepo.
+You are working on the GitHub project `taskclan/ostrae-v2` (Ostrae), a monorepo forked from `penpot/penpot`. Issues, pull requests, projects and `gh` commands target `taskclan/ostrae-v2`; `penpot/penpot` is upstream, read-only for us.
 
 # Cross-cutting guidance
 
