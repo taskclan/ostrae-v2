@@ -32,6 +32,8 @@ Prerequisites:
   - Python 3.8+
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import re
@@ -41,7 +43,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-REPO = "penpot/penpot"
+# Ostrae is a fork of Penpot. Everything fetched, edited or linked is ours;
+# CHANGES.md still holds Penpot's history, whose issue and PR numbers belong
+# to upstream and are only recognised where an entry's references are checked.
+REPO = "taskclan/ostrae-v2"
+UPSTREAM_REPO = "penpot/penpot"
+_OURS = re.escape(REPO)
+_ANY_REPO = f"(?:{_OURS}|{re.escape(UPSTREAM_REPO)})"
 GH_PY = Path(__file__).resolve().parent / "gh.py"
 
 BOOM_HEADING = "### :boom: Breaking changes & Deprecations"
@@ -149,7 +157,7 @@ def collect_changelog_prs(section: str) -> set[int]:
     """Collect all PR numbers referenced in a changelog section."""
     numbers = set()
     for num in re.findall(
-        r"\[#(\d+)\]\(https://github\.com/penpot/penpot/pull/\d+\)", section
+        rf"\[#(\d+)\]\(https://github\.com/{_OURS}/pull/\d+\)", section
     ):
         numbers.add(int(num))
     for num in re.findall(r"PR:\[(\d+)\]", section):
@@ -161,7 +169,7 @@ def collect_changelog_issues(section: str) -> set[int]:
     """Collect all issue numbers referenced in a changelog section."""
     numbers = set()
     for num in re.findall(
-        r"\[#(\d+)\]\(https://github\.com/penpot/penpot/issues/\d+\)", section
+        rf"\[#(\d+)\]\(https://github\.com/{_OURS}/issues/\d+\)", section
     ):
         numbers.add(int(num))
     for num in re.findall(r"\[Github #(\d+)\]", section):
@@ -1091,11 +1099,11 @@ def cmd_report(args: argparse.Namespace) -> None:
     # Type D: :rocket: entries without issue AND PR references.
     anomalies_d = []
     issue_ref_re = re.compile(
-        r"\[#\d+\]\(https://github\.com/penpot/penpot/issues/\d+\)"
+        rf"\[#\d+\]\(https://github\.com/{_ANY_REPO}/issues/\d+\)"
     )
     pr_ref_re = re.compile(
-        r"\(PR:\s*\[#\d+\]\(https://github\.com/penpot/penpot/pull/\d+\)"
-        r"(\s*,\s*\[#\d+\]\(https://github\.com/penpot/penpot/pull/\d+\))*\)"
+        rf"\(PR:\s*\[#\d+\]\(https://github\.com/{_ANY_REPO}/pull/\d+\)"
+        rf"(\s*,\s*\[#\d+\]\(https://github\.com/{_ANY_REPO}/pull/\d+\))*\)"
     )
     for vs in version_sections:
         m = re.match(r"^## (\d+\.\d+\.\d+)(.*)", vs)

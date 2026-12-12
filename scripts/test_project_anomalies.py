@@ -270,8 +270,8 @@ class RenderTests(unittest.TestCase):
             [pr(11, closing_issues=[1])],
         )
         report = pa.render_report(M, out, 1, 0, 1, 1)
-        self.assertIn("[#1](https://github.com/penpot/penpot/issues/1)", report)
-        self.assertIn("[#11](https://github.com/penpot/penpot/pull/11)", report)
+        self.assertIn("[#1](https://github.com/taskclan/ostrae-v2/issues/1)", report)
+        self.assertIn("[#11](https://github.com/taskclan/ostrae-v2/pull/11)", report)
 
 
 if __name__ == "__main__":

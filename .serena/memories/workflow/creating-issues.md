@@ -1,6 +1,6 @@
 # Creating Issues
 
-Create or edit issues only when authorized. Follow `AGENTS.md` and use authenticated `gh` for `penpot/penpot`.
+Create or edit issues only when authorized. Follow `AGENTS.md` and use authenticated `gh` for `taskclan/ostrae-v2`.
 
 ## Title Derivation
 
@@ -29,12 +29,12 @@ Create or edit issues only when authorized. Follow `AGENTS.md` and use authentic
 
 1. After authorization, run `python3 scripts/gh.py create-issue --type <type> --title "<title>" --body-file <private-file>` with any intended labels. The helper adds the issue to `Main` and assigns its type. See `mem:scripts/gh` for CLI discovery.
 2. Record the returned number and URL. If the command fails or the result is ambiguous, check whether the issue already exists before retrying. Use the number or URL from the error if present; otherwise search recent issues by the derived title and body. If creation succeeded but type assignment did not, use `ISSUE_TYPE_IDS`, `GQL_ISSUE_NODE_ID_QUERY` and `GQL_UPDATE_ISSUE_TYPE` in `scripts/gh.py` to assign the type to that existing issue. Never create a second one to repair type or linkage.
-3. Apply any separate, authorized edits using the existing number. Verify the title, labels, milestone and `Main` membership with `gh issue view <NUMBER> --repo penpot/penpot --json title,labels,milestone,projectItems`; verify Issue Type on the issue or via GraphQL `repository.issue.issueType.name`. Return the verified URL and disclose any incomplete follow-up.
+3. Apply any separate, authorized edits using the existing number. Verify the title, labels, milestone and `Main` membership with `gh issue view <NUMBER> --repo taskclan/ostrae-v2 --json title,labels,milestone,projectItems`; verify Issue Type on the issue or via GraphQL `repository.issue.issueType.name`. Return the verified URL and disclose any incomplete follow-up.
 
 ## Adding an Issue as a Sub-issue
 
-- Create and verify it first. Read its REST database `id` (not the issue number or GraphQL node ID) with `gh api repos/penpot/penpot/issues/<NUMBER> --jq .id`.
-- Add it to the umbrella issue with `gh api --method POST repos/penpot/penpot/issues/<PARENT>/sub_issues -F sub_issue_id=<DATABASE_ID>`. Use typed `-F`, not `-f`, which sends a string. An issue has one parent; verify both the child's `/parent` and the parent's `/sub_issues`.
+- Create and verify it first. Read its REST database `id` (not the issue number or GraphQL node ID) with `gh api repos/taskclan/ostrae-v2/issues/<NUMBER> --jq .id`.
+- Add it to the umbrella issue with `gh api --method POST repos/taskclan/ostrae-v2/issues/<PARENT>/sub_issues -F sub_issue_id=<DATABASE_ID>`. Use typed `-F`, not `-f`, which sends a string. An issue has one parent; verify both the child's `/parent` and the parent's `/sub_issues`.
 
 ## Creating Issues from PRs
 

@@ -38,7 +38,7 @@ gh = load_gh()
 
 class CreateIssueTests(unittest.TestCase):
     def setUp(self):
-        self.url = "https://github.com/penpot/penpot/issues/13202"
+        self.url = "https://github.com/taskclan/ostrae-v2/issues/13202"
         self.create_response = self.url + "\n"
         self.node_response = {"repository": {"issue": {"id": "issue-node-id"}}}
         self.mutation_response = {
@@ -68,7 +68,7 @@ class CreateIssueTests(unittest.TestCase):
             run_command.call_args.args[0],
             [
                 "gh", "issue", "create",
-                "--repo", "penpot/penpot",
+                "--repo", "taskclan/ostrae-v2",
                 "--title", "A title",
                 "--project", "Main",
                 "--body-file", "/tmp/body.md",
@@ -79,7 +79,7 @@ class CreateIssueTests(unittest.TestCase):
             run_graphql.call_args_list[1].args[1],
             {
                 "issueId": "issue-node-id",
-                "issueTypeId": "IT_kwDOAcyBPM4AX5NY",
+                "issueTypeId": "IT_kwDOB66FTc4BIwqE",
             },
         )
 
@@ -96,7 +96,7 @@ class CreateIssueTests(unittest.TestCase):
 
         self.assertIn("breaking change", run_command.call_args.args[0])
         self.assertIn(
-            "IT_kwDOAcyBPM4AX5Nb",
+            "IT_kwDOB66FTc4BIwqH",
             run_graphql.call_args_list[1].args[1].values(),
         )
 
@@ -111,7 +111,7 @@ class CreateIssueTests(unittest.TestCase):
         self.assertEqual(result["issue_type"], "task")
         self.assertEqual(
             run_graphql.call_args_list[1].args[1]["issueTypeId"],
-            "IT_kwDOAcyBPM4AX5NY",
+            "IT_kwDOB66FTc4BIwqE",
         )
 
     @patch.object(gh, "run_gh_command")
@@ -286,7 +286,7 @@ class CreatePrBaseDetectionTests(unittest.TestCase):
 
 class CreatePrTests(unittest.TestCase):
     def setUp(self):
-        self.url = "https://github.com/penpot/penpot/pull/13204"
+        self.url = "https://github.com/taskclan/ostrae-v2/pull/13204"
         self.create_response = self.url + "\n"
 
     def args(self, **overrides):
@@ -328,7 +328,7 @@ class CreatePrTests(unittest.TestCase):
         })
         self.assertEqual(run_command.call_args.args[0], [
             "gh", "pr", "create",
-            "--repo", "penpot/penpot",
+            "--repo", "taskclan/ostrae-v2",
             "--base", "staging",
             "--head", "issue-13202",
             "--title", "A title",
@@ -633,7 +633,7 @@ class AdvisoriesTests(unittest.TestCase):
             "severity": "medium",
             "state": "draft",
             "summary": "Something",
-            "html_url": f"https://github.com/penpot/penpot/security/advisories/{ghsa}",
+            "html_url": f"https://github.com/taskclan/ostrae-v2/security/advisories/{ghsa}",
             "vulnerabilities": [
                 {
                     "package": {"name": "penpot"},
@@ -698,7 +698,7 @@ class AdvisoriesTests(unittest.TestCase):
         self.assertNotIn("vulnerabilities", results[0])
         self.assertEqual(
             results[0]["url"],
-            "https://github.com/penpot/penpot/security/advisories/GHSA-j4vc-cmf6-jhr7",
+            "https://github.com/taskclan/ostrae-v2/security/advisories/GHSA-j4vc-cmf6-jhr7",
         )
 
 

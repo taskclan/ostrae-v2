@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-gh.py — Multi-purpose CLI helper for penpot/penpot GitHub operations.
+gh.py — Multi-purpose CLI helper for taskclan/ostrae-v2 GitHub operations.
 
 Uses GitHub GraphQL and REST APIs via the authenticated ``gh`` CLI.
 
@@ -46,6 +46,8 @@ Prerequisites:
   - Python 3.8+
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import re
@@ -55,9 +57,11 @@ import time
 from typing import Any
 
 
-REPO = "penpot/penpot"
-OWNER = "penpot"
-REPO_NAME = "penpot"
+# Ostrae is a fork of Penpot: every call targets the fork, never upstream
+# penpot/penpot.
+REPO = "taskclan/ostrae-v2"
+OWNER = "taskclan"
+REPO_NAME = "ostrae-v2"
 
 # Transient gateway timeouts from the GitHub API are retried, nothing else.
 GH_RETRIES = 3
@@ -153,16 +157,13 @@ def run_git(*args: str) -> str:
 #  Subcommand: create-issue
 # ─────────────────────────────────────────────
 
-# Issue Type node IDs in penpot/penpot. ``gh issue create`` cannot set the
-# Issue Type, so it is assigned with a follow-up GraphQL mutation.
+# Issue Type node IDs of the taskclan organization, which defines only these
+# three. ``gh issue create`` cannot set the Issue Type, so it is assigned
+# with a follow-up GraphQL mutation.
 ISSUE_TYPE_IDS = {
-    "bug": "IT_kwDOAcyBPM4AX5Nb",
-    "enhancement": "IT_kwDOAcyBPM4B_IQN",
-    "feature": "IT_kwDOAcyBPM4AX5Nf",
-    "task": "IT_kwDOAcyBPM4AX5NY",
-    "question": "IT_kwDOAcyBPM4B_IQj",
-    "docs": "IT_kwDOAcyBPM4B_IQz",
-    "epic": "IT_kwDOAcyBPM4CEMzF",
+    "bug": "IT_kwDOB66FTc4BIwqH",
+    "feature": "IT_kwDOB66FTc4BIwqJ",
+    "task": "IT_kwDOB66FTc4BIwqE",
 }
 
 ISSUE_URL_RE = re.compile(r"/issues/(\d+)")
@@ -1378,7 +1379,7 @@ def cmd_advisories(args: argparse.Namespace) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Multi-purpose CLI helper for penpot/penpot GitHub operations"
+        description="Multi-purpose CLI helper for taskclan/ostrae-v2 GitHub operations"
     )
     sub = parser.add_subparsers(dest="command", required=True, title="subcommands")
 
