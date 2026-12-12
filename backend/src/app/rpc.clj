@@ -440,6 +440,7 @@
           'app.rpc.commands.files-update
           'app.rpc.commands.files-snapshot
           'app.rpc.commands.files-thumbnails
+          'app.rpc.commands.images
           'app.rpc.commands.jobs
           'app.rpc.commands.ldap
           'app.rpc.commands.management
