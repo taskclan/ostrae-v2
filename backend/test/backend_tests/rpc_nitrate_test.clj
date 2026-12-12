@@ -2026,3 +2026,85 @@
                               :activation-code "invalid-code"})]
         (t/is (not (th/success? out)))
         (t/is (th/ex-of-code? (:error out) :invalid-activation-code))))))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; create-organization
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defn- create-organization-mock
+  "nitrate/call answering a new organization `organization-id`, or
+  raising `refusal` for it. Keeps each call in `calls`."
+  [calls organization-id & {:keys [refusal]}]
+  (fn [_cfg method params]
+    (swap! calls conj [method params])
+    (case method
+      :create-organization          (if refusal
+                                      (throw refusal)
+                                      {:id organization-id :name (:name params)})
+      :set-team-organization        {:id (:team-id params)}
+      :add-profile-to-organization  {:is-member true
+                                     :organization-id organization-id
+                                     :default-team-id (:team-id params)}
+      nil)))
+
+(t/deftest create-organization-makes-it-with-the-owners-default-team
+  (let [profile         (th/create-profile* 1 {:is-active true})
+        organization-id (uuid/random)
+        calls           (atom [])]
+    (binding [cf/flags (conj cf/flags :admin-console)]
+      (with-redefs [nitrate/call (create-organization-mock calls organization-id)]
+        (let [out     (th/command! {::th/type :create-organization
+                                    ::rpc/profile-id (:id profile)
+                                    :name "  Studio North "})
+              team-id (-> out :result :team-id)
+              team    (th/db-get :team {:id team-id})
+              ;; Leave out the lookups adding a profile to a team makes.
+              writes  (remove #(= :get-organization-membership-by-team (first %)) @calls)]
+          (t/is (th/success? out))
+          (t/is (= organization-id (-> out :result :organization-id)))
+          (t/is (true? (:is-default team)))
+          (t/is (some? (th/db-get :team-profile-rel {:team-id team-id
+                                                     :profile-id (:id profile)
+                                                     :is-owner true})))
+          (t/is (= [:create-organization :set-team-organization :add-profile-to-organization]
+                   (map first writes)))
+          (t/is (= "Studio North" (-> writes first second :name)))
+          (t/is (= {:organization-id organization-id :is-default true}
+                   (-> writes second second (select-keys [:organization-id :is-default]))))
+          (t/is (= {:profile-id (:id profile) :team-id team-id :organization-id organization-id}
+                   (-> writes last second))))))))
+
+(t/deftest create-organization-needs-a-taskclan-account
+  (let [profile (th/create-profile* 1 {:is-active true})
+        calls   (atom [])
+        refusal (ex/error :type :nitrate-http-error :status 409 :hint "refused")]
+    (binding [cf/flags (conj cf/flags :admin-console)]
+      (with-redefs [nitrate/call (create-organization-mock calls (uuid/random) :refusal refusal)]
+        (let [teams-before (count (th/db-query :team-profile-rel {:profile-id (:id profile)}))
+              out          (th/command! {::th/type :create-organization
+                                         ::rpc/profile-id (:id profile)
+                                         :name "Studio North"})]
+          (t/is (th/ex-of-type? (:error out) :validation))
+          (t/is (th/ex-of-code? (:error out) :organization-needs-taskclan-account))
+          (t/is (= [:create-organization] (map first @calls)))
+          (t/is (= teams-before (count (th/db-query :team-profile-rel {:profile-id (:id profile)})))))))))
+
+(t/deftest create-organization-refuses-a-short-name
+  (let [profile (th/create-profile* 1 {:is-active true})
+        calls   (atom [])]
+    (binding [cf/flags (conj cf/flags :admin-console)]
+      (with-redefs [nitrate/call (create-organization-mock calls (uuid/random))]
+        (let [out (th/command! {::th/type :create-organization
+                                ::rpc/profile-id (:id profile)
+                                :name " x "})]
+          (t/is (th/ex-of-type? (:error out) :validation))
+          (t/is (empty? @calls)))))))
+
+(t/deftest create-organization-needs-organizations-enabled
+  (let [profile (th/create-profile* 1 {:is-active true})]
+    (binding [cf/flags (disj cf/flags :admin-console)]
+      (let [out (th/command! {::th/type :create-organization
+                              ::rpc/profile-id (:id profile)
+                              :name "Studio North"})]
+        (t/is (th/ex-of-type? (:error out) :restriction))
+        (t/is (th/ex-of-code? (:error out) :organizations-not-enabled))))))

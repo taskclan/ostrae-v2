@@ -544,7 +544,7 @@
          (fn []
            (reset! show-menu* false)
            (if (and (not= subscription-type "unlimited") is-valid-license?)
-             (dnt/go-to-nitrate-ac-create-organization
+             (dnt/show-create-organization
               "dashboard:organization-switcher")
              (st/emit!
               (ev/event

@@ -347,6 +347,24 @@
                        "cleanup-after-deletion")
                       nil params))
 
+(defn- create-organization-api
+  "Asks Nitrate for a new organization owned by the acting profile. One
+  attempt only: a create retried after a lost answer could make a second
+  organization. Raises :nitrate-http-error, with the status, when Nitrate
+  refuses it."
+  [cfg {:keys [name] :as params}]
+  (let [uri        (generate-nitrate-uri "api/organizations")
+        shared-key (-> cfg ::setup/shared-keys :admin-console)
+        send       (request-builder cfg :post uri shared-key (::rpc/profile-id params) {:name name})
+        request    (with-validate (fn []
+                                    (try
+                                      (send)
+                                      (catch Exception cause
+                                        (l/error :hint "couldn't send the nitrate request" :uri uri :cause cause)
+                                        nil)))
+                     uri cto/schema:organization :throw-on-error? true)]
+    (request)))
+
 (defn- set-team-organization-api
   [cfg {:keys [organization-id team-id is-default] :as params}]
   (let [params (assoc params :request-params {:team-id team-id
@@ -553,6 +571,7 @@
     {:get-team-organization               (partial get-team-organization-api cfg)
      :get-teams-organizations             (partial get-teams-organizations-api cfg)
      :set-team-organization               (partial set-team-organization-api cfg)
+     :create-organization                 (partial create-organization-api cfg)
      :get-organization-membership         (partial get-organization-membership-api cfg)
      :get-organization-membership-by-team (partial get-organization-membership-by-team-api cfg)
      :get-organization-summary            (partial get-organization-summary-api cfg)

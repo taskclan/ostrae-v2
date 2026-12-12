@@ -6,8 +6,12 @@
 
 (ns backend-tests.nitrate-test
   (:require
+   [app.common.json :as json]
    [app.config :as cf]
+   [app.http.client :as http]
    [app.nitrate]
+   [app.rpc :as-alias rpc]
+   [app.setup :as-alias setup]
    [clojure.test :as t]))
 
 (def ^:private generate-nitrate-uri
@@ -41,3 +45,48 @@
               "http://ac.example/admin-console/api/teams/team-id/sso"]]]
       (t/testing label
         (t/is (= expected (apply generate-nitrate-uri segments)))))))
+
+(def ^:private create-organization-api
+  (ns-resolve 'app.nitrate 'create-organization-api))
+
+(defn- create-organization
+  "Calls `create-organization-api` with Nitrate answering as `answer`
+  does; the result or exception, and the requests sent."
+  [answer]
+  (let [sent (atom [])]
+    (binding [cf/config (assoc cf/config :admin-console-uri "http://ac.example/admin-console")]
+      (with-redefs [http/req (fn [_ request _]
+                               (swap! sent conj request)
+                               (answer))]
+        {:result (try
+                   (create-organization-api {::setup/shared-keys {:admin-console "key"}}
+                                            {::rpc/profile-id #uuid "c0000000-0000-4000-8000-000000000001"
+                                             :name "Studio North"})
+                   (catch Exception cause cause))
+         :sent @sent}))))
+
+(t/deftest create-organization-sends-the-name-for-the-acting-profile
+  (let [org {:id "a0000000-0000-4000-8000-00000000000a"
+             :name "Studio North"
+             :slug "studio-north"
+             :ownerId "c0000000-0000-4000-8000-000000000001"
+             :avatarBgUrl "http://localhost:3449/x.png"}
+        {:keys [result sent]} (create-organization
+                               (constantly {:status 200 :body (json/encode org)}))
+        request (first sent)]
+    (t/is (= #uuid "a0000000-0000-4000-8000-00000000000a" (:id result)))
+    (t/is (= "http://ac.example/admin-console/api/organizations" (:uri request)))
+    (t/is (= "c0000000-0000-4000-8000-000000000001" (get-in request [:headers "x-profile-id"])))
+    (t/is (= {:name "Studio North"} (json/decode (:body request) :key-fn keyword)))))
+
+(t/deftest create-organization-is-sent-once
+  (t/testing "a refusal raises with its status"
+    (let [{:keys [result sent]} (create-organization (constantly {:status 409 :body "{}"}))]
+      (t/is (= 1 (count sent)))
+      (t/is (= {:type :nitrate-http-error :status 409}
+               (select-keys (ex-data result) [:type :status])))))
+  (t/testing "a lost connection is not sent again"
+    (let [{:keys [result sent]} (create-organization
+                                 #(throw (java.net.ConnectException. "refused")))]
+      (t/is (= 1 (count sent)))
+      (t/is (= :nitrate-unavailable (:type (ex-data result)))))))

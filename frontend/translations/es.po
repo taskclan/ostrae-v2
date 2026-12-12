@@ -386,6 +386,26 @@ msgstr "Crear nueva organización"
 msgid "dashboard.create-new-team"
 msgstr "Crear nuevo equipo"
 
+#: src/app/main/ui/dashboard/team_form.cljs
+msgid "dashboard.create-organization.failed"
+msgstr "No se pudo crear la organización. Inténtalo de nuevo."
+
+#: src/app/main/ui/dashboard/team_form.cljs
+msgid "dashboard.create-organization.info"
+msgstr "Una organización es un espacio de trabajo de Taskclan. Sus miembros y su facturación son los mismos en Ostrae, Taskclan Cloud y el Business Center."
+
+#: src/app/main/ui/dashboard/team_form.cljs
+msgid "dashboard.create-organization.label"
+msgstr "Nombre de la organización"
+
+#: src/app/main/ui/dashboard/team_form.cljs
+msgid "dashboard.create-organization.needs-taskclan-account"
+msgstr "Inicia sesión con Taskclan para crear una organización."
+
+#: src/app/main/ui/dashboard/team_form.cljs
+msgid "dashboard.create-organization.placeholder"
+msgstr "Ej. Estudio Norte"
+
 #: src/app/main/ui/dashboard/team_form.cljs:122
 msgid "dashboard.create-team-in-organization"
 msgstr "Crea un nuevo equipo en %s"
