@@ -74,17 +74,16 @@
       (seq query-params) (assoc :query (u/map->query-string query-params))))))
 
 (defn build-admin-console-href
+  "Where an organization is administered. In Ostrae an organization is a
+  Taskclan workspace, whose people, roles and billing live in Business
+  Center, so this is its Team & access settings. Business Center opens
+  the workspace the user picks there; it takes no workspace in the URL,
+  so the organization in `_options` does not change the link."
   ([]
-   (build-admin-console-url ""))
-  ([{:keys [organization-id organization-slug]}]
-   (if (and organization-id organization-slug)
-     (let [path (dm/str "organization/"
-                        (u/percent-encode organization-slug)
-                        "/"
-                        (u/percent-encode (str organization-id))
-                        "/people/")]
-       (build-admin-console-url path))
-     (build-admin-console-url ""))))
+   (dm/str (-> (u/join cf/business-center-uri "settings")
+               (assoc :query "tab=team"))))
+  ([_options]
+   (build-admin-console-href)))
 
 (defn go-to-nitrate-ac
   ([]

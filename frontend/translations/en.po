@@ -683,7 +683,7 @@ msgstr ""
 
 #: src/app/main/ui/dashboard/organization_team_switch.cljs:305
 msgid "dashboard.go-to-admin-console"
-msgstr "Go to Admin Console"
+msgstr "Manage in Business Center"
 
 #: src/app/main/ui/dashboard/grid.cljs:253
 msgid "dashboard.grid.last-modified-at"
@@ -6013,7 +6013,7 @@ msgstr "Add a payment method to continue after your trial"
 
 #: src/app/main/ui/settings/subscription.cljs:642
 msgid "subscription.settings.admin-console"
-msgstr "Admin Console"
+msgstr "Business Center"
 
 #: src/app/main/ui/settings/subscription.cljs:670, src/app/main/ui/settings/subscription.cljs:768
 msgid "subscription.settings.benefits.all-professional-benefits"
