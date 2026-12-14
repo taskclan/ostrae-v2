@@ -33,17 +33,27 @@ WORKDIR /home/penpot/penpot
 # common/target/classes; every Clojure build reads them from there.
 RUN set -ex; cd common; clojure -T:build compile
 
+# Each step deletes what it downloaded and compiled before its layer is saved.
+# Taskclan Cloud's runner has ~14 GB of disk for the devenv image (7 GB), these
+# layers and the final image together; without this the frontend step alone
+# leaves ~2 GB (Rust target, node_modules, shadow-cljs cache) and the build
+# runs out of space.
 RUN set -ex; cd frontend; ./scripts/build "$OSTRAE_VERSION"; \
-    mv target/dist /home/penpot/dist-frontend
+    mv target/dist /home/penpot/dist-frontend; \
+    cd ..; rm -rf frontend/node_modules frontend/.shadow-cljs frontend/target \
+      render-wasm/target mcp/node_modules mcp/packages/*/node_modules node_modules \
+      /root/.cache /root/.npm /root/.local/share/pnpm /opt/cargo/registry/cache
 
 RUN set -ex; cd backend; ./scripts/build "$OSTRAE_VERSION"; \
-    mv target/dist /home/penpot/dist-backend
+    mv target/dist /home/penpot/dist-backend; rm -rf target /root/.cache
 
 RUN set -ex; cd exporter; ./scripts/build "$OSTRAE_VERSION"; \
-    mv target /home/penpot/dist-exporter
+    mv target /home/penpot/dist-exporter; \
+    rm -rf node_modules /root/.cache /root/.npm /root/.local/share/pnpm
 
 RUN set -ex; cd mcp; ./scripts/build; \
-    mv dist /home/penpot/dist-mcp
+    mv dist /home/penpot/dist-mcp; \
+    rm -rf node_modules packages/*/node_modules /root/.cache /root/.npm /root/.local/share/pnpm
 
 # A JRE with the modules the backend uses (same list as Dockerfile.backend).
 RUN /opt/jdk/bin/jlink \
