@@ -1,0 +1,106 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+//
+// Copyright (c) KALEIDOS SUBSIDIARY SL
+
+@use "refactor/common-refactor.scss" as deprecated;
+@use "ds/_utils.scss" as *;
+@use "ds/_borders.scss" as *;
+@use "ds/spacing.scss" as *;
+@use "ds/z-index.scss" as *;
+
+.modal-overlay {
+  @extend %modal-overlay-base;
+
+  z-index: var(--z-index-notifications);
+}
+
+// Wider than the usual dialog: it is a gallery.
+.modal-container {
+  @extend %modal-container-base;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-l);
+  inline-size: min(px2rem(880), calc(100vw - #{px2rem(64)}));
+  max-inline-size: none;
+  max-block-size: calc(100vh - #{px2rem(96)});
+}
+
+.modal-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-xs);
+  padding-inline-end: var(--sp-xxxl);
+}
+
+.modal-title {
+  color: var(--color-foreground-primary);
+}
+
+.modal-subtitle,
+.hint {
+  color: var(--color-foreground-secondary);
+}
+
+.modal-close {
+  position: absolute;
+  inset-block-start: var(--sp-l);
+  inset-inline-end: var(--sp-l);
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-xs);
+}
+
+.category {
+  padding: var(--sp-xs) var(--sp-m);
+  border: none;
+  border-radius: $br-8;
+  background-color: transparent;
+  color: var(--color-foreground-secondary);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-background-tertiary);
+    color: var(--color-foreground-primary);
+  }
+
+  &:focus-visible {
+    outline: $b-1 solid var(--color-accent-primary);
+  }
+}
+
+.category-active,
+.category-active:hover {
+  background-color: var(--color-background-quaternary);
+  color: var(--color-foreground-primary);
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-m);
+  min-block-size: 0;
+  overflow-y: auto;
+}
+
+.section-title {
+  color: var(--title-foreground-color);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(px2rem(180), 1fr));
+  gap: var(--sp-m);
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-m);
+}
