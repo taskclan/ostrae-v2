@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# Runs Ostrae v2's four processes in one container (see the root Dockerfile):
+#
+#   nginx     :8080  the frontend, and the only public port
+#   backend   :6060
+#   exporter  :6061
+#   mcp       :4401 (HTTP) and :4402 (plugin websocket)
+#
+# They talk over localhost. If any of them exits, the container exits, so the
+# platform restarts the whole thing rather than running half an app.
+set -euo pipefail
+
+: "${PENPOT_PUBLIC_URI:?PENPOT_PUBLIC_URI is required}"
+
+# `tsk db:create` hands the app DATABASE_URL (postgresql://user:pass@host/db)
+# and REDIS_URL. The backend wants a JDBC-style URI with the credentials
+# apart, so split them unless PENPOT_DATABASE_URI is set explicitly.
+if [[ -z "${PENPOT_DATABASE_URI:-}" && -n "${DATABASE_URL:-}" ]]; then
+  eval "$(python3 - <<'PY'
+import os, shlex
+from urllib.parse import urlsplit, unquote
+u = urlsplit(os.environ["DATABASE_URL"])
+host = u.hostname + (f":{u.port}" if u.port else "")
+query = u.query or "sslmode=require"
+print("export PENPOT_DATABASE_URI=" + shlex.quote(f"postgresql://{host}{u.path}?{query}"))
+print("export PENPOT_DATABASE_USERNAME=" + shlex.quote(unquote(u.username or "")))
+print("export PENPOT_DATABASE_PASSWORD=" + shlex.quote(unquote(u.password or "")))
+PY
+)"
+fi
+if [[ -z "${PENPOT_REDIS_URI:-}" && -n "${REDIS_URL:-}" ]]; then
+  export PENPOT_REDIS_URI="$REDIS_URL"
+fi
+
+export PENPOT_BACKEND_URI=http://127.0.0.1:6060
+export PENPOT_EXPORTER_URI=http://127.0.0.1:6061
+export PENPOT_MCP_URI=http://127.0.0.1:4401
+export PENPOT_MCP_URI_WS=http://127.0.0.1:4402
+export PENPOT_INTERNAL_URI=http://127.0.0.1:8080
+export PENPOT_DISABLE_IPV6_LISTEN=${PENPOT_DISABLE_IPV6_LISTEN:-true}
+
+# The exporter and MCP read the same Redis as the backend.
+export PENPOT_MCP_REDIS_URI=${PENPOT_MCP_REDIS_URI:-${PENPOT_REDIS_URI:-}}
+export PENPOT_MCP_BACKEND_URI=${PENPOT_MCP_BACKEND_URI:-$PENPOT_BACKEND_URI/}
+export PENPOT_MCP_SERVER_HOST=127.0.0.1
+
+# The backend and the browser get different flags: the backend needs
+# admin-console (the engine's Nitrate API), the browser must not reach it
+# through nginx. PENPOT_FRONTEND_FLAGS defaults to the backend's flags.
+BACKEND_FLAGS=${PENPOT_FLAGS:-}
+FRONTEND_FLAGS=${PENPOT_FRONTEND_FLAGS:-$BACKEND_FLAGS}
+
+pids=()
+
+(cd /opt/penpot/backend && exec ./run.sh) &
+pids+=($!)
+
+(cd /opt/penpot/exporter && exec node app.js) &
+pids+=($!)
+
+(cd /opt/penpot/mcp && exec node index.js --multi-user) &
+pids+=($!)
+
+# Penpot's nginx entrypoint renders the config from the templates, then runs
+# its arguments. The admin-console location would proxy the engine's Nitrate
+# API to the internet; the engine is called by the backend only.
+(
+  export PENPOT_FLAGS="$FRONTEND_FLAGS"
+  exec bash /opt/penpot/nginx-entrypoint.sh bash -c \
+    'rm -f /etc/nginx/overrides/server.d/admin-console-locations.conf; exec nginx -g "daemon off;"'
+) &
+pids+=($!)
+
+trap 'kill -TERM "${pids[@]}" 2>/dev/null || true' TERM INT
+
+# Wait for the first process to stop, then take the rest down with it.
+set +e
+wait -n "${pids[@]}"
+status=$?
+echo "ostrae: a process exited (status $status); stopping the container" >&2
+kill -TERM "${pids[@]}" 2>/dev/null
+wait
+exit "$status"

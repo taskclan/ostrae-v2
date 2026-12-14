@@ -1,0 +1,18 @@
+# Context for the root Dockerfile (Ostrae v2 on Taskclan Cloud). The build
+# runs every module's own build script, so only sources are needed.
+.git
+**/node_modules
+**/.cpcache
+**/.shadow-cljs
+**/target
+bundles
+experiments
+docs
+frontend/resources/public
+frontend/packages/video/.vitest
+render-wasm/target
+backend/builtin-templates
+**/.env
+**/.env.*
+!**/.env.example
+**/*.key
