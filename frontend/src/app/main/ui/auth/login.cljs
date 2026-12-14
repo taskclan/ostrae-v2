@@ -25,6 +25,7 @@
    [app.util.i18n :refer [tr]]
    [app.util.storage :as s]
    [beicon.v2.core :as rx]
+   [cuerdas.core :as str]
    [rumext.v2 :as mf]))
 
 (def ^:const show-sso-login-buttons?
@@ -106,6 +107,18 @@
               (and (= :validation (:type cause))
                    (= :account-without-password (:code cause)))
               (reset! error (tr "errors.wrong-credentials"))
+
+              (and (= :restriction (:type cause))
+                   (= :taskclan-auth-unavailable (:code cause)))
+              (reset! error (tr "errors.taskclan-unavailable"))
+
+              (and (= :restriction (:type cause))
+                   (= :registration-disabled (:code cause)))
+              (reset! error (tr "errors.registration-disabled"))
+
+              (and (= :restriction (:type cause))
+                   (= :email-domain-is-not-allowed (:code cause)))
+              (reset! error (tr "errors.email-domain-not-allowed"))
 
               (and (= :rate-limit (:type cause))
                    (= :account-locked (:code cause)))
@@ -215,6 +228,13 @@
                                 :class (stl/css :form-submit-btn)
                                 :on-click on-submit-ldap}])]]]))
 
+(defn- taskclan-oidc?
+  "Check if the configured OIDC provider is Taskclan, by its label."
+  []
+  (let [label (not-empty cf/oidc-name)]
+    (and (string? label)
+         (str/includes? (str/lower label) "taskclan"))))
+
 (defn raw-icon
   [id]
   (mf/html
@@ -263,7 +283,9 @@
 
      (when (contains? cf/flags :login-with-oidc)
        [:> bl/button-link* {:on-click login-with-oidc
-                            :icon (raw-icon raw-icons/brand-openid)
+                            :icon (raw-icon (if (taskclan-oidc?)
+                                              raw-icons/brand-taskclan
+                                              raw-icons/brand-openid))
                             :label (or (not-empty cf/oidc-name) (tr "auth.login-with-oidc-submit"))
                             :class (stl/css :sso-btn)}])]))
 

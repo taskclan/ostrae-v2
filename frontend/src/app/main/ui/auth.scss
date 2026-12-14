@@ -58,14 +58,23 @@
 .login-illustration {
   display: flex;
   justify-content: center;
+  align-items: center;
   grid-column: 1 / 4;
-  inline-size: 40vw;
+  inline-size: min(100%, 44vw);
+  max-inline-size: px2rem(680);
   block-size: auto;
   justify-self: center;
 
   @media (width <= 992px) {
     display: none;
   }
+}
+
+.illustration-img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 76vh;
 }
 
 .auth-content {

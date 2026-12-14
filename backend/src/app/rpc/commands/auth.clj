@@ -10,6 +10,7 @@
    [app.auth.login-lockout :as login-lockout]
    [app.auth.oidc :as oidc]
    [app.auth.passwords :as passwords]
+   [app.auth.taskclan :as taskclan]
    [app.common.data :as d]
    [app.common.exceptions :as ex]
    [app.common.features :as cfeat]
@@ -57,6 +58,30 @@
     (pos? (compare elapsed verify-threshold))))
 
 ;; ---- COMMAND: login with password
+
+(declare ^:private login-with-taskclan)
+
+(defn- create-login-response
+  "Builds the response of a successful login: the profile (or just the
+  invitation token) and the session cookie."
+  [cfg params profile]
+  (let [profile    (profile/strip-private-attrs profile)
+
+        invitation (when-let [token (:invitation-token params)]
+                     (tokens/verify cfg {:token token :iss :team-invitation}))
+
+        ;; If invitation member-id does not matches the profile-id, we just proceed to ignore the
+        ;; invitation because invitations matches exactly; and user can't login with other email and
+        ;; accept invitation with other email
+        response   (if (and (some? invitation) (= (:id profile) (:member-id invitation)))
+                     {:invitation-token (:invitation-token params)}
+                     (assoc profile :is-admin (let [admins (cf/get :admins)]
+                                                (contains? admins (:email profile)))))]
+    (login-lockout/clear-attempts! cfg (:id profile))
+    (-> response
+        (rph/with-transform (session/create-fn cfg profile))
+        (rph/with-meta {::audit/props (audit/profile->props profile)
+                        ::audit/profile-id (:id profile)}))))
 
 (defn login-with-password
   [cfg {:keys [email password] :as params}]
@@ -114,28 +139,14 @@
             profile)
 
           (login [{:keys [::db/conn] :as cfg}]
-            (let [profile    (->> (profile/clean-email email)
-                                  (profile/get-profile-by-email conn)
-                                  (validate-profile cfg)
-                                  (profile/strip-private-attrs))
+            (->> (profile/clean-email email)
+                 (profile/get-profile-by-email conn)
+                 (validate-profile cfg)
+                 (create-login-response cfg params)))]
 
-                  invitation (when-let [token (:invitation-token params)]
-                               (tokens/verify cfg {:token token :iss :team-invitation}))
-
-                  ;; If invitation member-id does not matches the profile-id, we just proceed to ignore the
-                  ;; invitation because invitations matches exactly; and user can't login with other email and
-                  ;; accept invitation with other email
-                  response   (if (and (some? invitation) (= (:id profile) (:member-id invitation)))
-                               {:invitation-token (:invitation-token params)}
-                               (assoc profile :is-admin (let [admins (cf/get :admins)]
-                                                          (contains? admins (:email profile)))))]
-              (login-lockout/clear-attempts! cfg (:id profile))
-              (-> response
-                  (rph/with-transform (session/create-fn cfg profile))
-                  (rph/with-meta {::audit/props (audit/profile->props profile)
-                                  ::audit/profile-id (:id profile)}))))]
-
-    (db/tx-run! cfg login)))
+    (if (taskclan/enabled?)
+      (login-with-taskclan cfg params)
+      (db/tx-run! cfg login))))
 
 (def schema:login-with-password
   [:map {:title "login-with-password"}
@@ -516,6 +527,74 @@
                     {:id id}
                     {::db/return-keys true})
         (profile/decode-row))))
+
+(def ^:private taskclan-backend
+  "Auth backend stored on profiles created from a Taskclan account: the
+  same one Sign in with Taskclan (generic OIDC) gives them."
+  "oidc")
+
+(defn- get-taskclan-profile
+  "Finds the profile of a Taskclan account by email, or creates it. The
+  email is already confirmed by Taskclan, so a new or still inactive
+  profile is active at once. A new profile goes through the same
+  registration gates as Sign in with Taskclan."
+  [{:keys [::db/conn] :as cfg} params {:keys [email fullname]}]
+  (let [profile (profile/get-profile-by-email conn email)]
+    (cond
+      (nil? profile)
+      (let [invitation (when-let [token (:invitation-token params)]
+                         (tokens/verify cfg {:token token :iss :team-invitation}))]
+
+        (when (and (email.blacklist/enabled? cfg)
+                   (email.blacklist/contains? cfg email))
+          (ex/raise :type :restriction
+                    :code :email-domain-is-not-allowed
+                    :hint "email domain in blacklist"))
+
+        (when (and (email.whitelist/enabled? cfg)
+                   (not (email.whitelist/contains? cfg email)))
+          (ex/raise :type :restriction
+                    :code :email-domain-is-not-allowed
+                    :hint "email domain not in whitelist"))
+
+        (check-registration cfg taskclan-backend invitation email true)
+
+        (->> (create-profile cfg {:email email
+                                  :fullname fullname
+                                  :backend taskclan-backend
+                                  :is-active true})
+             (create-profile-rels cfg)))
+
+      (:is-blocked profile)
+      (ex/raise :type :restriction
+                :code :profile-blocked
+                :hint "profile is marked as blocked")
+
+      (some-> (:deleted-at profile) (ct/is-before? (ct/now)))
+      (ex/raise :type :validation
+                :code :wrong-credentials)
+
+      (not (:is-active profile))
+      (-> (db/update! conn :profile
+                      {:is-active true}
+                      {:id (:id profile)}
+                      {::db/return-keys true})
+          (profile/decode-row))
+
+      :else
+      profile)))
+
+(defn- login-with-taskclan
+  "Password login with Taskclan credentials. The engine checks them
+  before the transaction starts, so a slow answer holds no connection.
+  The Taskclan password is never stored: the profile keeps whatever
+  local password it had."
+  [cfg {:keys [email password] :as params}]
+  (let [email    (profile/clean-email email)
+        identity (taskclan/fetch-identity cfg email password)]
+    (db/tx-run! cfg (fn [cfg]
+                      (->> (get-taskclan-profile cfg params identity)
+                           (create-login-response cfg params))))))
 
 (defn send-email-verification!
   ([cfg profile] (send-email-verification! cfg profile nil))
