@@ -133,7 +133,7 @@ msgstr "Publiseer"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "Alle Penpot-gebruikers"
+msgstr "Alle Ostrae-gebruikers"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"
@@ -209,7 +209,7 @@ msgstr "Spanbestuur"
 
 #: src/app/main/ui/dashboard/projects.cljs:97
 msgid "dasboard.team-hero.text"
-msgstr "Penpot is bedoel vir spanne. Nooi lede om saam te werk aan projekte en lêers"
+msgstr "Ostrae is bedoel vir spanne. Nooi lede om saam te werk aan projekte en lêers"
 
 #: src/app/main/ui/dashboard/projects.cljs:95
 msgid "dasboard.team-hero.title"
@@ -233,7 +233,7 @@ msgstr "Skep 'n nuwe span"
 
 #: src/app/main/ui/components/context_menu_a11y.cljs:304
 msgid "dashboard.default-team-name"
-msgstr "Jou Penpot"
+msgstr "Jou Ostrae"
 
 #: src/app/main/ui/dashboard/organization_team_switch_menus.cljs:227, src/app/main/ui/dashboard/team_form.cljs:157
 msgid "dashboard.delete-team"
@@ -241,7 +241,7 @@ msgstr "Verwyder span"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:329, src/app/main/ui/workspace/main_menu.cljs:738
 msgid "dashboard.download-binary-file"
-msgstr "Laai Penpot-lêer (.penpot) af"
+msgstr "Laai Ostrae-lêer (.ostrae) af"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:302, src/app/main/ui/dashboard/project_menu.cljs:94
 msgid "dashboard.duplicate"
@@ -253,7 +253,7 @@ msgstr "Dupliseer %s lêers"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:279
 msgid "dashboard.export-binary-multi"
-msgstr "Laai %s Penpot lêers (.penpot) af"
+msgstr "Laai %s Ostrae lêers (.ostrae) af"
 
 #: src/app/main/ui/workspace/main_menu.cljs:746
 msgid "dashboard.export-frames"

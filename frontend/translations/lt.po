@@ -132,7 +132,7 @@ msgstr "Paskelbti"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "Visi Penpot vartotojai"
+msgstr "Visi Ostrae vartotojai"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"
@@ -210,7 +210,7 @@ msgstr "Komandos valdymas"
 #: src/app/main/ui/dashboard/projects.cljs:97
 msgid "dasboard.team-hero.text"
 msgstr ""
-"Penpot yra skirtas komandoms. Pakvieskite narius bendram darbui su "
+"Ostrae yra skirtas komandoms. Pakvieskite narius bendram darbui su "
 "projektais ir failais"
 
 #: src/app/main/ui/dashboard/projects.cljs:95
@@ -235,7 +235,7 @@ msgstr "Sukurti naują komandą"
 
 #: src/app/main/ui/components/context_menu_a11y.cljs:304
 msgid "dashboard.default-team-name"
-msgstr "Jūsų Penpot"
+msgstr "Jūsų Ostrae"
 
 #: src/app/main/ui/dashboard/organization_team_switch_menus.cljs:227, src/app/main/ui/dashboard/team_form.cljs:157
 msgid "dashboard.delete-team"
@@ -273,7 +273,7 @@ msgstr ""
 
 #: src/app/main/ui/exports/assets.cljs:175
 msgid "dashboard.export-shapes.how-to-link"
-msgstr "Informacija, kaip nustatyti eksportą \"Penpot\"."
+msgstr "Informacija, kaip nustatyti eksportą \"Ostrae\"."
 
 #: src/app/main/ui/exports/assets.cljs:170
 msgid "dashboard.export-shapes.no-elements"
@@ -317,8 +317,8 @@ msgstr ""
 msgid "dashboard.fonts.hero-text2"
 msgstr ""
 "Turėtumėte įkelti tik tuos šriftus, kurie jums priklauso arba kuriuos "
-"turite licenciją naudoti \"Penpot\". Daugiau informacijos rasite "
-"[Penpot'paslaugų teikimo sąlygų](%s) skyriuje \"Turinio teisės\". Taip pat "
+"turite licenciją naudoti \"Ostrae\". Daugiau informacijos rasite "
+"[Ostrae'paslaugų teikimo sąlygų](%s) skyriuje \"Turinio teisės\". Taip pat "
 "galite paskaityti apie [šriftų "
 "licencijavimą](https://www.typography.com/faq)."
 
@@ -328,7 +328,7 @@ msgstr "Įkelti viską"
 
 #: src/app/main/ui/dashboard/project_menu.cljs:110
 msgid "dashboard.import"
-msgstr "Importuokite Penpot failus"
+msgstr "Importuokite Ostrae failus"
 
 #: src/app/main/data/imports.cljs:272, src/app/main/data/imports.cljs:275, src/app/main/ui/dashboard/import.cljs:343
 msgid "dashboard.import.analyze-error"

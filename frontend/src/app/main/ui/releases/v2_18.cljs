@@ -23,12 +23,12 @@
         [:img {:src "images/features/2.18-slide-0.jpg"
                :class (stl/css :start-image)
                :border "0"
-               :alt "Penpot 2.18 is here!"}]
+               :alt "Ostrae 2.18 is here!"}]
 
         [:div {:class (stl/css :modal-content)}
          [:div {:class (stl/css :modal-header)}
           [:h1 {:class (stl/css :modal-title)}
-           "What’s new in Penpot?"]
+           "What’s new in Ostrae?"]
 
           [:div {:class (stl/css :version-tag)}
            (dm/str "Version " version)]]
@@ -36,10 +36,10 @@
          [:div {:class (stl/css :features-block)}
 
           [:p  {:class (stl/css :feature-content)}
-           "Say hello to Penpot Enterprise, our new paid plan, shipping alongside the most requested stroke-to-path functionality and a fresh batch of features and fixes."]
+           "Say hello to Ostrae Enterprise, our new paid plan, shipping alongside the most requested stroke-to-path functionality and a fresh batch of features and fixes."]
 
           [:p  {:class (stl/css :feature-content)}
-           "Penpot stays free, unlimited, and open source. Enterprise is meant for organisations that need to govern over people, workflows or content."]
+           "Ostrae stays free, unlimited, and open source. Enterprise is meant for organisations that need to govern over people, workflows or content."]
 
           [:p  {:class (stl/css :feature-content)}
            "Let’s dive in!"]]
@@ -57,19 +57,19 @@
         [:img {:src "images/features/2.18-enterprise.jpg"
                :class (stl/css :start-image)
                :border "0"
-               :alt "Introducing Penpot Enterprise"}]
+               :alt "Introducing Ostrae Enterprise"}]
 
         [:div {:class (stl/css :modal-content)}
          [:div {:class (stl/css :modal-header)}
           [:h1 {:class (stl/css :modal-title)}
-           "Introducing Penpot Enterprise"]]
+           "Introducing Ostrae Enterprise"]]
 
          [:div {:class (stl/css :feature)}
           [:p {:class (stl/css :feature-content)}
-           "As an open source product, Penpot brings the most advanced features to everyone for free."]
+           "As an open source product, Ostrae brings the most advanced features to everyone for free."]
 
           [:p {:class (stl/css :feature-content)}
-           "Penpot Enterprise is a paid layer that overrides, tweaks or restricts how these features can be used at scale."]]
+           "Ostrae Enterprise is a paid layer that overrides, tweaks or restricts how these features can be used at scale."]]
 
          [:div {:class (stl/css :navigation)}
           [:> c/navigation-bullets*
@@ -101,7 +101,7 @@
            "Let your whole organization sign in through your own corporate identity provider, whether that's a generic OpenID Connect provider, Azure Active Directory, or Google."]
 
           [:p {:class (stl/css :feature-content)}
-           "One consistent way into your organization’s teams and files, governed by the directory you already run. From the Admin Console, you’ll be able to configure your identity provider setup to Penpot in just a few steps."]]
+           "One consistent way into your organization’s teams and files, governed by the directory you already run. From the Admin Console, you’ll be able to configure your identity provider setup to Ostrae in just a few steps."]]
 
          [:div {:class (stl/css :navigation)}
           [:> c/navigation-bullets*
@@ -185,16 +185,16 @@
         [:img {:src "images/features/2.18-billing.jpg"
                :class (stl/css :start-image)
                :border "0"
-               :alt "Penpot Enterprise billing"}]
+               :alt "Ostrae Enterprise billing"}]
 
         [:div {:class (stl/css :modal-content)}
          [:div {:class (stl/css :modal-header)}
           [:h1 {:class (stl/css :modal-title)}
-           "Penpot Enterprise billing"]]
+           "Ostrae Enterprise billing"]]
 
          [:div {:class (stl/css :feature)}
           [:p {:class (stl/css :feature-content)}
-           "This is equally important. Whether on a monthly or annual subscription, customers using Penpot Enterprise only pay once per identifiable user (email address), regardless of the number of organisations this user is a member of."]
+           "This is equally important. Whether on a monthly or annual subscription, customers using Ostrae Enterprise only pay once per identifiable user (email address), regardless of the number of organisations this user is a member of."]
 
           [:p {:class (stl/css :feature-content)}
            "Bulk adding or removing users is trivial and we are making sure that you have total transparency and ergonomics around your billing cycle and what it contains."]]

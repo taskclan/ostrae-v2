@@ -20,6 +20,7 @@
    [app.main.repo :as repo]
    [app.main.store :as st]
    [app.main.ui.context :as ctx]
+   [app.render-video :as render-video]
    [app.util.dom :as dom]
    [app.util.globals :as glob]
    [beicon.v2.core :as rx]
@@ -336,6 +337,7 @@
     (when-let [component (case (:route params)
                            "objects"    (render-objects params)
                            "components" (render-components params)
+                           "video"      (render-video/render params)
                            nil)]
       (mf/render! app-root component))))
 

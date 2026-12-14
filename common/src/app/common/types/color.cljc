@@ -193,7 +193,7 @@
 (def ^:const warning "#FC8802")
 
 ;; new-css-system colors
-(def ^:const new-primary "#7efff5")
+(def ^:const new-primary "#a066e6")
 (def ^:const new-danger "#ff3277")
 (def ^:const new-warning "#fe4811")
 (def ^:const new-primary-light "#6911d4")

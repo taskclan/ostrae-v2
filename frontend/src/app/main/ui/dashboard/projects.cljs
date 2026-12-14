@@ -12,6 +12,7 @@
    [app.main.data.dashboard :as dd]
    [app.main.data.dashboard.shortcuts :as sc]
    [app.main.data.event :as ev]
+   [app.main.data.modal :as modal]
    [app.main.data.nitrate :as dnt]
    [app.main.data.project :as dpj]
    [app.main.data.team :as dtm]
@@ -26,6 +27,7 @@
    [app.main.ui.dashboard.layout-toggle :as lt :refer [layout-toggle*]]
    [app.main.ui.dashboard.project-menu :refer [project-menu*
                                                project-menu-items*]]
+   [app.main.ui.dashboard.template-picker]
    [app.main.ui.ds.buttons.button :refer [button*]]
    [app.main.ui.ds.buttons.icon-button :refer [icon-button*]]
    [app.main.ui.ds.foundations.assets.icon :as i :refer [icon*]]
@@ -46,7 +48,8 @@
   {::mf/wrap [mf/memo]
    ::mf/private true}
   [{:keys [can-edit layout on-change ^boolean default-team?]}]
-  (let [on-click (mf/use-fn #(st/emit! (dd/create-project)))]
+  (let [on-click          (mf/use-fn #(st/emit! (dd/create-project)))
+        on-template-click (mf/use-fn #(modal/show! :template-picker {}))]
     [:header {:class (stl/css :dashboard-header)
               :data-testid "dashboard-header"}
      [:div#dashboard-projects-title {:class (stl/css :dashboard-title)}
@@ -60,6 +63,12 @@
       [:> dashboard-mcp-menu*]
       [:> layout-toggle* {:layout layout
                           :on-change on-change}]
+      (when can-edit
+        [:> button* {:variant "secondary"
+                     :icon i/board
+                     :on-click on-template-click
+                     :data-testid "from-template-button"}
+         "From template"])
       (when can-edit
         [:> button* {:variant "secondary"
                      :on-click on-click
@@ -95,7 +104,7 @@
 
     [:div {:class (stl/css :team-hero)}
      [:div {:class (stl/css :img-wrapper)}
-      [:img {:src "images/deco-team-banner.png"
+      [:img {:src "images/deco-team-banner.svg"
              :border "0"
              :role "presentation"}]]
      [:div {:class (stl/css :text)}

@@ -28,7 +28,6 @@
   (st/emit! (modal/hide)
             (dcm/go-to-dashboard-recent)))
 
-(def ^:const webgl-troubleshooting-url "https://help.penpot.app/user-guide/first-steps/troubleshooting-webgl/")
 
 #_{:clojure-lsp/ignore [:clojure-lsp/unused-public-var]}
 (mf/defc webgl-unavailable-modal*
@@ -59,20 +58,9 @@
 
       [:section {:class (stl/css :modal-content)}
        [:> text* {:as "p" :typography t/body-large}
-        (tr "webgl.modals.webgl-unavailable.message")]
-       [:hr {:class (stl/css :modal-divider)}]
-       [:> text* {:as "p" :typography t/body-medium}
-        (tr "webgl.modals.webgl-unavailable.troubleshooting.before")
-        [:a {:href webgl-troubleshooting-url
-             :target "_blank"
-             :rel "noopener noreferrer"
-             :class (stl/css :link)}
-         (tr "webgl.modals.webgl-unavailable.troubleshooting.link")]
-        (tr "webgl.modals.webgl-unavailable.troubleshooting.after")]]
+        (tr "webgl.modals.webgl-unavailable.message")]]
 
       [:footer {:class (stl/css :modal-footer)}
        [:> button* {:on-click close-and-go-dashboard
-                    :variant "secondary"}
-        (tr "webgl.modals.webgl-unavailable.cta-dashboard")]
-       [:> button* {:to webgl-troubleshooting-url :target "_blank" :variant "primary"}
-        (tr "webgl.modals.webgl-unavailable.cta-troubleshooting")]]]]))
+                    :variant "primary"}
+        (tr "webgl.modals.webgl-unavailable.cta-dashboard")]]]]))

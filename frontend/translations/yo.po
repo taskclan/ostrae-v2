@@ -129,7 +129,7 @@ msgstr "ìgbéjáde"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "gbogbo àwọn tó ń lo pẹ́ńpọtì"
+msgstr "gbogbo àwọn tó ń lo Ostrae"
 
 #: src/app/main/ui/viewer/share_link.cljs:264, src/app/main/ui/viewer/share_link.cljs:294
 msgid "common.share-link.current-tag"
@@ -213,7 +213,7 @@ msgstr "ṣẹ̀dá ẹgbẹ́ tuntun"
 
 #: src/app/main/ui/components/context_menu_a11y.cljs:304
 msgid "dashboard.default-team-name"
-msgstr "pẹ́ńpọtì rẹ"
+msgstr "Ostrae rẹ"
 
 #: src/app/main/ui/dashboard/organization_team_switch_menus.cljs:227, src/app/main/ui/dashboard/team_form.cljs:157
 msgid "dashboard.delete-team"
@@ -221,7 +221,7 @@ msgstr "pa ẹgbẹ́ rẹ́"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:329, src/app/main/ui/workspace/main_menu.cljs:738
 msgid "dashboard.download-binary-file"
-msgstr "sọ fáìlí pẹ́ńpọtì kalẹ̀ (.penpot)"
+msgstr "sọ fáìlí Ostrae kalẹ̀ (.ostrae)"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:302, src/app/main/ui/dashboard/project_menu.cljs:94
 msgid "dashboard.duplicate"
@@ -233,7 +233,7 @@ msgstr "ṣe ẹ̀dà %s fáìlì"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:279
 msgid "dashboard.export-binary-multi"
-msgstr "sọ àwọn fáìlì pẹ́ẹ́pọtì kalẹ́ %s (.pẹ́ńpọtì)"
+msgstr "Sọ àwọn fáìlì Ostrae kalẹ̀ %s (.ostrae)"
 
 #: src/app/main/ui/workspace/main_menu.cljs:746
 msgid "dashboard.export-frames"
@@ -259,7 +259,7 @@ msgstr ""
 
 #: src/app/main/ui/exports/assets.cljs:175
 msgid "dashboard.export-shapes.how-to-link"
-msgstr "àlàyé bí a ti ṣètò ìfiráńṣẹ sí pẹ́ńpọtì ."
+msgstr "àlàyé bí a ti ṣètò ìfiráńṣẹ sí Ostrae ."
 
 #: src/app/main/ui/exports/assets.cljs:170
 msgid "dashboard.export-shapes.no-elements"
@@ -294,11 +294,7 @@ msgstr ""
 #: src/app/main/ui/dashboard/fonts.cljs:225
 #, markdown
 msgid "dashboard.fonts.hero-text2"
-msgstr ""
-"àwọn fọ́ǹtì tí ó bá jẹ́ tì ẹ nìkan ni o lè ọpulóòdù tàbí èyí tí o ní ìwé "
-"àṣẹ láti lò ní pẹ́ńpọtì. Wá a   sí i nínú kọ́ńtẹ́tì abala apá ọ̀tún àwọn "
-"òfin pẹ́ńpọtìiṣẹ́](https://pẹ́ńpọtì.apù/àwọn òfin.html). o sì le fẹ́ kà "
-"nípa[ ìwé àṣẹ- pẹ́ńpọtì](https://www.taipogíráfì.com/faq)."
+msgstr "àwọn fọ́ǹtì tí ó bá jẹ́ tì ẹ nìkan ni o lè ọpulóòdù tàbí èyí tí o ní ìwé àṣẹ láti lò ní Ostrae. Wá a   sí i nínú kọ́ńtẹ́tì abala apá ọ̀tún àwọn òfin Ostrae](%s). o sì le fẹ́ kà nípa[ ìwé àṣẹ](https://www.typography.com/faq)."
 
 #: src/app/main/ui/dashboard/fonts.cljs:245
 msgid "dashboard.fonts.upload-all"
@@ -317,7 +313,7 @@ msgstr ""
 
 #: src/app/main/ui/dashboard/project_menu.cljs:110
 msgid "dashboard.import"
-msgstr "gbé àwọn fáìlì pẹ́ńpọtì wọlé"
+msgstr "gbé àwọn fáìlì Ostrae wọlé"
 
 #: src/app/main/data/imports.cljs:272, src/app/main/data/imports.cljs:275, src/app/main/ui/dashboard/import.cljs:343
 msgid "dashboard.import.analyze-error"
@@ -533,10 +529,7 @@ msgstr "a ti ṣẹ̀dá ìkọ́-wẹ́bù dáadáa ."
 
 #: src/app/main/ui/dashboard/team.cljs:1428
 msgid "dashboard.webhooks.description"
-msgstr ""
-"àwọn ìkọ́-wẹ́bù jẹ́ ọ̀nà tó rọrùn láti fi ààyè sílẹ̀ fún àwọn ààyè "
-"ayélujára mìíràn àti awọn ápù ṣe filọ́ tí àwọn ìṣẹ̀lẹ̀ kan bá ní "
-"pẹ́ńpọtì’’  a ó fi ìbéèrè ráńṣẹ́ sí ọ̀kọ̀kan wọn tí urls tó o pèsè."
+msgstr "àwọn ìkọ́-wẹ́bù jẹ́ ọ̀nà tó rọrùn láti fi ààyè sílẹ̀ fún àwọn ààyè ayélujára mìíràn àti awọn ápù ṣe filọ́ tí àwọn ìṣẹ̀lẹ̀ kan bá ní Ostrae’’  a ó fi ìbéèrè ráńṣẹ́ sí ọ̀kọ̀kan wọn tí urls tó o pèsè."
 
 #: src/app/main/ui/dashboard/team.cljs:1562
 msgid "dashboard.webhooks.empty.add-one"
@@ -760,7 +753,7 @@ msgstr ""
 
 #: src/app/main/ui/settings/feedback.cljs:152
 msgid "feedback.discourse-title"
-msgstr "Agbègbè pẹ́ńpọtì"
+msgstr "Agbègbè Ostrae"
 
 #: src/app/main/ui/settings/feedback.cljs:106
 msgid "feedback.subject"
@@ -867,9 +860,7 @@ msgstr "Lẹ́tà ńlá"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:235
 msgid "inspect.empty.help"
-msgstr ""
-"Tí o bá fẹ́ mọ̀ nípa àpẹẹrẹ alárà bẹ ààrin gbùngbùn àwọn pẹ́ńpọtì wò fún "
-"ìràlọ́wọ́"
+msgstr "Tí o bá fẹ́ mọ̀ nípa àpẹẹrẹ alárà bẹ ààrin gbùngbùn àwọn Ostrae wò fún ìràlọ́wọ́"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:233
 msgid "inspect.empty.select"
@@ -999,7 +990,7 @@ msgstr "Tẹ̀ síwájú"
 
 #: src/app/main/ui/auth/login_modal.cljs:89
 msgid "labels.continue-with-penpot"
-msgstr "O lè tẹ̀ síwájú pẹ̀lú àkáúnti pẹ́ńpọtì"
+msgstr "O lè tẹ̀ síwájú pẹ̀lú àkáúnti Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:760
 msgid "labels.copy-invitation-link"
@@ -1729,7 +1720,7 @@ msgstr ""
 
 #: src/app/main/ui/onboarding/team_choice.cljs:251
 msgid "onboarding-v2.welcome.title"
-msgstr "Káàbọ̀ sí pẹ́ńpọtì!"
+msgstr "Káàbọ̀ sí Ostrae!"
 
 #: src/app/main/ui/onboarding/team_choice.cljs:201
 msgid "onboarding.choice.team-up.create-team-desc"
@@ -1755,10 +1746,7 @@ msgstr "Ṣẹ̀dá ẹgbẹ́ kan"
 
 #: src/app/main/ui/onboarding/team_choice.cljs:54
 msgid "onboarding.team-modal.create-team-desc"
-msgstr ""
-"A team allows you to collaborate with other Penpot users working in the "
-"Ẹgbẹ́ kan yí ó gbà ọ́ láyè láti lè siṣẹ́pọ̀ pẹ̀lú àwọn onílò pẹ́ńpọti tí ó "
-"siṣẹ́ nínú  àwọn fáìlì àti àwọn iṣẹ́ àgbéṣe kan náà ."
+msgstr "A team allows you to collaborate with other Ostrae users working in the Ẹgbẹ́ kan yí ó gbà ọ́ láyè láti lè siṣẹ́pọ̀ pẹ̀lú àwọn onílò Ostrae tí ó siṣẹ́ nínú  àwọn fáìlì àti àwọn iṣẹ́ àgbéṣe kan náà ."
 
 #: src/app/main/ui/onboarding/team_choice.cljs:58
 msgid "onboarding.team-modal.create-team-feature-1"
@@ -2312,67 +2300,67 @@ msgstr "Yiyan pelu sun-un"
 
 #: src/app/main/ui/dashboard/files.cljs:219
 msgid "title.dashboard.files"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:55
 msgid "title.dashboard.font-providers"
-msgstr "Pipese oniru fọnti - %s - Penpot"
+msgstr "Pipese oniru fọnti - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:54
 msgid "title.dashboard.fonts"
-msgstr "Fọnti - %s - Penpot"
+msgstr "Fọnti - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/projects.cljs:375
 msgid "title.dashboard.projects"
-msgstr "Awọn ísè agbèsè - %s - Penpot"
+msgstr "Awọn ísè agbèsè - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/search.cljs:51
 msgid "title.dashboard.search"
-msgstr "Wà - %s - Penpot"
+msgstr "Wà - %s - Ostrae"
 
 #: src/app/main/ui/auth/verify_token.cljs:83, src/app/main/ui/auth.cljs:40
 msgid "title.default"
-msgstr "Penpot – Se onìrú òmínìra fun awọ̀n ẹ̀gbẹ̀"
+msgstr "Ostrae – Se onìrú òmínìra fun awọ̀n ẹ̀gbẹ̀"
 
 #: src/app/main/ui/settings/feedback.cljs:164
 msgid "title.settings.feedback"
-msgstr "Fi esi- Penpot"
+msgstr "Fi esi- Ostrae"
 
 #: src/app/main/ui/settings/options.cljs:129
 msgid "title.settings.options"
-msgstr "Awon eto - Penpot"
+msgstr "Awon eto - Ostrae"
 
 #: src/app/main/ui/settings/password.cljs:121
 msgid "title.settings.password"
-msgstr "Ọrọigbaníwólé - Penpot"
+msgstr "Ọrọigbaníwólé - Ostrae"
 
 #: src/app/main/ui/settings/profile.cljs:153
 msgid "title.settings.profile"
-msgstr "Profaili - Penpot"
+msgstr "Profaili - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1256
 msgid "title.team-invitations"
-msgstr "Ifíwẹ́pe - %s - Penpot"
+msgstr "Ifíwẹ́pe - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:636
 msgid "title.team-members"
-msgstr "Ọ́́mọ̀ ẹgbẹ - %s - Penpot"
+msgstr "Ọ́́mọ̀ ẹgbẹ - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1653
 msgid "title.team-settings"
-msgstr "Awọn eto - %s - Penpot"
+msgstr "Awọn eto - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1546
 msgid "title.team-webhooks"
-msgstr "Webhooks - %s - Penpot"
+msgstr "Webhooks - %s - Ostrae"
 
 #: src/app/main/ui/viewer.cljs:433
 msgid "title.viewer"
-msgstr "%s –Ipo wíwò - Penpot"
+msgstr "%s –Ipo wíwò - Ostrae"
 
 #: src/app/main/ui/workspace.cljs:240
 msgid "title.workspace"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/viewer.cljs:583
 msgid "viewer.empty-state"

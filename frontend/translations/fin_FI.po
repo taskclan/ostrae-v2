@@ -131,7 +131,7 @@ msgstr "Julkaise"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "Kaikki Penpotin käyttäjät"
+msgstr "Kaikki Ostraein käyttäjät"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"
@@ -208,7 +208,7 @@ msgstr "Ryhmän hallinta"
 #: src/app/main/ui/dashboard/projects.cljs:97
 msgid "dasboard.team-hero.text"
 msgstr ""
-"Penpot on tarkoitettu ryhmille. Kutsu jäseniä työstääksenne projekteja "
+"Ostrae on tarkoitettu ryhmille. Kutsu jäseniä työstääksenne projekteja "
 "yhdessä"
 
 #: src/app/main/ui/dashboard/projects.cljs:95

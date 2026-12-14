@@ -48,7 +48,7 @@ msgstr "Pieteikties šeit."
 
 #: src/app/main/ui/auth/login.cljs:298
 msgid "auth.login-tagline"
-msgstr "Penpot ir bezmaksas atvērtā pirmkoda dizaina rīks dizaina un koda sadarbībai"
+msgstr ""
 
 #: src/app/main/ui/auth/login.cljs:255
 msgid "auth.login-with-github-submit"
@@ -171,7 +171,7 @@ msgstr "Publicēt"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "Visi Penpot lietotāji"
+msgstr "Visi Ostrae lietotāji"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"
@@ -247,7 +247,7 @@ msgstr "Komandas pārvaldība"
 #: src/app/main/ui/dashboard/projects.cljs:97
 msgid "dasboard.team-hero.text"
 msgstr ""
-"Penpot ir paredzēta komandām. Jāuzaicina dalībnieki, lai kopā strādātu ar "
+"Ostrae ir paredzēta komandām. Jāuzaicina dalībnieki, lai kopā strādātu ar "
 "projektiem un datnēm"
 
 #: src/app/main/ui/dashboard/projects.cljs:95
@@ -280,7 +280,7 @@ msgstr "Piespraust šo versiju"
 
 #: src/app/main/ui/components/context_menu_a11y.cljs:304
 msgid "dashboard.default-team-name"
-msgstr "Mans Penpot"
+msgstr "Mans Ostrae"
 
 #: src/app/main/ui/dashboard/organization_team_switch_menus.cljs:227, src/app/main/ui/dashboard/team_form.cljs:157
 msgid "dashboard.delete-team"
@@ -296,7 +296,7 @@ msgstr "Tiks izdzēsts %s"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:329, src/app/main/ui/workspace/main_menu.cljs:738
 msgid "dashboard.download-binary-file"
-msgstr "Lejupielādēt Penpot datni (.penpot)"
+msgstr "Lejupielādēt Ostrae datni (.ostrae)"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:302, src/app/main/ui/dashboard/project_menu.cljs:94
 msgid "dashboard.duplicate"
@@ -325,10 +325,7 @@ msgstr "Vēl nav nevienas datnes."
 #: src/app/main/ui/dashboard/placeholder.cljs:117
 #, markdown
 msgid "dashboard.empty-placeholder-libraries"
-msgstr ""
-"Šeit parādīsies projektam pievienotās bibliotēkas. Mēģini kopīgot savas "
-"datnes vai pievienot no mūsu [bibliotēkām un "
-"sagatavēm](https://penpot.app/libraries-templates)!"
+msgstr "Šeit parādīsies projektam pievienotās bibliotēkas. Mēģini kopīgot savas datnes!"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:113
 msgid "dashboard.empty-placeholder-libraries-subtitle-viewer-role"
@@ -360,7 +357,7 @@ msgstr "Ievietot datni"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:52
 msgid "dashboard.empty-project.import-penpot"
-msgstr "Ievietot .penpot datni"
+msgstr "Ievietot .ostrae datni"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:44
 msgid "dashboard.empty-project.start"
@@ -368,7 +365,7 @@ msgstr "Sākt veidot apbrīnojamas lietas"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:279
 msgid "dashboard.export-binary-multi"
-msgstr "Lejupielādēt %s Penpot datnes (.penpot)"
+msgstr "Lejupielādēt %s Ostrae datnes (.ostrae)"
 
 #: src/app/main/ui/workspace/main_menu.cljs:746
 msgid "dashboard.export-frames"
@@ -394,7 +391,7 @@ msgstr ""
 
 #: src/app/main/ui/exports/assets.cljs:175
 msgid "dashboard.export-shapes.how-to-link"
-msgstr "Informācija par to, kā iestatīt izgūšanu Penpot."
+msgstr "Informācija par to, kā iestatīt izgūšanu Ostrae."
 
 #: src/app/main/ui/exports/assets.cljs:170
 msgid "dashboard.export-shapes.no-elements"
@@ -461,7 +458,7 @@ msgstr ""
 msgid "dashboard.fonts.hero-text2"
 msgstr ""
 "Vajadzētu augšupielādēt tikai sev piederošus fontus vai tos, kuriem ir "
-"licence to izmantošanai Penpot. Vairāk var uzzināt [Penpot pakalpojuma "
+"licence to izmantošanai Ostrae. Vairāk var uzzināt [Ostrae pakalpojuma "
 "sniegšanas noteikumos](%s). Varētu būt noderīgi izlasīt arī par [fontu "
 "licencēšanu](https://www.typography.com/faq)."
 
@@ -482,7 +479,7 @@ msgstr ""
 
 #: src/app/main/ui/dashboard/project_menu.cljs:110
 msgid "dashboard.import"
-msgstr "Ievietot Penpot datnes"
+msgstr "Ievietot Ostrae datnes"
 
 #: src/app/main/data/imports.cljs:272, src/app/main/data/imports.cljs:275, src/app/main/ui/dashboard/import.cljs:343
 msgid "dashboard.import.analyze-error"
@@ -725,11 +722,11 @@ msgstr "Atlasīt dizainu"
 
 #: src/app/main/ui/settings/options.cljs:82
 msgid "dashboard.select-ui-theme.dark"
-msgstr "Penpot tumšs (noklusējuma)"
+msgstr "Ostrae tumšs (noklusējuma)"
 
 #: src/app/main/ui/settings/options.cljs:83
 msgid "dashboard.select-ui-theme.light"
-msgstr "Penpot gaišs"
+msgstr "Ostrae gaišs"
 
 #: src/app/main/ui/settings/options.cljs:84
 msgid "dashboard.select-ui-theme.system"
@@ -901,7 +898,7 @@ msgstr "Tīmekļa aizķere ir veiksmīgi izveidota."
 msgid "dashboard.webhooks.description"
 msgstr ""
 "Tīmekļa aizķeres ir vienkāršs veids, kā ļaut citām tīmekļa vietnēm un "
-"lietotnēm saņemt paziņojumus, kad Penpot notiek noteikti notikumi. Mēs "
+"lietotnēm saņemt paziņojumus, kad Ostrae notiek noteikti notikumi. Mēs "
 "nosūtīsim POST pieprasījumu katram norādītajam URL."
 
 #: src/app/main/ui/dashboard/team.cljs:1562
@@ -1003,7 +1000,7 @@ msgstr "Bija kļūda saistībā ar piebildi"
 #: src/app/main/errors.cljs:1013
 msgid "errors.deprecated"
 msgstr ""
-"Atvainojamies! Šī ir veca datne, kas izmanto novecojušu Penpot līdzekļu "
+"Atvainojamies! Šī ir veca datne, kas izmanto novecojušu Ostrae līdzekļu "
 "veidu, un to nevar atvērt."
 
 #: src/app/main/errors.cljs:1016
@@ -1012,7 +1009,7 @@ msgstr "lai mēs varētu palīdzēt."
 
 #: src/app/main/errors.cljs:1014
 msgid "errors.deprecated.contact.before"
-msgstr "Lai arī Penpot vairs neatbalsta šo līdzekļu veidu, Tu vari"
+msgstr "Lai arī Ostrae vairs neatbalsta šo līdzekļu veidu, Tu vari"
 
 #: src/app/main/errors.cljs:1015
 msgid "errors.deprecated.contact.text"
@@ -1054,7 +1051,7 @@ msgstr "E-pasta adrese “%s” ir atzīmēta surogātpasts vai pastāvīgi saņ
 msgid "errors.feature-mismatch"
 msgstr ""
 "Šķiet, ka tiek atvērta datne, kurā ir iespējota iespēja '%s', bet "
-"pašreizējā Penpot versija to neatbalsta vai tā ir atspējota."
+"pašreizējā Ostrae versija to neatbalsta vai tā ir atspējota."
 
 #: src/app/main/errors.cljs:994, src/app/main/errors.cljs:1008
 msgid "errors.feature-not-supported"
@@ -1358,7 +1355,7 @@ msgstr ""
 
 #: src/app/main/ui/settings/feedback.cljs:152
 msgid "feedback.discourse-title"
-msgstr "Penpot kopiena"
+msgstr "Ostrae kopiena"
 
 #: src/app/main/ui/settings/feedback.cljs:146
 msgid "feedback.other-ways-contact"
@@ -1368,7 +1365,7 @@ msgstr "Citi veidi, kā ar mums sazināties"
 msgid "feedback.penpot.link"
 msgstr ""
 "Ja atgriezeniskā saite ir kaut kas, kas saistīts ar datni vai projektu, "
-"šeit ir pievienojama Penpot saite:"
+"šeit ir pievienojama Ostrae saite:"
 
 #: src/app/main/ui/settings/feedback.cljs:106
 msgid "feedback.subject"
@@ -1512,7 +1509,7 @@ msgstr "Paveida īpašības"
 #: src/app/main/ui/inspect/right_sidebar.cljs:235
 msgid "inspect.empty.help"
 msgstr ""
-"Ja ir vēlme uzzināt vairāk par dizaina apskati, jāapmeklē Penpot palīdzības "
+"Ja ir vēlme uzzināt vairāk par dizaina apskati, jāapmeklē Ostrae palīdzības "
 "centrs"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:239
@@ -1695,7 +1692,7 @@ msgstr "Turpināt"
 
 #: src/app/main/ui/auth/login_modal.cljs:89
 msgid "labels.continue-with-penpot"
-msgstr "Varat turpināt ar Penpot kontu"
+msgstr "Varat turpināt ar Ostrae kontu"
 
 #: src/app/main/ui/components/copy_button.cljs:41
 msgid "labels.copy"
@@ -2276,7 +2273,7 @@ msgstr "Mijiedarbīgi prototipi"
 
 #: src/app/main/ui/ds/product/loader.cljs:33
 msgid "loader.tips.07.message"
-msgstr "Penpot izmanto SVG un CSS plūdenai izstrādei."
+msgstr "Ostrae izmanto SVG un CSS plūdenai izstrādei."
 
 #: src/app/main/ui/ds/product/loader.cljs:32
 msgid "loader.tips.07.title"
@@ -2303,7 +2300,7 @@ msgstr "Tumšais un gaišais izskats"
 #: src/app/main/ui/ds/product/loader.cljs:39
 msgid "loader.tips.10.message"
 msgstr ""
-"Penpot paplašināšana ar kopienas veidotu spraudņu nodrošinātām papildu "
+"Ostrae paplašināšana ar kopienas veidotu spraudņu nodrošinātām papildu "
 "iespējām."
 
 #: src/app/main/ui/ds/product/loader.cljs:38
@@ -2772,8 +2769,6 @@ msgstr "404 kļūda"
 #: src/app/main/ui/static.cljs:171
 msgid "not-found.login.free"
 msgstr ""
-"Penpot ir bezmaksas un atvērta pirmkoda dizainēšanas rīks sadarbībai starp "
-"dizainu un kodu"
 
 #: src/app/main/ui/auth/recovery_request.cljs:112
 msgid "not-found.login.sent-recovery"
@@ -2791,11 +2786,11 @@ msgstr "Reģistrēties bez maksas"
 
 #: src/app/main/ui/static.cljs:188
 msgid "not-found.login.start-using"
-msgstr "un sāc izmantot Penpot dažu sekunžu laikā!"
+msgstr "un sāc izmantot Ostrae dažu sekunžu laikā!"
 
 #: src/app/main/ui/static.cljs:74
 msgid "not-found.made-with-love"
-msgstr "Izstrādāts ar MĪLESTĪBU un atvērta pirmkoda"
+msgstr ""
 
 #: src/app/main/ui/static.cljs:287
 msgid "not-found.no-permission.already-requested.file"
@@ -2835,7 +2830,7 @@ msgstr "Nav piekļuves šai datnei."
 
 #: src/app/main/ui/static.cljs:61, src/app/main/ui/static.cljs:283, src/app/main/ui/static.cljs:289, src/app/main/ui/static.cljs:295, src/app/main/ui/static.cljs:301, src/app/main/ui/static.cljs:310, src/app/main/ui/static.cljs:319, src/app/main/ui/static.cljs:565
 msgid "not-found.no-permission.go-dashboard"
-msgstr "Doties uz savu Penpot"
+msgstr "Doties uz savu Ostrae"
 
 #: src/app/main/ui/static.cljs:307, src/app/main/ui/static.cljs:316
 msgid "not-found.no-permission.if-approves"
@@ -2843,7 +2838,7 @@ msgstr "Ja īpašnieks to ļauj, tiksi uzaicināts pievienoties komandai."
 
 #: src/app/main/ui/static.cljs:485, src/app/main/ui/static.cljs:498
 msgid "not-found.no-permission.penpot-file"
-msgstr "Penpot datne"
+msgstr "Ostrae datne"
 
 #: src/app/main/ui/static.cljs:282, src/app/main/ui/static.cljs:314
 msgid "not-found.no-permission.project"
@@ -2901,7 +2896,7 @@ msgstr ""
 
 #: src/app/main/ui/onboarding/team_choice.cljs:251
 msgid "onboarding-v2.welcome.title"
-msgstr "Laipni lūdzam Penpot!"
+msgstr "Laipni lūdzam Ostrae!"
 
 #: src/app/main/ui/onboarding/team_choice.cljs:242
 msgid "onboarding.choice.team-up.continue-without-a-team"
@@ -2955,12 +2950,12 @@ msgstr "Karkasattēlošana"
 
 #: src/app/main/ui/onboarding/questions.cljs:116
 msgid "onboarding.questions.step1.question1"
-msgstr "Kādam nolūkam Penpot tiks izmantota?"
+msgstr "Kādam nolūkam Ostrae tiks izmantota?"
 
 #: src/app/main/ui/onboarding/questions.cljs:112
 msgid "onboarding.questions.step1.subtitle"
 msgstr ""
-"Ļauj mums mazliet uzzināt par Tevi, lai palīdzētu mums panākt, lai Penpot "
+"Ļauj mums mazliet uzzināt par Tevi, lai palīdzētu mums panākt, lai Ostrae "
 "Tev darbojas. Tavas atbildes palīdzēs mums noteikt svarīgas iespējas un "
 "norādīt Tev īsto uzsākšanas virzienu."
 
@@ -3003,7 +2998,7 @@ msgstr "Izveidot komandu"
 #: src/app/main/ui/onboarding/team_choice.cljs:54
 msgid "onboarding.team-modal.create-team-desc"
 msgstr ""
-"Komanda ļauj sadarboties ar citiem Penpot lietotājiem, kas darbojas ar tām "
+"Komanda ļauj sadarboties ar citiem Ostrae lietotājiem, kas darbojas ar tām "
 "pašām datnēm un projektiem."
 
 #: src/app/main/ui/onboarding/team_choice.cljs:58
@@ -3807,7 +3802,7 @@ msgstr "Pielietot %s savām komandām"
 
 #: src/app/main/ui/settings/subscription.cljs:737
 msgid "subscription.settings.member-since"
-msgstr "Penpot dalībnieks kopš: %s"
+msgstr "Ostrae dalībnieks kopš: %s"
 
 #: src/app/main/ui/settings/subscription.cljs:759, src/app/main/ui/settings/subscription.cljs:774, src/app/main/ui/settings/subscription.cljs:790, src/app/main/ui/settings/subscription.cljs:810
 msgid "subscription.settings.more-information"
@@ -3815,7 +3810,7 @@ msgstr "Vairāk informācijas"
 
 #: src/app/main/ui/settings/subscription.cljs:740
 msgid "subscription.settings.other-plans"
-msgstr "Citi Penpot plāni"
+msgstr "Citi Ostrae plāni"
 
 #: src/app/main/ui/settings/subscription.cljs:783
 msgid "subscription.settings.price-organization-month"
@@ -3880,75 +3875,75 @@ msgstr[2] "Atlasīti %s uzaicinājumi"
 
 #: src/app/main/ui/dashboard/files.cljs:219
 msgid "title.dashboard.files"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:55
 msgid "title.dashboard.font-providers"
-msgstr "Fontu nodrošinātāji - %s - Penpot"
+msgstr "Fontu nodrošinātāji - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:54
 msgid "title.dashboard.fonts"
-msgstr "Fonti - %s - Penpot"
+msgstr "Fonti - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/projects.cljs:375
 msgid "title.dashboard.projects"
-msgstr "Projekti - %s - Penpot"
+msgstr "Projekti - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/search.cljs:51
 msgid "title.dashboard.search"
-msgstr "Meklēšana - %s - Penpot"
+msgstr "Meklēšana - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/libraries.cljs:62
 msgid "title.dashboard.shared-libraries"
-msgstr "Koplietojamās bibliotēkas - %s - Penpot"
+msgstr "Koplietojamās bibliotēkas - %s - Ostrae"
 
 #: src/app/main/ui/auth/verify_token.cljs:83, src/app/main/ui/auth.cljs:40
 msgid "title.default"
-msgstr "Penpot - Modelēšanas brīvība komandām"
+msgstr "Ostrae - Modelēšanas brīvība komandām"
 
 #: src/app/main/ui/settings/feedback.cljs:164
 msgid "title.settings.feedback"
-msgstr "Sniegt atsauksmes - Penpot"
+msgstr "Sniegt atsauksmes - Ostrae"
 
 #: src/app/main/ui/settings/notifications.cljs:45
 msgid "title.settings.notifications"
-msgstr "Paziņojumi - Penpot"
+msgstr "Paziņojumi - Ostrae"
 
 #: src/app/main/ui/settings/options.cljs:129
 msgid "title.settings.options"
-msgstr "Iestatījumi - Penpot"
+msgstr "Iestatījumi - Ostrae"
 
 #: src/app/main/ui/settings/password.cljs:121
 msgid "title.settings.password"
-msgstr "Parole - Penpot"
+msgstr "Parole - Ostrae"
 
 #: src/app/main/ui/settings/profile.cljs:153
 msgid "title.settings.profile"
-msgstr "Profils - Penpot"
+msgstr "Profils - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1256
 msgid "title.team-invitations"
-msgstr "Uzaicinājumi - %s - Penpot"
+msgstr "Uzaicinājumi - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:636
 msgid "title.team-members"
-msgstr "Dalībnieki - %s - Penpot"
+msgstr "Dalībnieki - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1653
 msgid "title.team-settings"
-msgstr "Iestatījumi - %s - Penpot"
+msgstr "Iestatījumi - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1546
 msgid "title.team-webhooks"
-msgstr "Tīmekļa aizķeres - %s - Penpot"
+msgstr "Tīmekļa aizķeres - %s - Ostrae"
 
 #: src/app/main/ui/viewer.cljs:433
 msgid "title.viewer"
-msgstr "%s - skatīšana - Penpot"
+msgstr "%s - skatīšana - Ostrae"
 
 #: src/app/main/ui/workspace.cljs:240
 msgid "title.workspace"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/ds/controls/utilities/token_field.cljs:120, src/app/main/ui/workspace/sidebar/options/menus/token_typography_row.cljs:83, src/app/main/ui/workspace/sidebar/options/rows/color_row.cljs:172
 msgid "token-actions.detach-token"
@@ -4760,7 +4755,7 @@ msgstr "Jāmēģina izmantot šāda uzbūve:"
 #: src/app/main/ui/workspace/sidebar/options/menus/variants_help_modal.cljs:54
 msgid "workspace.options.component.variants-help-modal.intro"
 msgstr ""
-"Lai paturētu izmaiņas, kad pārslēdzas starp variantiem, Penpot savieno "
+"Lai paturētu izmaiņas, kad pārslēdzas starp variantiem, Ostrae savieno "
 "slāņus, kuriem:"
 
 #: src/app/main/ui/workspace/sidebar/options/menus/variants_help_modal.cljs:67
@@ -6707,9 +6702,7 @@ msgstr "Atvērt versiju izvēlni"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr ""
-"Ja ir vēlēšanās palielināt šo ierobežojumu, jāraksta mums uz "
-"[support@penpot.app](%s)"
+msgstr "Ja ir vēlēšanās palielināt šo ierobežojumu, jāraksta mums uz [support@ostrae.ai](%s)"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"

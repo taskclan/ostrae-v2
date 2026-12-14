@@ -177,11 +177,8 @@
 ;; Where an organization (a Taskclan workspace) is managed: its people,
 ;; roles and billing.
 (def business-center-uri  (obj/get global "penpotBusinessCenterURI" "https://business.taskclan.com/"))
-(def flex-help-uri        (obj/get global "penpotGridHelpURI" "https://help.penpot.app/user-guide/flexible-layouts/"))
-(def grid-help-uri        (obj/get global "penpotGridHelpURI" "https://help.penpot.app/user-guide/flexible-layouts/"))
-(def plugins-list-uri     (obj/get global "penpotPluginsListURI" "https://penpot.app/penpothub/plugins"))
 (def plugins-whitelist    (into #{} (obj/get global "penpotPluginsWhitelist" [])))
-(def templates-uri        (obj/get global "penpotTemplatesURI" "https://penpot.github.io/penpot-files/"))
+(def templates-uri        (obj/get global "penpotTemplatesURI"))
 (def upload-chunk-size    (obj/get global "penpotUploadChunkSize" (* 1024 1024 25))) ;; 25 MiB
 
 ;; We set the current parsed flags under common for make
@@ -339,7 +336,6 @@
   (obj/set! global "penpotAddEventCallback" add-event-callback))
 
 (def mcp-server-url (-> public-uri u/ensure-path-slash (u/join "mcp/stream") str))
-(def mcp-help-center-uri "https://help.penpot.app/mcp/")
 
 ;; --- Helper Functions
 

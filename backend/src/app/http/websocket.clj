@@ -501,7 +501,10 @@
 (defmethod handle-message :unsubscribe-file
   [cfg {:keys [::ws/id] :as wsp} {:keys [file-id] :as params}]
   (l/trace :fn "handle-message" :event "unsubscribe-file" :file-id file-id :conn-id id)
-  (close-file-subscription cfg wsp file-id))
+  (close-file-subscription cfg wsp file-id)
+  ;; Return nothing: the io loop sends any map result to the client, and
+  ;; close-file-subscription's result is the connection state (with channels).
+  nil)
 
 (defmethod handle-message :keepalive
   [_ _ _]

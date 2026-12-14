@@ -40,7 +40,7 @@
 (def ^:private artifact
   "What the user sees of the package an export produces. A single name
   describes a set of files, so it does not come from any of them."
-  {:filename "export.penpot"
+  {:filename "export.ostrae"
    :mtype    "application/zip"})
 
 (def schema:result
@@ -73,7 +73,7 @@
     (doseq [file-id file-ids]
       (files/check-read-permissions! cfg profile-id file-id))
 
-    (let [output (tmp/tempfile* :suffix ".penpot")
+    (let [output (tmp/tempfile* :suffix ".ostrae")
           cfg    (bfc/export-cfg cfg {:file-ids    file-ids
                                       :export-type (:export-type params)
                                       :output      output})]

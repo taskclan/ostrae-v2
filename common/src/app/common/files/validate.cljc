@@ -1259,7 +1259,8 @@
   (reduce (fn [page-ids {:keys [type page-id id page object-type object-id]}]
             (case type
               (:add-obj :mod-obj :del-obj :fix-obj :mov-objects :reorder-children :reg-objects
-                        :set-guide :set-flow :set-default-grid :set-comment-thread-position)
+                        :set-guide :set-flow :set-default-grid :set-comment-thread-position
+                        :set-video-timeline :set-video-clip :set-video-media)
               (cond-> page-ids (some? page-id) (conj page-id))
 
               :add-page

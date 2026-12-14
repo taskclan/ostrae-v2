@@ -7,7 +7,6 @@
 (ns app.main.ui.dashboard.placeholder
   (:require-macros [app.main.style :as stl])
   (:require
-   [app.main.data.event :as ev]
    [app.main.store :as st]
    [app.main.ui.dashboard.import :as udi]
    [app.main.ui.ds.foundations.assets.icon :refer [icon*] :as i]
@@ -22,14 +21,6 @@
   {::mf/private true}
   [{:keys [on-create on-finish-import project-id]}]
   (let [file-input       (mf/use-ref nil)
-
-        on-add-library
-        (mf/use-fn
-         (fn [_]
-           (st/emit! (ev/event {::ev/name "explore-libraries-click"
-                                ::ev/origin "dashboard"
-                                :section "empty-placeholder-projects"}))
-           (dom/open-new-window "https://penpot.app/penpothub/libraries-templates")))
 
         on-import
         (mf/use-fn #(dom/click (mf/ref-val file-input)))]
@@ -50,14 +41,6 @@
        (tr "dashboard.empty-project.import")]
       [:div {:class (stl/css :empty-project-card-subtitle)}
        (tr "dashboard.empty-project.import-penpot")]]
-
-     [:div {:class (stl/css :empty-project-card)
-            :on-click on-add-library
-            :title (tr "dashboard.empty-project.go-to-libraries")}
-      [:div {:class (stl/css :empty-project-card-title)}
-       (tr "dashboard.empty-project.add-library")]
-      [:div {:class (stl/css :empty-project-card-subtitle)}
-       (tr "dashboard.empty-project.explore")]]
 
      [:> udi/import-form* {:ref file-input
                            :project-id project-id

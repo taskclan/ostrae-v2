@@ -731,6 +731,36 @@
   {:fonts          (f/get-content-fonts content)
    :fallback-fonts (fonts-from-text-content content false)})
 
+(defonce ^:private texts-waiting-for-faces
+  ;; Face key -> ids of the texts laid out before that face was stored.
+  (atom {}))
+
+(defn note-texts-waiting-for-faces
+  "Remember `shape-id` under every face in `fonts` that WASM can't use yet, so
+   the text is laid out again when the face arrives. Every text upload lands
+   here, including the ones that only measure a text and drop the font
+   requests (those ride on a request another upload started)."
+  [shape-id fonts]
+  (doseq [font fonts]
+    (let [font-data (f/make-font-data font)]
+      (when-not (f/font-ready? font-data)
+        (swap! texts-waiting-for-faces update (f/font-data-key font-data) (fnil conj #{}) shape-id)))))
+
+(defn relayout-texts-for-face
+  "Lay out again the texts that were waiting for the face `face-key`, which
+   was just stored (or failed, so its fallback is final), and redraw."
+  [face-key]
+  (when-let [ids (get @texts-waiting-for-faces face-key)]
+    (swap! texts-waiting-for-faces dissoc face-key)
+    (when (wasm/live?)
+      (run! f/force-update-text-layout ids)
+      (request-render "face-stored"))))
+
+(defonce relayout-on-face-stored
+  ;; One subscription for the app's lifetime.
+  (rx/subs! relayout-texts-for-face
+            (rx/merge f/font-stored-stream f/font-storage-failed-stream)))
+
 (defn- upload-text-content
   [shape-id content {:keys [fonts fallback-fonts]}]
 
@@ -747,6 +777,7 @@
     (text-api/set-vertical-align (get content :vertical-align))
 
     (let [result (f/store-fonts (concat fonts fallback-fonts))]
+      (note-texts-waiting-for-faces shape-id (concat fonts fallback-fonts))
       (t/write-content content)
       (f/load-fallback-fonts-for-editor! fallback-fonts)
       (h/call wasm/internal-module "_update_shape_text_layout")
@@ -1726,29 +1757,59 @@
           (sync-stale-text-selrects! affected-shapes))
         (update-text-layouts text-ids)))))
 
+(def ^:private pending-font-timeout
+  "How long a text waits for a face another text's request is already fetching."
+  30000)
+
+(defn await-pending-faces
+  "Completes once every face key in `pending-faces` is stored or has failed
+  (or after `timeout` ms). Font requests are shared per URL, so a text that
+  needs a face another text is already fetching gets no fetch callback of its
+  own; this is how it still learns when its face arrives. Subscribe in the same
+  tick the keys were read: the streams carry no history."
+  ([pending-faces] (await-pending-faces pending-faces pending-font-timeout))
+  ([pending-faces timeout]
+   (if (empty? pending-faces)
+     (rx/empty)
+     (->> (rx/merge f/font-stored-stream f/font-storage-failed-stream)
+          (rx/filter #(contains? pending-faces %))
+          (rx/scan disj pending-faces)
+          (rx/filter empty?)
+          (rx/take 1)
+          (rx/take-until (rx/timer timeout))
+          (rx/ignore)))))
+
 (defn process-pending
   [shapes thumbnails full text-font-state on-complete]
   (let [pending-thumbnails
         (d/index-by :key :callback thumbnails)
 
         pending-full
-        (d/index-by :key :callback full)]
+        (d/index-by :key :callback full)
+
+        pending-faces
+        (:pending-faces text-font-state)]
 
     ;; Run text layouts synchronously so shapes are immediately correct.
     (let [text-ids (into [] (comp (filter cfh/text-shape?) (map :id)) shapes)]
       (when (seq text-ids)
         (update-text-layouts text-ids)))
 
-    (if (or (seq pending-thumbnails) (seq pending-full))
-      (->> (rx/concat
-            (->> (rx/from (vals pending-thumbnails))
-                 (rx/merge-map (fn [callback] (if (fn? callback) (callback) (rx/empty))))
-                 (rx/reduce conj [])
-                 (rx/catch #(rx/empty)))
-            (->> (rx/from (vals pending-full))
-                 (rx/mapcat (fn [callback] (if (fn? callback) (callback) (rx/empty))))
-                 (rx/reduce conj [])
-                 (rx/catch #(rx/empty))))
+    (if (or (seq pending-thumbnails) (seq pending-full) (seq pending-faces))
+      (->> (rx/merge
+            ;; Faces whose request belongs to another text resolve here. Run
+            ;; alongside the fetches, never after them: one of those fetches
+            ;; may be the request that stores the face.
+            (await-pending-faces pending-faces)
+            (rx/concat
+             (->> (rx/from (vals pending-thumbnails))
+                  (rx/merge-map (fn [callback] (if (fn? callback) (callback) (rx/empty))))
+                  (rx/reduce conj [])
+                  (rx/catch #(rx/empty)))
+             (->> (rx/from (vals pending-full))
+                  (rx/mapcat (fn [callback] (if (fn? callback) (callback) (rx/empty))))
+                  (rx/reduce conj [])
+                  (rx/catch #(rx/empty)))))
            (rx/subs!
             noop-fn
             noop-fn

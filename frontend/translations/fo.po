@@ -48,8 +48,6 @@ msgstr "Innrita her."
 #: src/app/main/ui/auth/login.cljs:298
 msgid "auth.login-tagline"
 msgstr ""
-"Penpot er eitt ókeypis formgevingstól við opnari keldukotu, at nýta til "
-"Formgávu og Forritanar samstarv"
 
 #: src/app/main/ui/auth/login.cljs:255
 msgid "auth.login-with-github-submit"
@@ -153,7 +151,7 @@ msgstr "Gev út"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "Allir Penpot brúkarar"
+msgstr "Allir Ostrae brúkarar"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"
@@ -229,7 +227,7 @@ msgstr "Toymisleiðsla"
 
 #: src/app/main/ui/dashboard/projects.cljs:97
 msgid "dasboard.team-hero.text"
-msgstr "Penpot er fyri toymum. Bjóða limum at arbeiða saman á verkætlanir og fílur"
+msgstr "Ostrae er fyri toymum. Bjóða limum at arbeiða saman á verkætlanir og fílur"
 
 #: src/app/main/ui/dashboard/projects.cljs:95
 msgid "dasboard.team-hero.title"
@@ -253,7 +251,7 @@ msgstr "Stovna nýtt toymi"
 
 #: src/app/main/ui/components/context_menu_a11y.cljs:304
 msgid "dashboard.default-team-name"
-msgstr "Títt Penpot"
+msgstr "Títt Ostrae"
 
 #: src/app/main/ui/dashboard/organization_team_switch_menus.cljs:227, src/app/main/ui/dashboard/team_form.cljs:157
 msgid "dashboard.delete-team"
@@ -261,7 +259,7 @@ msgstr "Strika toymi"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:329, src/app/main/ui/workspace/main_menu.cljs:738
 msgid "dashboard.download-binary-file"
-msgstr "Heinta Penpot fílu (.penpot)"
+msgstr "Heinta Ostrae fílu (.ostrae)"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:302, src/app/main/ui/dashboard/project_menu.cljs:94
 msgid "dashboard.duplicate"
@@ -273,7 +271,7 @@ msgstr "Tvítak %s fílur"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:279
 msgid "dashboard.export-binary-multi"
-msgstr "Heinta %s Penpot fílur (.penpot)"
+msgstr "Heinta %s Ostrae fílur (.ostrae)"
 
 #: src/app/main/ui/workspace/main_menu.cljs:746
 msgid "dashboard.export-frames"
@@ -293,7 +291,7 @@ msgstr "Útflyt"
 
 #: src/app/main/ui/exports/assets.cljs:175
 msgid "dashboard.export-shapes.how-to-link"
-msgstr "Upplýsingar um hvussu tú setur útflytingar í Penpot."
+msgstr "Upplýsingar um hvussu tú setur útflytingar í Ostrae."
 
 #: src/app/main/ui/exports/assets.cljs:170
 msgid "dashboard.export-shapes.no-elements"
@@ -323,7 +321,7 @@ msgstr "Legg øll afturat"
 
 #: src/app/main/ui/dashboard/project_menu.cljs:110
 msgid "dashboard.import"
-msgstr "Innflyt Penpot fílur"
+msgstr "Innflyt Ostrae fílur"
 
 #: src/app/main/data/imports.cljs:272, src/app/main/data/imports.cljs:275, src/app/main/ui/dashboard/import.cljs:343
 msgid "dashboard.import.analyze-error"
@@ -571,11 +569,11 @@ msgstr[1] "Strikar fílur"
 
 #: src/app/main/ui/dashboard/files.cljs:219
 msgid "title.dashboard.files"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/settings/profile.cljs:153
 msgid "title.settings.profile"
-msgstr "Vangamynd - Penpot"
+msgstr "Vangamynd - Ostrae"
 
 #: src/app/main/ui/workspace/main_menu.cljs:1026
 msgid "workspace.header.menu.option.file"

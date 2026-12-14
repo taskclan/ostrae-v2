@@ -23,12 +23,12 @@
         [:img {:src "images/features/2.19-slide-0.jpg"
                :class (stl/css :start-image)
                :border "0"
-               :alt "Penpot 2.19 is here!"}]
+               :alt "Ostrae 2.19 is here!"}]
 
         [:div {:class (stl/css :modal-content)}
          [:div {:class (stl/css :modal-header)}
           [:h1 {:class (stl/css :modal-title)}
-           "What’s new in Penpot?"]
+           "What’s new in Ostrae?"]
 
           [:div {:class (stl/css :version-tag)}
            (dm/str "Version " version)]]
@@ -95,10 +95,10 @@
 
          [:div {:class (stl/css :feature)}
           [:p {:class (stl/css :feature-content)}
-           "You can now reassign any keyboard shortcut in Penpot. Search by action or by key combination, record a new binding, and Penpot warns you if it is already taken. Reset one shortcut or all of them whenever you want."]
+           "You can now reassign any keyboard shortcut in Ostrae. Search by action or by key combination, record a new binding, and Ostrae warns you if it is already taken. Reset one shortcut or all of them whenever you want."]
 
           [:p {:class (stl/css :feature-content)}
-           "Great news if you type on AZERTY, QWERTZ, or any other keyboard layout, and for anyone who wants Penpot to match their muscle memory. You can also export and import your setup to take it with you."]]
+           "Great news if you type on AZERTY, QWERTZ, or any other keyboard layout, and for anyone who wants Ostrae to match their muscle memory. You can also export and import your setup to take it with you."]]
 
          [:div {:class (stl/css :navigation)}
           [:> c/navigation-bullets*
@@ -130,7 +130,7 @@
            "The path editor gets a full refresh: smoother freehand curves that keep sharp corners sharp, the path toolbar available while you draw, node snapping on by default, and the ability to continue drawing from existing nodes and segments. Hold Shift to snap angles in 15° steps."]
 
           [:p {:class (stl/css :feature-content)}
-           "The result: everything you need to draw your own icons and bring any illustration you can imagine to life, without leaving Penpot."]]
+           "The result: everything you need to draw your own icons and bring any illustration you can imagine to life, without leaving Ostrae."]]
 
          [:div {:class (stl/css :navigation)}
           [:> c/navigation-bullets*

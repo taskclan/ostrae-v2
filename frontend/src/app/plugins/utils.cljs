@@ -154,7 +154,7 @@
 
 (defn- shape-not-found
   [id]
-  (ex-info (dm/str "[PENPOT PLUGIN] Shape not found: " id)
+  (ex-info (dm/str "[OSTRAE PLUGIN] Shape not found: " id)
            {:type ::shape-not-found}))
 
 (defn check-shape-located
@@ -314,7 +314,7 @@
 (defn check-editable-tokens
   [file-id]
   (when-not (dwtl/editable-tokens? @st/state file-id)
-    (throw (js/Error. (dm/str "[PENPOT PLUGIN] Cannot modify tokens in an external library")))))
+    (throw (js/Error. (dm/str "[OSTRAE PLUGIN] Cannot modify tokens in an external library")))))
 
 (defn throw-validation-errors?
   [plugin-id]
@@ -324,15 +324,15 @@
 (defn display-not-valid
   [code value]
   (if (some? value)
-    (.error js/console (dm/str "[PENPOT PLUGIN] Value not valid: " value ". Code: " code))
-    (.error js/console (dm/str "[PENPOT PLUGIN] Value not valid. Code: " code)))
+    (.error js/console (dm/str "[OSTRAE PLUGIN] Value not valid: " value ". Code: " code))
+    (.error js/console (dm/str "[OSTRAE PLUGIN] Value not valid. Code: " code)))
   nil)
 
 (defn throw-not-valid
   [code value]
   (if (some? value)
-    (throw (js/Error. (dm/str "[PENPOT PLUGIN] Value not valid: " value ". Code: " code)))
-    (throw (js/Error. (dm/str "[PENPOT PLUGIN] Value not valid. Code: " code)))))
+    (throw (js/Error. (dm/str "[OSTRAE PLUGIN] Value not valid: " value ". Code: " code)))
+    (throw (js/Error. (dm/str "[OSTRAE PLUGIN] Value not valid. Code: " code)))))
 
 (defn not-valid
   [plugin-id code value]
@@ -343,7 +343,7 @@
 (defn reject-not-valid
   "Rejects a promise with the standard invalid-value Error and logs it."
   [reject code value]
-  (let [msg (dm/str "[PENPOT PLUGIN] Value not valid: " value ". Code: " code)]
+  (let [msg (dm/str "[OSTRAE PLUGIN] Value not valid: " value ". Code: " code)]
     (.error js/console msg)
     (reject (js/Error. msg))))
 

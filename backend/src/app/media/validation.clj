@@ -111,6 +111,68 @@
   {"wOFF" "font/woff"
    "wOF2" "font/woff2"})
 
+(def ^:private mp4-brands
+  "Major brands of the ISO base media files Penpot takes as
+  `video/mp4`. The magic database knows only some of them (it misses
+  `iso5`, which many encoders write). Image brands such as `heic` or
+  `avif` stay out on purpose."
+  #{"isom" "iso2" "iso3" "iso4" "iso5" "iso6" "iso7" "iso8" "iso9"
+    "mp41" "mp42" "avc1" "dash" "M4V " "M4VH" "M4VP" "msnv" "f4v "})
+
+(defn- read-ftyp-brand
+  "The major brand of the ISO base media file at `path`: the four
+  bytes after an `ftyp` box type at offset 4. Returns nil when the
+  file has no leading `ftyp` box or cannot be read."
+  [^Path path]
+  (try
+    (with-open [in (java.io.FileInputStream. (str path))]
+      (let [buf (byte-array 12)
+            n   (.readNBytes in buf 0 12)]
+        (when (and (= n 12)
+                   (= "ftyp" (String. ^bytes buf 4 4 "US-ASCII")))
+          (String. ^bytes buf 8 4 "US-ASCII"))))
+    (catch Exception _ nil)))
+
+(def ^:private m4a-brands
+  "Major brands of ISO base media files that hold sound alone."
+  #{"M4A " "M4B " "M4P " "F4A "})
+
+(defn- ftyp->mtype
+  [brand]
+  (cond
+    (= brand "qt  ") "video/quicktime"
+    (contains? m4a-brands brand) "audio/mp4"
+    (contains? mp4-brands brand) "video/mp4"))
+
+(defn- read-head-bytes
+  "The first `n` bytes of the file at `path`, or nil when it is shorter
+  or cannot be read."
+  [^Path path n]
+  (try
+    (with-open [in (java.io.FileInputStream. (str path))]
+      (let [buf (byte-array n)]
+        (when (= n (.readNBytes in buf 0 n))
+          buf)))
+    (catch Exception _ nil)))
+
+(defn- read-audio-mtype
+  "The sound file kind the leading bytes of the file at `path` name: a
+  WAVE RIFF header, an Ogg page, an ID3 tag or an MPEG audio frame
+  sync. Nil for anything else."
+  [^Path path]
+  (when-let [^bytes buf (read-head-bytes path 12)]
+    (let [ascii (fn [from len] (String. buf (int from) (int len) "US-ASCII"))
+          b0    (bit-and (aget buf 0) 0xff)
+          b1    (bit-and (aget buf 1) 0xff)]
+      (cond
+        (and (= "RIFF" (ascii 0 4)) (= "WAVE" (ascii 8 4))) "audio/wav"
+        (= "OggS" (ascii 0 4)) "audio/ogg"
+        (= "ID3" (ascii 0 3)) "audio/mpeg"
+        ;; Frame sync, and a layer other than 0 (which ADTS AAC uses).
+        (and (= b0 0xff)
+             (= 0xe0 (bit-and b1 0xe0))
+             (not= 0 (bit-and b1 0x06))) "audio/mpeg"))))
+
 (def ^:private svg-probe-bytes
   "How many leading bytes the SVG root probe reads. The root element
   of a real document sits at the top; 64KB leaves room for a long
@@ -224,13 +286,18 @@
   [^Path path]
   (try
     (when (and (some? path) (fs/exists? path))
-      (let [^ContentInfo info (.findMatch magic-util (str path))]
-        (if (some? info)
-          (let [raw (normalize-mtype (.getMimeType info))]
-            (if (some? raw)
-              (get simplemagic-aliases raw raw)
-              (get magic-name->mtype (.getName info))))
-          (get four-cc->mtype (read-four-cc path)))))
+      ;; An ISO base media file names its own kind in the `ftyp` box;
+      ;; magic misreads several MP4 brands (nothing for `iso5`,
+      ;; `video/3gpp` for `avc1`), so the brand speaks first.
+      (or (some-> (read-ftyp-brand path) ftyp->mtype)
+          (read-audio-mtype path)
+          (let [^ContentInfo info (.findMatch magic-util (str path))]
+            (if (some? info)
+              (let [raw (normalize-mtype (.getMimeType info))]
+                (if (some? raw)
+                  (get simplemagic-aliases raw raw)
+                  (get magic-name->mtype (.getName info))))
+              (get four-cc->mtype (read-four-cc path))))))
     (catch Exception _ nil)))
 
 (defn- svg-declared?
@@ -248,6 +315,9 @@
   [declared sniffed path]
   (and (some? declared)
        (or (= declared sniffed)
+           ;; Many M4A files carry a video brand (`isom`, `mp42`) though
+           ;; they hold sound alone; the container is the same.
+           (and (= declared "audio/mp4") (= sniffed "video/mp4"))
            (and (svg-declared? declared)
                 (or (nil? sniffed)
                     (contains? #{"application/xml" "text/xml"} sniffed))
@@ -300,6 +370,24 @@
       (ex/raise :type :restriction
                 :code :media-max-file-size-reached
                 :hint (str/ffmt "the uploaded file size % is greater than the maximum %"
+                                disk-size
+                                max-size)))
+    upload))
+
+(defn check-video-size
+  "Rejects when the file bytes on disk exceed the configured
+  `:video-max-file-size` limit. Only the file at `:path` counts."
+  [upload]
+  (let [max-size  (cf/get :video-max-file-size)
+        disk-size (real-size (:path upload))]
+    (when (nil? disk-size)
+      (ex/raise :type :validation
+                :code :params-validation
+                :hint "invalid upload path"))
+    (when (> disk-size max-size)
+      (ex/raise :type :restriction
+                :code :video-max-file-size-reached
+                :hint (str/ffmt "the uploaded video size % is greater than the maximum %"
                                 disk-size
                                 max-size)))
     upload))

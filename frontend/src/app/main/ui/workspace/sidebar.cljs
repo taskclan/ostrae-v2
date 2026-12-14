@@ -32,6 +32,7 @@
    [app.main.ui.workspace.comments :refer [comments-sidebar*]]
    [app.main.ui.workspace.left-header :refer [left-header*]]
    [app.main.ui.workspace.right-header :refer [right-header*]]
+   [app.main.ui.workspace.sidebar.ai-panel :refer [ai-panel*]]
    [app.main.ui.workspace.sidebar.assets :refer [assets-toolbox*]]
    [app.main.ui.workspace.sidebar.debug :refer [debug-panel*]]
    [app.main.ui.workspace.sidebar.history :refer [history-toolbox*]]
@@ -42,6 +43,7 @@
    [app.main.ui.workspace.sidebar.sitemap :refer [sitemap*]]
    [app.main.ui.workspace.sidebar.versions :refer [menu-open-ref versions-toolbox*]]
    [app.main.ui.workspace.tokens.sidebar :refer [tokens-sidebar-tab*]]
+   [app.main.ui.workspace.video.inspector :refer [video-inspector*]]
    [app.util.dom :as dom]
    [app.util.i18n :refer [tr]]
    [rumext.v2 :as mf]))
@@ -130,10 +132,13 @@
         shortcuts?     (contains? layout :shortcuts)
         show-debug?    (contains? layout :debug-panel)
 
+        ai-panel?      (and (contains? cf/flags :mcp) (not mode-inspect?))
+
         section        (cond
                          (or mode-inspect? (contains? layout :layers)) :layers
                          (contains? layout :assets) :assets
-                         (contains? layout :tokens) :tokens)
+                         (contains? layout :tokens) :tokens
+                         (contains? layout :ai) :ai)
 
         {on-pointer-down :on-pointer-down
          on-lost-pointer-capture :on-lost-pointer-capture
@@ -150,22 +155,26 @@
              (st/emit! (ev/event {::ev/name "open-tokens-tab"})))))
 
         tabs
-        (mf/with-memo [mode-inspect? design-tokens?]
-          (if ^boolean mode-inspect?
-            [{:label (tr "workspace.sidebar.layers")
-              :id "layers"}]
-            (if ^boolean design-tokens?
-              [{:label (tr "workspace.sidebar.layers")
-                :id "layers"}
-               {:label (tr "workspace.toolbar.assets")
-                :id "assets"}
-               ;; This string is intentionally not translated.
-               {:label "Tokens"
-                :id "tokens"}]
-              [{:label (tr "workspace.sidebar.layers")
-                :id "layers"}
-               {:label (tr "workspace.toolbar.assets")
-                :id "assets"}])))
+        (mf/with-memo [mode-inspect? design-tokens? ai-panel?]
+          (let [base (if ^boolean mode-inspect?
+                       [{:label (tr "workspace.sidebar.layers")
+                         :id "layers"}]
+                       (if ^boolean design-tokens?
+                         [{:label (tr "workspace.sidebar.layers")
+                           :id "layers"}
+                          {:label (tr "workspace.toolbar.assets")
+                           :id "assets"}
+                          ;; This string is intentionally not translated.
+                          {:label "Tokens"
+                           :id "tokens"}]
+                         [{:label (tr "workspace.sidebar.layers")
+                           :id "layers"}
+                          {:label (tr "workspace.toolbar.assets")
+                           :id "assets"}]))]
+            ;; This string is intentionally not translated until the panel copy is final.
+            (cond-> base
+              ai-panel? (conj {:label "AI"
+                               :id "ai"}))))
 
         aside-class
         (stl/css-case :left-sidebar      true
@@ -226,6 +235,9 @@
               :active-tokens active-tokens
               :resolved-active-tokens resolved-active-tokens
               :scroll-store scroll-store}]
+
+            :ai
+            [:> ai-panel* {}]
 
             :layers
             [:> layers-content* {:layout layout
@@ -309,7 +321,7 @@
          [:> history-toolbox*]])]]))
 
 (mf/defc right-sidebar*
-  [{:keys [layout section file-id page-id drawing-tool active-tokens] :as props}]
+  [{:keys [layout section file-id page-id drawing-tool active-tokens is-video] :as props}]
   (let [is-comments?     (= drawing-tool :comments)
         is-history?      (contains? layout :document-history)
         is-scale?        (contains? layout :scale-text)
@@ -386,6 +398,9 @@
           is-scale?
           [:> scale-sidebar* {}]
 
+          ^boolean is-video
+          [:> video-inspector* {:page-id page-id}]
+
           :else
           (let [props (mf/spread-props props
                                        {:on-change-section on-change-section
@@ -393,7 +408,7 @@
             [:> options-toolbox* props]))]]]]))
 
 (mf/defc sidebar*
-  [{:keys [layout file file-id page-id section drawing-tool selected scroll-store]}]
+  [{:keys [layout file file-id page-id section drawing-tool selected scroll-store is-video]}]
   (let [tokens-lib
         (mf/deref refs/tokens-lib)
 
@@ -459,6 +474,7 @@
                           :file file
                           :file-id file-id
                           :page-id page-id
+                          :is-video is-video
                           :tokens-lib tokens-lib
                           :active-tokens (if tokenscript?
                                            tokenscript-resolved-active-tokens

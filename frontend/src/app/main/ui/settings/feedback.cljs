@@ -127,7 +127,7 @@
       [:p {:class (stl/css :field-text)} (tr "feedback.penpot.link")]
       [:& fm/input {:label ""
                     :name :error-href
-                    :placeholder "https://penpot.app/"
+                    :placeholder "https://"
                     :show-success? true}]
 
       (when report
@@ -139,24 +139,7 @@
      [:> fm/submit-button*
       {:label (if @loading (tr "labels.sending") (tr "labels.send"))
        :class (stl/css :feedback-button-link)
-       :disabled @loading}]
-
-     [:hr]
-
-     [:h2 {:class (stl/css :feedback-title)} (tr "feedback.other-ways-contact")]
-
-
-     [:a {:class (stl/css :link)
-          :href "https://community.penpot.app"
-          :target "_blank"}
-      (tr "feedback.discourse-title")]
-     [:p {:class (stl/css :field-text :bottom-margin)} (tr "feedback.discourse-subtitle1")]
-
-     [:a {:class (stl/css :link)
-          :href "https://x.com/penpotapp"
-          :target "_blank"}
-      (tr "feedback.twitter-title")]
-     [:p {:class (stl/css :field-text)} (tr "feedback.twitter-subtitle1")]]))
+       :disabled @loading}]]))
 
 (mf/defc feedback-page*
   [{:keys [error-report-id] :as props}]

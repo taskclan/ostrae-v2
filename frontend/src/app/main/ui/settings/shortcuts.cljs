@@ -481,7 +481,7 @@
                                 (str/replace #"[^a-zA-Z0-9\-_ ]" "")
                                 (str/replace #"\s+" "_"))
                    date     (.slice (.toISOString (js/Date.)) 0 10)
-                   filename (str "penpot-shortcuts-" fullname "-" date ".json")]
+                   filename (str "ostrae-shortcuts-" fullname "-" date ".json")]
                (->> (wapi/create-blob shortcuts-json "application/json")
                     (dom/trigger-download filename))))))
 

@@ -208,8 +208,8 @@
 }
 
 .nitrate-banner {
-  --nitrate-enterprise-gradient-start: var(--color-accent-success);
-  --nitrate-enterprise-gradient-end: var(--color-token-border);
+  --nitrate-enterprise-gradient-start: var(--color-accent-primary-muted);
+  --nitrate-enterprise-gradient-end: var(--color-background-quaternary);
 
   :global(.light) & {
     --nitrate-enterprise-gradient-start: var(--color-background-info);

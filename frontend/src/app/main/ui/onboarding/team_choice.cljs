@@ -40,7 +40,7 @@
   {::mf/private true}
   []
   [:div {:class (stl/css :modal-info)}
-   [:img {:src "images/form/slide-final-team.svg"}]
+   [:img {:src "images/form/slide-final-team-ostrae.svg"}]
 
    [:div {:class (stl/css :modal-info-desc)}
     [:> heading* {:level 2

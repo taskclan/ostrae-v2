@@ -52,8 +52,6 @@ msgstr "Buradan oturum açın."
 #: src/app/main/ui/auth/login.cljs:298
 msgid "auth.login-tagline"
 msgstr ""
-"Penpot, tasarım ve kod iş birliği için özgür ve açık kaynaklı tasarım "
-"aracıdır"
 
 #: src/app/main/ui/auth/login.cljs:255
 msgid "auth.login-with-github-submit"
@@ -180,7 +178,7 @@ msgstr "Yayınla"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "Tüm Penpot kullanıcıları"
+msgstr "Tüm Ostrae kullanıcıları"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"
@@ -257,7 +255,7 @@ msgstr "Takım yönetimi"
 #: src/app/main/ui/dashboard/projects.cljs:97
 msgid "dasboard.team-hero.text"
 msgstr ""
-"Penpot takımlar içindir. Üyeleri projeler ve dosyalar üzerinde birlikte "
+"Ostrae takımlar içindir. Üyeleri projeler ve dosyalar üzerinde birlikte "
 "çalışmaya davet edin"
 
 #: src/app/main/ui/dashboard/projects.cljs:95
@@ -314,7 +312,7 @@ msgstr ""
 
 #: src/app/main/ui/dashboard/check_updates.cljs:309
 msgid "dashboard.check-updates.available-title"
-msgstr "YENİ BİR PENPOT SÜRÜMÜ VAR"
+msgstr "YENİ BİR OSTRAE SÜRÜMÜ VAR"
 
 #: src/app/main/ui/dashboard/check_updates.cljs:341
 msgid "dashboard.check-updates.highlights-title"
@@ -338,7 +336,7 @@ msgstr "Ağ veya örnek yapılandırmanızı gözden geçirin ve tekrar deneyin.
 
 #: src/app/main/ui/dashboard/check_updates.cljs:226
 msgid "dashboard.check-updates.unable-message"
-msgstr "Bu kurulum, Penpot sürümleri hizmetine erişemedi."
+msgstr "Bu kurulum, Ostrae sürümleri hizmetine erişemedi."
 
 #: src/app/main/ui/dashboard/check_updates.cljs:215
 msgid "dashboard.check-updates.unable-title"
@@ -350,7 +348,7 @@ msgstr "En son kararlı sürümü kullanıyorsunuz:"
 
 #: src/app/main/ui/dashboard/check_updates.cljs:254
 msgid "dashboard.check-updates.uptodate-title"
-msgstr "PENPOT GÜNCEL"
+msgstr "OSTRAE GÜNCEL"
 
 #: src/app/main/ui/dashboard/check_updates.cljs:371
 msgid "dashboard.check-updates.view-changelog"
@@ -382,7 +380,7 @@ msgstr "Bu sürümü sabitle"
 
 #: src/app/main/ui/components/context_menu_a11y.cljs:304
 msgid "dashboard.default-team-name"
-msgstr "Penpot'un"
+msgstr "Ostrae'un"
 
 #: src/app/main/ui/dashboard/deleted.cljs:274
 msgid "dashboard.delete-all-forever-confirmation.description"
@@ -433,7 +431,7 @@ msgstr "%s'de silinecek"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:329, src/app/main/ui/workspace/main_menu.cljs:738
 msgid "dashboard.download-binary-file"
-msgstr "Penpot dosyasını indir (.penpot)"
+msgstr "Ostrae dosyasını indir (.ostrae)"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:302, src/app/main/ui/dashboard/project_menu.cljs:94
 msgid "dashboard.duplicate"
@@ -462,10 +460,7 @@ msgstr "Henüz dosya yok."
 #: src/app/main/ui/dashboard/placeholder.cljs:117
 #, markdown
 msgid "dashboard.empty-placeholder-libraries"
-msgstr ""
-"Projeye eklenen kütüphaneler burada görünecektir. Dosyalarınızı paylaşmayı "
-"deneyin veya [Kütüphaneler ve "
-"şablonlar](https://penpot.app/libraries-templates) bölümünden ekleyin."
+msgstr "Projeye eklenen kütüphaneler burada görünecektir. Dosyalarınızı paylaşmayı deneyin."
 
 #: src/app/main/ui/dashboard/placeholder.cljs:113
 msgid "dashboard.empty-placeholder-libraries-subtitle-viewer-role"
@@ -497,7 +492,7 @@ msgstr "Dosya içe aktar"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:52
 msgid "dashboard.empty-project.import-penpot"
-msgstr ".penpot dosyasını içe aktar"
+msgstr ".ostrae dosyasını içe aktar"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:44
 msgid "dashboard.empty-project.start"
@@ -525,7 +520,7 @@ msgstr "%s projesini ve dosyalarını geri yüklerken bir hata oluştu."
 
 #: src/app/main/ui/dashboard/file_menu.cljs:279
 msgid "dashboard.export-binary-multi"
-msgstr "%s Penpot dosyasını indir (.penpot)"
+msgstr "%s Ostrae dosyasını indir (.ostrae)"
 
 #: src/app/main/ui/workspace/main_menu.cljs:746
 msgid "dashboard.export-frames"
@@ -551,7 +546,7 @@ msgstr ""
 
 #: src/app/main/ui/exports/assets.cljs:175
 msgid "dashboard.export-shapes.how-to-link"
-msgstr "Penpot'ta dışa aktarmaların nasıl ayarlandırılacağı hakkında bilgi."
+msgstr "Ostrae'ta dışa aktarmaların nasıl ayarlandırılacağı hakkında bilgi."
 
 #: src/app/main/ui/exports/assets.cljs:170
 msgid "dashboard.export-shapes.no-elements"
@@ -623,8 +618,8 @@ msgstr ""
 #, markdown
 msgid "dashboard.fonts.hero-text2"
 msgstr ""
-"Sadece kendinize ait veya Penpot'ta kullanılabilecek bir lisansa sahip olan "
-"yazi tiplerini yükleyebilirsiniz. [Penpot'un Kullanım Şartları](%s) "
+"Sadece kendinize ait veya Ostrae'ta kullanılabilecek bir lisansa sahip olan "
+"yazi tiplerini yükleyebilirsiniz. [Ostrae'un Kullanım Şartları](%s) "
 "içindeki İçerik hakları bölümünden ayrıntılı bilgi alabilirsiniz. Ayrıca "
 "[yazı tipi lisanslama](https://www.typography.com/faq) hakkında daha fazla "
 "bilgi almak isteyebilirsiniz."
@@ -654,7 +649,7 @@ msgstr "Son değişiklik tarihi %s"
 
 #: src/app/main/ui/dashboard/project_menu.cljs:110
 msgid "dashboard.import"
-msgstr "Penpot dosyalarını içe aktar"
+msgstr "Ostrae dosyalarını içe aktar"
 
 #: src/app/main/data/imports.cljs:272, src/app/main/data/imports.cljs:275, src/app/main/ui/dashboard/import.cljs:343
 msgid "dashboard.import.analyze-error"
@@ -1121,11 +1116,11 @@ msgstr "Tema seç"
 
 #: src/app/main/ui/settings/options.cljs:82
 msgid "dashboard.select-ui-theme.dark"
-msgstr "Penpot Koyu (öntanımlı)"
+msgstr "Ostrae Koyu (öntanımlı)"
 
 #: src/app/main/ui/settings/options.cljs:83
 msgid "dashboard.select-ui-theme.light"
-msgstr "Penpot Açık"
+msgstr "Ostrae Açık"
 
 #: src/app/main/ui/settings/options.cljs:84
 msgid "dashboard.select-ui-theme.system"
@@ -1389,7 +1384,7 @@ msgstr "Web kancası başarıyla oluşturuldu."
 #: src/app/main/ui/dashboard/team.cljs:1428
 msgid "dashboard.webhooks.description"
 msgstr ""
-"Web kancaları, Penpot'ta belirli olaylar gerçekleştiğinde diğer web "
+"Web kancaları, Ostrae'ta belirli olaylar gerçekleştiğinde diğer web "
 "sitelerinin ve uygulamaların bilgilendirilmesine izin vermenin basit bir "
 "yoludur. Belirttiğiniz URL'lerin her birine bir POST isteği göndereceğiz."
 
@@ -1499,7 +1494,7 @@ msgstr "Kütüphane eklenemiyor: bu, döngüsel bir bağımlılık oluşturur"
 msgid "errors.clipboard-api-unavailable"
 msgstr ""
 "Pano API'si kullanılabilir değil. Pano erişimini etkinleştirmek için "
-"Penpot'u HTTPS üzerinden sunun"
+"Ostrae'u HTTPS üzerinden sunun"
 
 #: src/app/main/data/workspace/clipboard.cljs:554
 msgid "errors.clipboard-not-implemented"
@@ -1522,7 +1517,7 @@ msgstr "Sunucuya erişilemiyor. Bağlantınızı gözden geçirin ve tekrar dene
 #: src/app/main/errors.cljs:1013
 msgid "errors.deprecated"
 msgstr ""
-"Üzgünüz! Bu, artık kullanılmayan bir Penpot varlık türü kullanan eski bir "
+"Üzgünüz! Bu, artık kullanılmayan bir Ostrae varlık türü kullanan eski bir "
 "dosyadır ve açamazsınız."
 
 #: src/app/main/errors.cljs:1016
@@ -1531,7 +1526,7 @@ msgstr "böylece size yardımcı olabiliriz."
 
 #: src/app/main/errors.cljs:1014
 msgid "errors.deprecated.contact.before"
-msgstr "Penpot artık bu tür varlıkları desteklemese de, bizimle"
+msgstr "Ostrae artık bu tür varlıkları desteklemese de, bizimle"
 
 #: src/app/main/errors.cljs:1015
 msgid "errors.deprecated.contact.text"
@@ -1573,7 +1568,7 @@ msgstr "«%s» e-postasının spam veya kalıcı olarak geri döndüğü bildiri
 msgid "errors.feature-mismatch"
 msgstr ""
 "Görünüşe göre '%s' özelliğinin etkin olduğu bir dosyayı açıyorsunuz, ancak "
-"şu anki penpot sürümü bunu desteklemiyor veya devre dışı bırakıldı."
+"şu anki Ostrae sürümü bunu desteklemiyor veya devre dışı bırakıldı."
 
 #: src/app/main/errors.cljs:994, src/app/main/errors.cljs:1008
 msgid "errors.feature-not-supported"
@@ -2033,7 +2028,7 @@ msgstr ""
 
 #: src/app/main/ui/settings/feedback.cljs:152
 msgid "feedback.discourse-title"
-msgstr "Penpot topluluğu"
+msgstr "Ostrae topluluğu"
 
 #: src/app/main/ui/settings/feedback.cljs:146
 msgid "feedback.other-ways-contact"
@@ -2042,7 +2037,7 @@ msgstr "Bizimle iletişime geçmenin diğer yolları"
 #: src/app/main/ui/settings/feedback.cljs:127
 msgid "feedback.penpot.link"
 msgstr ""
-"Geri bildirim bir dosya veya projeyle ilgiliyse, penpot bağlantısını buraya "
+"Geri bildirim bir dosya veya projeyle ilgiliyse, Ostrae bağlantısını buraya "
 "ekleyin:"
 
 #: src/app/main/ui/settings/feedback.cljs:106
@@ -2256,7 +2251,7 @@ msgstr "Renk alanı seç"
 #: src/app/main/ui/inspect/right_sidebar.cljs:235
 msgid "inspect.empty.help"
 msgstr ""
-"Tasarım incelemesi hakkında daha fazla bilgi edinmek istiyorsanız Penpot "
+"Tasarım incelemesi hakkında daha fazla bilgi edinmek istiyorsanız Ostrae "
 "yardım merkezini ziyaret edin"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:239
@@ -2385,7 +2380,7 @@ msgstr "Kişisel erişim tokenleri"
 msgid "integrations.access-tokens.personal.description"
 msgstr ""
 "Kişisel erişim tokenleri, kullanıcı adı/parola kimlik doğrulama sistemimize "
-"benzer şekilde çalışır ve bir uygulamanın Penpot API’sine erişmesine izin "
+"benzer şekilde çalışır ve bir uygulamanın Ostrae API’sine erişmesine izin "
 "vermek için kullanılabilir"
 
 #: src/app/main/ui/settings/integrations.cljs:68
@@ -2455,7 +2450,7 @@ msgstr "MCP anahtarı oluşturuldu"
 #: src/app/main/ui/settings/integrations.cljs:193
 msgid "integrations.info.mcp-server"
 msgstr ""
-"Penpot MCP Sunucusu, MCP istemcilerinin Penpot tasarım dosyalarıyla "
+"Kin MCP Sunucusu, MCP istemcilerinin Ostrae tasarım dosyalarıyla "
 "doğrudan etkileşime girmesini sağlar."
 
 #: src/app/main/ui/settings/integrations.cljs:119
@@ -2469,7 +2464,7 @@ msgstr "MCP anahtarının geçerlilik süresinin sonu yok"
 #: src/app/main/ui/settings/integrations.cljs:494
 msgid "integrations.mcp-server.description"
 msgstr ""
-"Penpot MCP Sunucusu, MCP istemcilerinin Penpot tasarım dosyalarıyla "
+"Kin MCP Sunucusu, MCP istemcilerinin Ostrae tasarım dosyalarıyla "
 "doğrudan etkileşime girmesini sağlar."
 
 #: src/app/main/ui/settings/integrations.cljs:577
@@ -2479,7 +2474,7 @@ msgstr "MCP istemcileri nasıl yapılandırılır"
 #: src/app/main/ui/settings/integrations.cljs:564
 msgid "integrations.mcp-server.mcp-keys.info"
 msgstr ""
-"Bu, MCP istemcinizi Penpot MCP sunucusuna bağlamak için yapılandırmanız "
+"Bu, MCP istemcinizi Kin MCP sunucusuna bağlamak için yapılandırmanız "
 "gereken sunucu adresidir."
 
 #: src/app/main/ui/settings/integrations.cljs:544
@@ -2600,7 +2595,7 @@ msgstr "Kısayollar"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:731
 msgid "labels.about-penpot"
-msgstr "Penpot hakkında"
+msgstr "Ostrae hakkında"
 
 #: src/app/main/data/common.cljs:92, src/app/main/data/team.cljs:193, src/app/main/data/team.cljs:650, src/app/main/ui/dashboard/import.cljs:776, src/app/main/ui/dashboard/import.cljs:782
 msgid "labels.accept"
@@ -2730,7 +2725,7 @@ msgstr "Devam et"
 
 #: src/app/main/ui/auth/login_modal.cljs:89
 msgid "labels.continue-with-penpot"
-msgstr "Penpot hesabıyla devam edebilirsiniz"
+msgstr "Ostrae hesabıyla devam edebilirsiniz"
 
 #: src/app/main/ui/components/copy_button.cljs:41
 msgid "labels.copy"
@@ -2746,7 +2741,7 @@ msgstr "Bağlantıyı kopyala"
 
 #: src/app/main/ui/static.cljs:72, src/app/main/ui/static.cljs:357, src/app/main/ui/static.cljs:378
 msgid "labels.copyright-period"
-msgstr "Kaleidos © 2019-şimdiye kadar"
+msgstr "Ostrae © 2026-şimdiye kadar"
 
 #: src/app/main/ui/workspace/sidebar/assets/groups.cljs:187, src/app/main/ui/workspace/sidebar/options/menus/component.cljs:206
 msgid "labels.create"
@@ -3036,7 +3031,7 @@ msgstr "Göz atın"
 
 #: src/app/main/ui/static.cljs:365
 msgid "labels.nitrate-not-configured.main-message"
-msgstr "Penpot henüz başlatılamıyor."
+msgstr "Ostrae henüz başlatılamıyor."
 
 #: src/app/main/ui/static.cljs:375
 msgid "labels.nitrate-not-configured.technical-guide"
@@ -3045,7 +3040,7 @@ msgstr "teknik kılavuz"
 #: src/app/main/ui/static.cljs:355
 msgid "labels.nitrate-unavailable.main-message"
 msgstr ""
-"Penpot, bir sistem sorunu nedeniyle geçici olarak kullanılamıyor. Lütfen "
+"Ostrae, bir sistem sorunu nedeniyle geçici olarak kullanılamıyor. Lütfen "
 "biraz sonra tekrar deneyin."
 
 #: src/app/main/ui/dashboard/comments.cljs:118, src/app/main/ui/workspace/comments.cljs:171
@@ -3124,11 +3119,11 @@ msgstr "Bekliyor"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:529
 msgid "labels.penpot-changelog"
-msgstr "Penpot Değişiklik Günlüğü"
+msgstr "Ostrae Değişiklik Günlüğü"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:435
 msgid "labels.penpot-hub"
-msgstr "Penpot merkezi"
+msgstr "Ostrae merkezi"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:379
 msgid "labels.pinned-projects"
@@ -3505,7 +3500,7 @@ msgstr "Etkileşimli Prototipler"
 
 #: src/app/main/ui/ds/product/loader.cljs:33
 msgid "loader.tips.07.message"
-msgstr "Penpot, sorunsuz geliştirme için SVG ve CSS kullanır."
+msgstr "Ostrae, sorunsuz geliştirme için SVG ve CSS kullanır."
 
 #: src/app/main/ui/ds/product/loader.cljs:32
 msgid "loader.tips.07.title"
@@ -3532,7 +3527,7 @@ msgstr "Koyu ve Açık Mod"
 #: src/app/main/ui/ds/product/loader.cljs:39
 msgid "loader.tips.10.message"
 msgstr ""
-"Ek işlevsellik için topluluk tarafından geliştirilen eklentilerle Penpot'u "
+"Ek işlevsellik için topluluk tarafından geliştirilen eklentilerle Ostrae'u "
 "genişletin."
 
 #: src/app/main/ui/ds/product/loader.cljs:38
@@ -4283,7 +4278,7 @@ msgstr ""
 
 #: src/app/main/ui/nitrate/nitrate_form.cljs:87
 msgid "nitrate.form.enterprise-feature-3"
-msgstr "Organizasyonunuzun ihtiyaç duyduğu yönetim ile tam açık kaynak özgürlüğü"
+msgstr ""
 
 #: src/app/main/ui/nitrate/nitrate_form.cljs:80, src/app/main/ui/settings/subscription.cljs:857, src/app/main/ui/settings/subscription.cljs:879
 msgid "nitrate.form.enterprise-intro"
@@ -4352,8 +4347,6 @@ msgstr "404 hatası"
 #: src/app/main/ui/static.cljs:171
 msgid "not-found.login.free"
 msgstr ""
-"Penpot, Tasarım ve Kod arasında iş birliği için özgür ve açık kaynaklı bir "
-"tasarım aracıdır"
 
 #: src/app/main/ui/auth/recovery_request.cljs:112
 msgid "not-found.login.sent-recovery"
@@ -4371,11 +4364,11 @@ msgstr "Ücretsiz kaydolun"
 
 #: src/app/main/ui/static.cljs:188
 msgid "not-found.login.start-using"
-msgstr "Ve saniyeler içinde Penpot kullanmaya başlayın!"
+msgstr "Ve saniyeler içinde Ostrae kullanmaya başlayın!"
 
 #: src/app/main/ui/static.cljs:74
 msgid "not-found.made-with-love"
-msgstr "Aşkla ve Açık Kaynakla Yapıldı"
+msgstr ""
 
 #: src/app/main/ui/static.cljs:287
 msgid "not-found.no-permission.already-requested.file"
@@ -4415,7 +4408,7 @@ msgstr "Bu dosyaya erişiminiz yok."
 
 #: src/app/main/ui/static.cljs:61, src/app/main/ui/static.cljs:283, src/app/main/ui/static.cljs:289, src/app/main/ui/static.cljs:295, src/app/main/ui/static.cljs:301, src/app/main/ui/static.cljs:310, src/app/main/ui/static.cljs:319, src/app/main/ui/static.cljs:565
 msgid "not-found.no-permission.go-dashboard"
-msgstr "Penpot'unuza gidin"
+msgstr "Ostrae'unuza gidin"
 
 #: src/app/main/ui/static.cljs:307, src/app/main/ui/static.cljs:316
 msgid "not-found.no-permission.if-approves"
@@ -4423,7 +4416,7 @@ msgstr "Sahibi izin verirse takıma davet edileceksiniz."
 
 #: src/app/main/ui/static.cljs:485, src/app/main/ui/static.cljs:498
 msgid "not-found.no-permission.penpot-file"
-msgstr "Penpot dosyası"
+msgstr "Ostrae dosyası"
 
 #: src/app/main/ui/static.cljs:282, src/app/main/ui/static.cljs:314
 msgid "not-found.no-permission.project"
@@ -4483,7 +4476,7 @@ msgstr "Bana ürün güncellemeleri gönder (yeni özellikler, sürümler, düze
 
 #: src/app/main/ui/onboarding/team_choice.cljs:251
 msgid "onboarding-v2.welcome.title"
-msgstr "Penpot'a hoş geldiniz!"
+msgstr "Ostrae'a hoş geldiniz!"
 
 #: src/app/main/ui/onboarding/team_choice.cljs:242
 msgid "onboarding.choice.team-up.continue-without-a-team"
@@ -4549,12 +4542,12 @@ msgstr "Çerçeve oluşturma"
 
 #: src/app/main/ui/onboarding/questions.cljs:116
 msgid "onboarding.questions.step1.question1"
-msgstr "Penpot'u ne için kullanacaksınız?"
+msgstr "Ostrae'u ne için kullanacaksınız?"
 
 #: src/app/main/ui/onboarding/questions.cljs:112
 msgid "onboarding.questions.step1.subtitle"
 msgstr ""
-"Penpot'un sizin için çalışmasını sağlamamıza yardımcı olmak için hakkınızda "
+"Ostrae'un sizin için çalışmasını sağlamamıza yardımcı olmak için hakkınızda "
 "biraz bilgi verin. Yanıtlarınız, yeni özelliklere öncelik vermemize ve "
 "başlamak için sizi doğru yöne yönlendirmemize yardımcı olacaktır."
 
@@ -4621,7 +4614,7 @@ msgstr "Bir takım oluştur"
 #: src/app/main/ui/onboarding/team_choice.cljs:54
 msgid "onboarding.team-modal.create-team-desc"
 msgstr ""
-"Takım, aynı dosya ve projelerde çalışan diğer Penpot kullanıcılarıyla "
+"Takım, aynı dosya ve projelerde çalışan diğer Ostrae kullanıcılarıyla "
 "işbirliği yapmanıza olanak tanır."
 
 #: src/app/main/ui/onboarding/team_choice.cljs:58
@@ -5174,7 +5167,7 @@ msgstr "Yeniden yap"
 msgid "shortcuts.reload-hint"
 msgstr ""
 "Kısayolları düzenledikten sonra, değişikliklerin geçerli olması için açık "
-"olan diğer Penpot sekmelerini yeniden yükleyin."
+"olan diğer Ostrae sekmelerini yeniden yükleyin."
 
 #: src/app/main/data/workspace/shortcuts.cljs:198
 msgid "shortcuts.rename"
@@ -5600,9 +5593,7 @@ msgstr "Ödeme işlemi tamamlanmadı. Hazır olduğunuzda lütfen tekrar deneyin
 
 #: src/app/main/ui/settings/subscription.cljs:438, src/app/main/ui/settings/subscription.cljs:458
 msgid "subscription.error.nitrate.checkout-failed"
-msgstr ""
-"Ödeme işlemi tamamlanmadı. Lütfen tekrar deneyin. Sorun devam ederse "
-"bizimle iletişime geçin: support@penpot.app."
+msgstr "Ödeme işlemi tamamlanmadı. Lütfen tekrar deneyin. Sorun devam ederse bizimle iletişime geçin: support@ostrae.ai."
 
 #: src/app/main/ui/settings/sidebar.cljs:122, src/app/main/ui/settings/subscription.cljs:564, src/app/main/ui/settings/subscription.cljs:625
 msgid "subscription.labels"
@@ -5693,9 +5684,6 @@ msgstr "Ödeme bilgilerini ekleyin"
 #: src/app/main/ui/settings/subscription.cljs:343
 msgid "subscription.settings.management-dialog.step-2-description"
 msgstr ""
-"Deneme süresi sona erdikten sonra aboneliğinizin sorunsuz bir şekilde devam "
-"etmesi ve açık kaynaklı projemizi desteklemeye devam etmek için şimdi ödeme "
-"bilgilerinizi ekleyin. Henüz herhangi bir ücret alınmayacaktır."
 
 #: src/app/main/ui/settings/subscription.cljs:351
 msgid "subscription.settings.management-dialog.step-2-skip-button"
@@ -5756,7 +5744,7 @@ msgstr ""
 
 #: src/app/main/ui/settings/subscription.cljs:737
 msgid "subscription.settings.member-since"
-msgstr "Penpot üyelik tarihi: %s"
+msgstr "Ostrae üyelik tarihi: %s"
 
 #: src/app/main/ui/settings/subscription.cljs:759, src/app/main/ui/settings/subscription.cljs:774, src/app/main/ui/settings/subscription.cljs:790, src/app/main/ui/settings/subscription.cljs:810
 msgid "subscription.settings.more-information"
@@ -5768,7 +5756,7 @@ msgstr "organizasyon üyesi / ay"
 
 #: src/app/main/ui/settings/subscription.cljs:740
 msgid "subscription.settings.other-plans"
-msgstr "Diğer penpot planları"
+msgstr "Diğer Ostrae planları"
 
 #: src/app/main/ui/settings/subscription.cljs:783
 msgid "subscription.settings.price-organization-month"
@@ -5838,7 +5826,7 @@ msgstr "Planınızın tadını çıkarın!"
 
 #: src/app/main/ui/settings/subscription.cljs:404
 msgid "subscription.settings.success.dialog.thanks"
-msgstr "Penpot %s planını seçtiğiniz için teşekkür ederiz!"
+msgstr "Ostrae %s planını seçtiğiniz için teşekkür ederiz!"
 
 #: src/app/main/ui/settings/subscription.cljs:401
 msgid "subscription.settings.success.dialog.title"
@@ -5897,79 +5885,79 @@ msgstr[1] "%s davet seçildi"
 
 #: src/app/main/ui/dashboard/files.cljs:219
 msgid "title.dashboard.files"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:55
 msgid "title.dashboard.font-providers"
-msgstr "Yazı Tipi Sağlayıcıları - %s - Penpot"
+msgstr "Yazı Tipi Sağlayıcıları - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:54
 msgid "title.dashboard.fonts"
-msgstr "Yazı Tipleri - %s - Penpot"
+msgstr "Yazı Tipleri - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/projects.cljs:375
 msgid "title.dashboard.projects"
-msgstr "Projeler - %s - Penpot"
+msgstr "Projeler - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/search.cljs:51
 msgid "title.dashboard.search"
-msgstr "Ara - %s - Penpot"
+msgstr "Ara - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/libraries.cljs:62
 msgid "title.dashboard.shared-libraries"
-msgstr "Paylaşılmış Kütüphaneler - %s - Penpot"
+msgstr "Paylaşılmış Kütüphaneler - %s - Ostrae"
 
 #: src/app/main/ui/auth/verify_token.cljs:83, src/app/main/ui/auth.cljs:40
 msgid "title.default"
-msgstr "Penpot - Takımlar için Özgür Tasarım"
+msgstr "Ostrae - Takımlar için Özgür Tasarım"
 
 #: src/app/main/ui/settings/feedback.cljs:164
 msgid "title.settings.feedback"
-msgstr "Geri bildirimde bulun - Penpot"
+msgstr "Geri bildirimde bulun - Ostrae"
 
 #: src/app/main/ui/settings/integrations.cljs:642
 msgid "title.settings.integrations"
-msgstr "Bütünleşmeler - Penpot"
+msgstr "Bütünleşmeler - Ostrae"
 
 #: src/app/main/ui/settings/notifications.cljs:45
 msgid "title.settings.notifications"
-msgstr "Bildirimler - Penpot"
+msgstr "Bildirimler - Ostrae"
 
 #: src/app/main/ui/settings/options.cljs:129
 msgid "title.settings.options"
-msgstr "Ayarlar - Penpot"
+msgstr "Ayarlar - Ostrae"
 
 #: src/app/main/ui/settings/password.cljs:121
 msgid "title.settings.password"
-msgstr "Parola - Penpot"
+msgstr "Parola - Ostrae"
 
 #: src/app/main/ui/settings/profile.cljs:153
 msgid "title.settings.profile"
-msgstr "Profil - Penpot"
+msgstr "Profil - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1256
 msgid "title.team-invitations"
-msgstr "Davetler - %s - Penpot"
+msgstr "Davetler - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:636
 msgid "title.team-members"
-msgstr "Üyeler - %s - Penpot"
+msgstr "Üyeler - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1653
 msgid "title.team-settings"
-msgstr "Ayarlar - %s - Penpot"
+msgstr "Ayarlar - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1546
 msgid "title.team-webhooks"
-msgstr "Web kancaları - %s - Penpot"
+msgstr "Web kancaları - %s - Ostrae"
 
 #: src/app/main/ui/viewer.cljs:433
 msgid "title.viewer"
-msgstr "%s - Görünüm modu - Penpot"
+msgstr "%s - Görünüm modu - Ostrae"
 
 #: src/app/main/ui/workspace.cljs:240
 msgid "title.workspace"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/ds/controls/utilities/token_field.cljs:120, src/app/main/ui/workspace/sidebar/options/menus/token_typography_row.cljs:83, src/app/main/ui/workspace/sidebar/options/rows/color_row.cljs:172
 msgid "token-actions.detach-token"
@@ -6034,7 +6022,7 @@ msgstr "Sorun giderme kılavuzu"
 #: src/app/main/ui/workspace/webgl_unavailable_modal.cljs:62
 msgid "webgl.modals.webgl-unavailable.message"
 msgstr ""
-"Tarayıcınızda, Penpot'un çalışması için gerekli olan WebGL kullanılabilir "
+"Tarayıcınızda, Ostrae'un çalışması için gerekli olan WebGL kullanılabilir "
 "değil. Lütfen tarayıcı ayarlarınızı gözden geçirin ve/veya görsel ağırlıklı "
 "sekmeleri kapatın."
 
@@ -7071,7 +7059,7 @@ msgstr "Şu yapıyı kullanmayı deneyin:"
 #: src/app/main/ui/workspace/sidebar/options/menus/variants_help_modal.cljs:54
 msgid "workspace.options.component.variants-help-modal.intro"
 msgstr ""
-"Çeşitler arasında geçiş yaparken değişiklikleri korumak için Penpot şu "
+"Çeşitler arasında geçiş yaparken değişiklikleri korumak için Ostrae şu "
 "katmanları birbirine bağlar:"
 
 #: src/app/main/ui/workspace/sidebar/options/menus/variants_help_modal.cljs:91
@@ -9499,9 +9487,7 @@ msgstr "Sürüm menüsünü aç"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr ""
-"Bu sınırı artırmak isterseniz, bize [support@penpot.app](%s) adresinden "
-"yazın"
+msgstr "Bu sınırı artırmak isterseniz, bize [support@ostrae.ai](%s) adresinden yazın"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"

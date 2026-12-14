@@ -241,14 +241,19 @@
                  (some? project-id)
                  (some? team-id))
         (if can-edit?
-          (let [valid-url?    (str/ends-with? template ".penpot")
+          (let [valid-url?    (or (str/ends-with? template ".ostrae")
+                                  (str/ends-with? template ".penpot"))
 
                 ;; Backwards compatibility, ideally the template should be only the .penpot file name, not the full url
-                template-name (if (str/starts-with? template "http")
+                template-name (if (and cf/templates-uri (str/starts-with? template cf/templates-uri))
                                 (subs template (count cf/templates-uri))
-                                template)
+                                (if (str/starts-with? template "http")
+                                  (last (str/split template "/"))
+                                  template))
 
-                template-url  (str "/github/penpot-files/" template-name)
+                template-url  (if cf/templates-uri
+                                (str cf/templates-uri template-name)
+                                template-name)
                 on-import     #(st/emit! (dpj/fetch-files project-id)
                                          (dd/fetch-recent-files team-id)
                                          (dd/fetch-projects team-id)

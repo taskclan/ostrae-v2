@@ -24,6 +24,7 @@
    [app.common.types.shape.layout :as ctl]
    [app.common.types.tokens-lib :as ctob]
    [app.common.types.tokens-status :as ctos]
+   [app.common.types.video :as ctvd]
    [app.common.uuid :as uuid]
    [clojure.datafy :refer [datafy]]))
 
@@ -377,6 +378,64 @@
                                     :page-id page-id
                                     :id id
                                     :params old-val}))))
+
+(defn set-video-timeline
+  "Changes the page's timeline into `timeline`, or removes it when nil:
+  one change for the timeline's own values if they differ and one per
+  clip or media bin entry that differs, each with its undo."
+  [changes timeline]
+  (assert-page-id! changes)
+  (assert-page! changes)
+  (let [page-id  (::page-id (meta changes))
+        old      (get (::page (meta changes)) :timeline)
+        old-attrs (some-> old ctvd/timeline-attrs)
+        new-attrs (some-> timeline ctvd/timeline-attrs)
+        old-clips (get old :clips {})
+        new-clips (get timeline :clips {})
+
+        set-attrs
+        (fn [changes]
+          (if (= old-attrs new-attrs)
+            changes
+            (-> changes
+                (update :redo-changes conj {:type :set-video-timeline
+                                            :page-id page-id
+                                            :attrs new-attrs})
+                (update :undo-changes conj {:type :set-video-timeline
+                                            :page-id page-id
+                                            :attrs old-attrs}))))
+
+        set-each
+        (fn [changes type k old-items new-items]
+          (reduce (fn [changes id]
+                    (let [before (get old-items id)
+                          after  (get new-items id)]
+                      (if (= before after)
+                        changes
+                        (-> changes
+                            (update :redo-changes conj {:type type
+                                                        :page-id page-id
+                                                        :id id
+                                                        k after})
+                            (update :undo-changes conj {:type type
+                                                        :page-id page-id
+                                                        :id id
+                                                        k before})))))
+                  changes
+                  (distinct (concat (keys old-items) (keys new-items)))))
+
+        set-clips
+        (fn [changes]
+          (-> changes
+              (set-each :set-video-clip :clip old-clips new-clips)
+              (set-each :set-video-media :media
+                        (get old :media {}) (get timeline :media {}))))]
+
+    ;; The timeline must exist before its clips are set and outlive their
+    ;; removal; undo runs in reverse, so it holds both ways.
+    (if (nil? timeline)
+      (-> changes set-clips set-attrs)
+      (-> changes set-attrs set-clips))))
 
 (defn set-flow
   [changes id flow]

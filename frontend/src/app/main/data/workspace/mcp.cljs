@@ -33,10 +33,10 @@
 (def ^:private
   default-manifest
   {:code "plugin.js"
-   :name "Penpot MCP Plugin"
+   :name "Kin MCP Plugin"
    :version 2
    :plugin-id preg/mcp-plugin-id
-   :description "This plugin enables interaction with the Penpot MCP server"
+   :description "This plugin enables interaction with the Kin MCP server"
    :allow-background true
    :scope "global"
    :permissions

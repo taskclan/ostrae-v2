@@ -430,6 +430,7 @@
           'app.rpc.commands.auth
           'app.rpc.commands.feedback
           'app.rpc.commands.fonts
+          'app.rpc.commands.templates
           'app.rpc.commands.binfile
           'app.rpc.commands.comments
           'app.rpc.commands.demo
@@ -450,9 +451,11 @@
           'app.rpc.commands.profile
           'app.rpc.commands.projects
           'app.rpc.commands.search
+          'app.rpc.commands.speech
           'app.rpc.commands.teams
           'app.rpc.commands.teams-invitations
           'app.rpc.commands.verify-token
+          'app.rpc.commands.video-jobs
           'app.rpc.commands.viewer
           'app.rpc.commands.webhooks)
          (map (partial process-method cfg wrap))

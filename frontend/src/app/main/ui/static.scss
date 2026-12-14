@@ -67,33 +67,10 @@
   color: var(--color-foreground-secondary);
 }
 
-.deco-before {
-  position: absolute;
-  inset-inline-start: calc(50% - $sz-40);
-  block-size: 34vh;
-  inset-block-start: 0;
-}
-
-// SVG inside deco-before — no class available on the raw element
-.deco-before svg {
-  position: absolute;
-  fill: var(--color-foreground-secondary);
-  block-size: 1537px;
-  inline-size: px2rem(80);
-  inset-block-end: 0;
-}
-
-// SVG inside deco-after2 — no class available on the raw element
-.deco-after2 svg {
-  fill: var(--color-foreground-secondary);
-  block-size: 1537px;
-  inline-size: px2rem(80);
-}
-
 .deco-after2 {
   display: flex;
   justify-content: center;
-  gap: var(--sp-s);
+  gap: var(--sp-xxxl);
   inline-size: 100%;
   block-size: 34vh;
   position: absolute;

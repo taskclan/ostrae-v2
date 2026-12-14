@@ -45,6 +45,10 @@ async function compileSass(path) {
 
   try {
     const result = await h.compileSass(worker, path, { modules: true });
+    // A file created after the watcher started is not in the bundle yet.
+    if (!(result.outputPath in sass.index)) {
+      sass.items.push(result.outputPath);
+    }
     sass.index[result.outputPath] = result.css;
 
     const output = h.concatSass(sass);

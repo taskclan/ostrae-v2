@@ -10,6 +10,7 @@
    [app.common.spec :as us]
    [app.handlers.export-frames :as export-frames]
    [app.handlers.export-shapes :as export-shapes]
+   [app.handlers.export-video :as export-video]
    [app.jobs :as jobs]
    [app.jobs.scheduler :as scheduler]
    [app.jobs.utils :as job.utils]
@@ -25,6 +26,7 @@
 
 (defmethod command-spec :export-shapes [_] ::export-shapes/params)
 (defmethod command-spec :export-frames [_] ::export-frames/params)
+(defmethod command-spec :export-video [_] ::export-video/params)
 
 (s/def ::params
   (s/and (s/keys :req-un [::cmd]
@@ -39,7 +41,8 @@
   [cmd auth-token params]
   (case cmd
     :export-shapes (export-shapes/prepare auth-token params)
-    :export-frames (export-frames/prepare auth-token params)))
+    :export-frames (export-frames/prepare auth-token params)
+    :export-video  (export-video/prepare auth-token params)))
 
 (defn- current
   [job]

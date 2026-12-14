@@ -12,7 +12,6 @@
    [app.main.data.event :as ev]
    [app.main.refs :as refs]
    [app.main.store :as st]
-   [app.main.ui.ds.buttons.button :refer [button*]]
    [app.main.ui.ds.controls.select :refer [select*]]
    [app.main.ui.ds.foundations.assets.icon :refer [icon*] :as i]
    [app.main.ui.ds.layout.tab-switcher :refer [tab-switcher*]]
@@ -21,7 +20,6 @@
    [app.main.ui.inspect.code :refer [code*]]
    [app.main.ui.inspect.selection-feedback :refer [resolve-shapes]]
    [app.main.ui.inspect.styles :refer [styles-tab*]]
-   [app.util.dom :as dom]
    [app.util.i18n :refer [tr]]
    [app.util.shape-icon :as usi]
    [rumext.v2 :as mf]))
@@ -81,11 +79,6 @@
          (mf/deps on-expand)
          (fn []
            (when on-expand (on-expand))))
-
-        navigate-to-help
-        (mf/use-fn
-         (fn []
-           (dom/open-new-window "https://help.penpot.app/user-guide/inspect/")))
 
         handle-change-color-space
         (mf/use-fn
@@ -232,8 +225,4 @@
          [:> empty-state* {:icon i/code
                            :text (tr "inspect.empty.select")}]
          [:> empty-state* {:icon i/help
-                           :text (tr "inspect.empty.help")}]]
-        [:div {:class (stl/css :empty-button)}
-         [:> button* {:variant "secondary"
-                      :on-click navigate-to-help}
-          (tr "inspect.empty.more")]]])]))
+                           :text (tr "inspect.empty.help")}]]])]))

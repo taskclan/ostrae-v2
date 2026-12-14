@@ -31,7 +31,7 @@
     (t/is (map? (:body result)))))
 
 (def ^:private sso-notice-snippet
-  "has set up single sign-on (SSO) in Penpot")
+  "has set up single sign-on (SSO) in Ostrae")
 
 (defn- email-text-body
   [result]
@@ -53,7 +53,7 @@
             link   (str expected-base "/?screen=auth-recovery&token=test-token")]
         (t/is (str/includes? (email-text-body result) link))
         (t/is (str/includes? html (str "href=\"" link "\"")))
-        (t/is (str/includes? html (str "src=\"" expected-base "/images/email/logo-penpot.svg\"")))))))
+        (t/is (str/includes? html (str "src=\"" expected-base "/images/email/logo-ostrae.svg\"")))))))
 
 (defn- invite-email-params
   [organization]

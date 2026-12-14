@@ -34,6 +34,7 @@
    [app.common.types.typographies-list :as ctyl]
    [app.common.types.typography :as ctt]
    [app.common.types.variant :as ctv]
+   [app.common.types.video :as ctvd]
    [app.common.uuid :as uuid]
    [clojure.set :as set]))
 
@@ -272,6 +273,31 @@
      [:pixel-grid-opacity {:optional true} [:maybe ::sm/safe-number]]]]
 
    [:set-plugin-data schema:set-plugin-data-change]
+
+   ;; Sets a video page's timeline values (size, rate, background,
+   ;; tracks), making the page a video page if it was not one; nil
+   ;; attrs remove the timeline with all its clips.
+   [:set-video-timeline
+    [:map {:title "SetVideoTimelineChange"}
+     [:type [:= :set-video-timeline]]
+     [:page-id ::sm/uuid]
+     [:attrs [:maybe ctvd/schema:attrs]]]]
+
+   ;; Sets or, with nil, removes one video of a video page's media bin.
+   [:set-video-media
+    [:map {:title "SetVideoMediaChange"}
+     [:type [:= :set-video-media]]
+     [:page-id ::sm/uuid]
+     [:id ::sm/uuid]
+     [:media [:maybe ctvd/schema:media]]]]
+
+   ;; Sets or, with a nil clip, removes one clip of a video page.
+   [:set-video-clip
+    [:map {:title "SetVideoClipChange"}
+     [:type [:= :set-video-clip]]
+     [:page-id ::sm/uuid]
+     [:id ::sm/uuid]
+     [:clip [:maybe ctvd/schema:clip]]]]
 
    [:del-page
     [:map {:title "DelPageChange"}
@@ -1024,6 +1050,38 @@
 (defmethod process-change :del-color
   [data {:keys [id]}]
   (ctl/delete-color data id))
+
+;; -- Video
+
+(defmethod process-change :set-video-timeline
+  [data {:keys [page-id attrs]}]
+  (d/update-in-when data [:pages-index page-id]
+                    (fn [page]
+                      (if (nil? attrs)
+                        (dissoc page :timeline)
+                        (update page :timeline
+                                (fn [timeline]
+                                  (merge (or timeline {:clips {}})
+                                         (select-keys attrs ctvd/attr-keys))))))))
+
+(defmethod process-change :set-video-clip
+  [data {:keys [page-id id clip]}]
+  (d/update-in-when data [:pages-index page-id :timeline :clips]
+                    (fn [clips]
+                      (if (nil? clip)
+                        (dissoc clips id)
+                        (assoc clips id (assoc clip :id id))))))
+
+(defmethod process-change :set-video-media
+  [data {:keys [page-id id media]}]
+  (d/update-in-when data [:pages-index page-id :timeline]
+                    (fn [timeline]
+                      (let [bin (if (nil? media)
+                                  (dissoc (:media timeline) id)
+                                  (assoc (:media timeline) id (assoc media :id id)))]
+                        (if (empty? bin)
+                          (dissoc timeline :media)
+                          (assoc timeline :media bin))))))
 
 ;; -- Media
 

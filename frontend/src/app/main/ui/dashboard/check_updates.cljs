@@ -9,7 +9,6 @@
   (:require
    [app.common.version :as v]
    [app.config :as cf]
-   [app.main.data.event :as ev]
    [app.main.data.modal :as modal]
    [app.main.store :as st]
    [app.main.ui.ds.buttons.button :refer [button*]]
@@ -18,25 +17,10 @@
    [app.main.ui.ds.foundations.typography :as t]
    [app.main.ui.ds.foundations.typography.heading :refer [heading*]]
    [app.main.ui.ds.foundations.typography.text :refer [text*]]
-   [app.util.dom :as dom]
-   [app.util.http :as http]
    [app.util.i18n :refer [tr]]
-   [beicon.v2.core :as rx]
    [clojure.string :as cstr]
    [cuerdas.core :as str]
    [rumext.v2 :as mf]))
-
-(def ^:private telemetry-origin
-  "check-updates-modal")
-
-(def ^:private changelog-md-url
-  "https://raw.githubusercontent.com/penpot/penpot/refs/heads/staging/CHANGES.md")
-
-(def ^:private changelog-url
-  "https://github.com/penpot/penpot/blob/main/CHANGES.md")
-
-(def ^:private release-notes-url
-  "https://penpot.app/release-notes")
 
 (def ^:private version-heading-re
   #"(?m)^##\s+(\d+\.\d+\.\d+)(.*)$")
@@ -172,22 +156,10 @@
 (defn check-for-updates!
   ([current-version]
    (check-for-updates! current-version nil))
-  ([current-version {:keys [on-start on-finish]}]
+  ([_current-version {:keys [on-start on-finish]}]
    (when on-start (on-start))
-   (->> (http/send! {:method :get
-                     :mode :cors
-                     :omit-default-headers true
-                     :uri changelog-md-url
-                     :response-type :text})
-        (rx/subs!
-         (fn [response]
-           (when on-finish (on-finish))
-           (if (http/success? response)
-             (handle-highlights current-version (:body response))
-             (show-unable-dialog)))
-         (fn [_cause]
-           (when on-finish (on-finish))
-           (show-unable-dialog))))))
+   (when on-finish (on-finish))
+   (show-unable-dialog)))
 
 (mf/defc check-updates-unable-modal*
   {::mf/register modal/components
@@ -276,25 +248,7 @@
    ::mf/register-as :check-updates-available}
   [{:keys [installed latest highlights]}]
   (let [on-close
-        (mf/use-fn #(st/emit! (modal/hide)))
-
-        on-changelog
-        (mf/use-fn
-         (mf/deps installed)
-         (fn []
-           (st/emit! (ev/event {::ev/name "explore-changelog-click"
-                                ::ev/origin telemetry-origin
-                                :version installed}))
-           (dom/open-new-window changelog-url)))
-
-        on-release-notes
-        (mf/use-fn
-         (mf/deps installed)
-         (fn []
-           (st/emit! (ev/event {::ev/name "explore-product-updates-click"
-                                ::ev/origin telemetry-origin
-                                :version installed}))
-           (dom/open-new-window release-notes-url)))]
+        (mf/use-fn #(st/emit! (modal/hide)))]
 
     [:div {:class (stl/css :modal-overlay)}
      [:div {:class (stl/css :modal-container :modal-container-available)}
@@ -365,10 +319,7 @@
 
                         (:text frag)))])]]))]])]
 
-      [:div {:class (stl/css :modal-footer :modal-footer-available)}
+      [:div {:class (stl/css :modal-footer)}
        [:> button* {:variant "secondary"
-                    :on-click on-changelog}
-        (tr "dashboard.check-updates.view-changelog")]
-       [:> button* {:variant "primary"
-                    :on-click on-release-notes}
-        (tr "dashboard.check-updates.view-release-notes")]]]]))
+                    :on-click on-close}
+        (tr "labels.close")]]]]))

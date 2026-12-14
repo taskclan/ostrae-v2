@@ -74,8 +74,8 @@ export const Destructive = {
 export const AsLink = {
   args: {
     variant: "secondary",
-    to: "https://penpot.app",
-    children: "Go to Penpot",
+    to: "https://ostrae.ai",
+    children: "Go to Ostrae",
   },
 };
 
@@ -83,9 +83,9 @@ export const TestAsLinkRendersAnchor = {
   args: AsLink.args,
   play: async ({ canvasElement }) => {
     const link = within(canvasElement).getByRole("link", {
-      name: "Go to Penpot",
+      name: "Go to Ostrae",
     });
-    await expect(link).toHaveAttribute("href", "https://penpot.app");
+    await expect(link).toHaveAttribute("href", "https://ostrae.ai");
     // `type` on an anchor is a MIME type hint, not a button type.
     await expect(link).not.toHaveAttribute("type");
   },

@@ -24,7 +24,7 @@
           [:h2 "What's new?"]]
          [:span.release "Beta version " version]
          [:div.modal-content
-          [:p "Penpot continues to grow with new features that improve performance, user experience and visual design."]
+          [:p "Ostrae continues to grow with new features that improve performance, user experience and visual design."]
           [:p "We are happy to show you a sneak peek of the most important stuff that the Beta 1.16 version brings."]]
          [:div.modal-navigation
           [:button.btn-secondary {:on-click next} "Continue"]]]
@@ -80,7 +80,7 @@
           [:h2 "Improved onboarding"]]
          [:div.modal-content
           [:p "We’ve done a ton of improvements to the onboarding experience."]
-          [:p "More relevant info and better explanations, a refined new team and invitation flow, a beginners tutorial and a walkthrough file that will help newcomers learn how to use and start designing with Penpot faster."]]
+          [:p "More relevant info and better explanations, a refined new team and invitation flow, a beginners tutorial and a walkthrough file that will help newcomers learn how to use and start designing with Ostrae faster."]]
          [:div.modal-navigation
           [:button.btn-secondary {:on-click next} "Continue"]
           [:> c/navigation-bullets*

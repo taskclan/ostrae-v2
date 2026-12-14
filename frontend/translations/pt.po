@@ -48,8 +48,6 @@ msgstr "Faça login aqui."
 #: src/app/main/ui/auth/login.cljs:298
 msgid "auth.login-tagline"
 msgstr ""
-"Penpot é a ferramenta de design de código aberto e gratuita para "
-"colaboração em design e código"
 
 #: src/app/main/ui/auth/login.cljs:255
 msgid "auth.login-with-github-submit"
@@ -164,7 +162,7 @@ msgstr "Publicar"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "Todos os usuários do Penpot"
+msgstr "Todos os usuários do Ostrae"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"
@@ -241,7 +239,7 @@ msgstr "Gestão da equipe"
 #: src/app/main/ui/dashboard/projects.cljs:97
 msgid "dasboard.team-hero.text"
 msgstr ""
-"O Penpot foi feito para equipes. Convide membros para trabalharem juntos em "
+"O Ostrae foi feito para equipes. Convide membros para trabalharem juntos em "
 "projetos e arquivos"
 
 #: src/app/main/ui/dashboard/projects.cljs:95

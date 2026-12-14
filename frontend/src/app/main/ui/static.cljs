@@ -59,7 +59,6 @@
       (when profile-id
         [:div {:class (stl/css :go-back-wrapper)}
          [:> icon* {:icon-id i/arrow :class (stl/css :back-arrow)}] [:span (tr "not-found.no-permission.go-dashboard")]])]
-     [:div {:class (stl/css :deco-before)} [:> raw-svg* {:id "logo-error-screen"}]]
      (when-not profile-id
        [:button {:class (stl/css :login-header)
                  :on-click on-nav-root}
@@ -70,7 +69,6 @@
 
      [:div {:class (stl/css :deco-after2)}
       [:span (tr "labels.copyright-period")]
-      [:> raw-svg* {:id "logo-error-screen"}]
       [:span (tr "not-found.made-with-love")]]]))
 
 (mf/defc invalid-token
@@ -366,15 +364,7 @@
     [:div {:class (stl/css :nitrate-unavailable-message)}
      (tr "labels.nitrate-not-configured.main-message")]
     [:div {:class (stl/css :nitrate-not-configured-message)}
-     (tr "labels.nitrate-not-configured.desc-message")]
-    [:div {:class (stl/css :nitrate-not-configured-message)}
-     [:span
-      (tr "labels.nitrate-not-configured.learn-more")
-      " "
-      [:a {:href "https://help.penpot.app/technical-guide/getting-started/docker/#update-penpot"
-           :target "_blank"
-           :rel "noopener noreferrer"}
-       (tr "labels.nitrate-not-configured.technical-guide")]]]]
+     (tr "labels.nitrate-not-configured.desc-message")]]
 
    [:p {:class (stl/css :nitrate-unavailable-footer)}
     (tr "labels.copyright-period")]])

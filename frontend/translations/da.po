@@ -135,7 +135,7 @@ msgstr "Opret nyt team"
 
 #: src/app/main/ui/components/context_menu_a11y.cljs:304
 msgid "dashboard.default-team-name"
-msgstr "Dit Penpot"
+msgstr "Dit Ostrae"
 
 #: src/app/main/ui/dashboard/organization_team_switch_menus.cljs:227, src/app/main/ui/dashboard/team_form.cljs:157
 msgid "dashboard.delete-team"
@@ -164,7 +164,7 @@ msgstr ""
 msgid "dashboard.fonts.hero-text2"
 msgstr ""
 "Du bør kun uploade skrifttyper som du ejer eller har licens til at bruge i "
-"Penpot. Find ud af mere i sektionen om indholdsrettigheder i [Penpot's "
+"Ostrae. Find ud af mere i sektionen om indholdsrettigheder i [Ostrae's "
 "Terms of Service] (%s). Du kan også læse om [font licensing](2)."
 
 #: src/app/main/ui/dashboard/team.cljs:133, src/app/main/ui/dashboard/team.cljs:855
@@ -407,8 +407,8 @@ msgstr "Sletter skrifttype"
 
 #: src/app/main/ui/dashboard/fonts.cljs:55
 msgid "title.dashboard.font-providers"
-msgstr "Skrifttype Udbydere - %s - Penpot"
+msgstr "Skrifttype Udbydere - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:54
 msgid "title.dashboard.fonts"
-msgstr "Skrifttyper - %s - Penpot"
+msgstr "Skrifttyper - %s - Ostrae"

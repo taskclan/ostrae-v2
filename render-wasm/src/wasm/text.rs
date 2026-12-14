@@ -516,11 +516,14 @@ pub extern "C" fn update_shape_text_layout_for(a: u32, b: u32, c: u32, d: u32) {
 pub extern "C" fn force_update_shape_text_layout_for(a: u32, b: u32, c: u32, d: u32) {
     with_state!(state, {
         let shape_id = uuid_from_u32_quartet(a, b, c, d);
-        let laid_out = state
-            .shapes
-            .get_mut(&shape_id)
-            .is_some_and(|shape| update_text_layout(shape, true));
-        if laid_out {
+        let is_text = state.shapes.get_mut(&shape_id).is_some_and(|shape| {
+            update_text_layout(shape, true);
+            matches!(shape.shape_type, Type::Text(_))
+        });
+        // Touch even when the layout was deferred (text out of view). Tiles
+        // painted before the face arrived may sit in the tile cache; without
+        // the touch, panning back blits them and the text stays blank.
+        if is_text {
             state.touch_shape(shape_id);
         }
     });

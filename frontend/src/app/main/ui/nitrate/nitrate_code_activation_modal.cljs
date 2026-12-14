@@ -73,7 +73,7 @@
                 (rx/subs!
                  (fn [body]
                    (->> (wapi/create-blob body "text/plain")
-                        (dom/trigger-download "penpot-activation-code-request.txt")))))))]
+                        (dom/trigger-download "ostrae-activation-code-request.txt")))))))]
 
     [:div {:class (stl/css :modal-overlay)}
      [:div {:class (stl/css :modal-dialog)}
@@ -120,7 +120,7 @@
         [:div
          (tr "nitrate.code-activation.footer-after") " "
          [:a {:class (stl/css :link)
-              :href "mailto:sales@penpot.app"}
-          "sales@penpot.app"]
+              :href "mailto:sales@ostrae.ai"}
+          "sales@ostrae.ai"]
          " "
          (tr "nitrate.code-activation.footer-before")]]]]]))

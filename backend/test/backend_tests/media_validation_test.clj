@@ -132,6 +132,65 @@
       (t/is (th/ex-of-type? error :validation))
       (t/is (th/ex-of-code? error :media-type-not-allowed)))))
 
+(defn- ftyp-file
+  "A temp file that opens with an ISO base media `ftyp` box of major
+  brand `brand`, the way MP4, QuickTime and HEIC files do."
+  [brand]
+  (let [path (fs/create-tempfile :dir "/tmp/penpot" :prefix "penpot-test-ftyp-")
+        head (str "ftyp" brand "\u0000\u0000\u0002\u0000" brand "mp41")]
+    (with-open [out (java.io.FileOutputStream. (str path))]
+      (.write out (byte-array [0 0 0 (+ 4 (count head))]))
+      (.write out (.getBytes head "US-ASCII"))
+      (.write out (byte-array 64)))
+    path))
+
+(t/deftest check-video-type
+  (t/testing "mp4 brands the magic database misses pass as video/mp4"
+    (doseq [brand ["iso5" "iso6" "isom" "mp42" "avc1"]]
+      (let [upload {:filename "clip.mp4" :size 1 :path (ftyp-file brand) :mtype "video/mp4"}]
+        (t/is (= upload (media.v/check-media-type upload cm/video-types)) brand))))
+  (t/testing "a quicktime brand passes as video/quicktime"
+    (let [upload {:filename "clip.mov" :size 1 :path (ftyp-file "qt  ") :mtype "video/quicktime"}]
+      (t/is (= upload (media.v/check-media-type upload cm/video-types)))))
+  (t/testing "an image brand declared as video/mp4 is rejected"
+    (let [upload {:filename "photo.mp4" :size 1 :path (ftyp-file "heic") :mtype "video/mp4"}
+          error  (try (media.v/check-media-type upload cm/video-types) nil
+                      (catch clojure.lang.ExceptionInfo e e))]
+      (t/is (th/ex-of-code? error :media-type-mismatch)))))
+
+(defn- head-file
+  "A temp file that starts with `head` (bytes) and 64 zero bytes."
+  [head]
+  (let [path (fs/create-tempfile :dir "/tmp/penpot" :prefix "penpot-test-audio-")]
+    (with-open [out (java.io.FileOutputStream. (str path))]
+      (.write out (byte-array (map unchecked-byte head)))
+      (.write out (byte-array 64)))
+    path))
+
+(defn- ascii-bytes [s] (seq (.getBytes ^String s "US-ASCII")))
+
+(t/deftest check-audio-type
+  (let [check (fn [mtype path]
+                (media.v/check-media-type {:filename "sound" :size 1 :path path :mtype mtype}
+                                          cm/editor-media-types))
+        fails (fn [mtype path]
+                (try (check mtype path) nil
+                     (catch clojure.lang.ExceptionInfo e e)))]
+    (t/testing "wav, ogg and mp3 headers pass as what they are"
+      (t/is (some? (check "audio/wav" (head-file (concat (ascii-bytes "RIFF") [0 0 0 0]
+                                                         (ascii-bytes "WAVE"))))))
+      (t/is (some? (check "audio/ogg" (head-file (ascii-bytes "OggS")))))
+      (t/is (some? (check "audio/mpeg" (head-file (ascii-bytes "ID3\u0003")))))
+      (t/is (some? (check "audio/mpeg" (head-file [0xff 0xfb 0x90 0x64])))))
+    (t/testing "m4a passes with an audio brand or a video one"
+      (t/is (some? (check "audio/mp4" (ftyp-file "M4A "))))
+      (t/is (some? (check "audio/mp4" (ftyp-file "isom")))))
+    (t/testing "a file that is not the sound it says is rejected"
+      (t/is (th/ex-of-code? (fails "audio/wav" (head-file (ascii-bytes "OggS")))
+                            :media-type-mismatch))
+      (t/is (th/ex-of-code? (fails "audio/flac" (head-file (ascii-bytes "fLaC")))
+                            :media-type-not-allowed)))))
+
 (defn- sparse-file!
   "Grow the file at `path` to `size` bytes without writing them. The
   file stays sparse so no disk is used, while `fs/size` still reports

@@ -218,14 +218,21 @@
 .profile-section {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--sp-s);
   padding: var(--sp-m) var(--sp-l);
   border-block-start: $b-1 solid var(--color-background-quaternary);
   background-color: var(--color-background-tertiary);
   cursor: pointer;
 }
 
+.theme-toggle {
+  cursor: default;
+}
+
 .profile {
+  min-width: 0;
   border: none;
   background: none;
   display: grid;

@@ -24,7 +24,7 @@
           [:h2 "What's new?"]]
          [:span.release "Beta version " version]
          [:div.modal-content
-          [:p "Penpot continues to grow with new features that improve performance, user experience and visual design."]
+          [:p "Ostrae continues to grow with new features that improve performance, user experience and visual design."]
           [:p "We are happy to show you a sneak peek of the most important stuff that the Beta 1.13 version brings."]]
          [:div.modal-navigation
           [:button.btn-secondary {:on-click next} "Continue"]]]
@@ -79,7 +79,7 @@
          [:div.modal-title
           [:h2 "Members area redesign"]]
          [:div.modal-content
-          [:p "Penpot is meant for teams, that’s why we decided to give some love to the members area."]
+          [:p "Ostrae is meant for teams, that’s why we decided to give some love to the members area."]
           [:p "A refreshed interface and two new features! The Invitations section allows you to check the status of current team invites plus you now have the ability to invite multiple members at the same time."]]
          [:div.modal-navigation
           [:button.btn-secondary {:on-click next} "Continue"]

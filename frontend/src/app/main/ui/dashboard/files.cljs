@@ -11,6 +11,7 @@
    [app.main.data.dashboard :as dd]
    [app.main.data.dashboard.shortcuts :as sc]
    [app.main.data.event :as ev]
+   [app.main.data.modal :as modal]
    [app.main.data.project :as dpj]
    [app.main.refs :as refs]
    [app.main.store :as st]
@@ -20,6 +21,7 @@
    [app.main.ui.dashboard.inline-edition :refer [inline-edition]]
    [app.main.ui.dashboard.layout-toggle :as lt :refer [layout-toggle*]]
    [app.main.ui.dashboard.project-menu :refer [project-menu*]]
+   [app.main.ui.dashboard.template-picker]
    [app.main.ui.ds.buttons.button :refer [button*]]
    [app.main.ui.ds.buttons.icon-button :refer [icon-button*]]
    [app.main.ui.ds.foundations.assets.icon :as i]
@@ -50,6 +52,11 @@
          (fn [event]
            (dom/prevent-default event)
            (create-fn "dashboard:header")))
+
+        on-template-click
+        (mf/use-fn
+         (mf/deps project-id)
+         #(modal/show! :template-picker {:project-id project-id}))
 
         on-menu-click
         (mf/use-fn
@@ -114,6 +121,13 @@
       [:> dashboard-mcp-menu*]
       [:> layout-toggle* {:layout layout
                           :on-change on-change}]
+
+      (when ^boolean can-edit
+        [:> button* {:variant "secondary"
+                     :icon i/board
+                     :on-click on-template-click
+                     :data-testid "from-template"}
+         "From template"])
 
       (when ^boolean can-edit
         [:> button* {:variant "secondary"
@@ -186,8 +200,11 @@
 
         file-count         (or (count files) 0)
 
+        ;; Still loading while fewer files are here than the project
+        ;; holds. More than that means the count is stale (a file was
+        ;; added elsewhere, e.g. a template import), not loading.
         loading?           (and (some? (:count project))
-                                (not= (:count project) file-count))
+                                (< file-count (:count project)))
 
         empty-state-viewer (and (not can-edit?)
                                 (= 0 file-count)

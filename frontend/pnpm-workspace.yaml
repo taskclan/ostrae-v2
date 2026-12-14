@@ -6,6 +6,7 @@ packages:
   - "packages/tokenscript"
   - "text-editor"
   - "packages/ui"
+  - "packages/video"
 
 patchedDependencies:
   '@zip.js/zip.js@2.8.34': patches/@zip.js__zip.js@2.8.26.patch

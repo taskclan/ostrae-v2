@@ -188,6 +188,10 @@
      (and (identical? (:objects v1) (:objects v2))
           (= (:selected v1) (:selected v2))))))
 
+;; The clip selected in a video page's editor, by its engine id.
+(def video-selected-clip
+  (l/derived #(get-in % [:workspace-video :selected]) st/state))
+
 (def selected-shapes
   (l/derived
    (fn [{:keys [objects selected]}]

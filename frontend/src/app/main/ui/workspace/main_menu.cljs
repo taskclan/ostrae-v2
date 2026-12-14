@@ -68,49 +68,7 @@
   {::mf/private true
    ::mf/wrap [mf/memo]}
   [{:keys [layout on-close]}]
-  (let [nav-to-helpc-center
-        (mf/use-fn
-         (fn []
-           (st/emit! (ev/event {::ev/name "explore-help-center-click"
-                                ::ev/origin "workspace:menu"}))
-           (dom/open-new-window "https://help.penpot.app")))
-
-        nav-to-community
-        (mf/use-fn
-         (fn []
-           (st/emit! (ev/event {::ev/name "explore-community-click"
-                                ::ev/origin "workspace:menu"}))
-           (dom/open-new-window "https://community.penpot.app")))
-
-        nav-to-youtube
-        (mf/use-fn
-         (fn []
-           (st/emit! (ev/event {::ev/name "explore-tutorials-click"
-                                ::ev/origin "workspace:menu"}))
-           (dom/open-new-window "https://www.youtube.com/c/Penpot")))
-
-        nav-to-templates
-        (mf/use-fn
-         (fn []
-           (st/emit! (ev/event {::ev/name "explore-libraries-click"
-                                ::ev/origin "workspace"}))
-           (dom/open-new-window "https://penpot.app/libraries-templates")))
-
-        nav-to-github
-        (mf/use-fn
-         (fn []
-           (st/emit! (ev/event {::ev/name "explore-github-repository-click"
-                                ::ev/origin "workspace:menu"}))
-           (dom/open-new-window "https://github.com/penpot/penpot")))
-
-        nav-to-terms
-        (mf/use-fn
-         (fn []
-           (st/emit! (ev/event {::ev/name "explore-terms-service-click"
-                                ::ev/origin "workspace:menu"}))
-           (dom/open-new-window "https://penpot.app/terms")))
-
-        nav-to-feedback
+  (let [nav-to-feedback
         (mf/use-fn #(st/emit! (dcm/go-to-feedback)))
 
         plugins?
@@ -128,19 +86,7 @@
 
            (st/emit!
             (-> (dw/toggle-layout-flag :shortcuts)
-                (vary-meta assoc ::ev/origin "workspace:menu")))))
-
-        show-release-notes
-        (mf/use-fn
-         (fn [event]
-           (let [version (:main cf/version)]
-             (st/emit! (ev/event {::ev/name "show-release-notes"
-                                  :version version}))
-             (println version)
-             (if (and (kbd/alt? event) (kbd/mod? event))
-               (st/emit! (modal/show {:type :onboarding}))
-               (st/emit! (modal/show {:type :release-notes
-                                      :version version}))))))]
+                (vary-meta assoc ::ev/origin "workspace:menu")))))]
 
     [:> dropdown-menu* {:show true
                         :on-close on-close
@@ -149,69 +95,6 @@
                                              :pos-final-5 (not (or plugins? mcp-enabled?))
                                              :pos-final-6 (not= plugins? mcp-enabled?)
                                              :pos-final-7 (and plugins? mcp-enabled?))}
-     [:> dropdown-menu-item* {:class (stl/css :base-menu-item :submenu-item)
-                              :on-click    nav-to-helpc-center
-                              :on-key-down (fn [event]
-                                             (when (kbd/enter? event)
-                                               (nav-to-helpc-center event)))
-                              :id          "file-menu-help-center"}
-      [:span {:class (stl/css :item-name)}
-       (tr "labels.help-center")]]
-
-     [:> dropdown-menu-item* {:class (stl/css :base-menu-item :submenu-item)
-                              :on-click    nav-to-community
-                              :on-key-down (fn [event]
-                                             (when (kbd/enter? event)
-                                               (nav-to-community event)))
-                              :id          "file-menu-community"}
-      [:span {:class (stl/css :item-name)}
-       (tr "labels.community")]]
-
-     [:> dropdown-menu-item* {:class (stl/css :base-menu-item :submenu-item)
-                              :on-click    nav-to-youtube
-                              :on-key-down (fn [event]
-                                             (when (kbd/enter? event)
-                                               (nav-to-youtube event)))
-                              :id          "file-menu-youtube"}
-      [:span {:class (stl/css :item-name)}
-       (tr "labels.tutorials")]]
-
-     [:> dropdown-menu-item* {:class (stl/css :base-menu-item :submenu-item)
-                              :on-click    show-release-notes
-                              :on-key-down (fn [event]
-                                             (when (kbd/enter? event)
-                                               (show-release-notes event)))
-                              :id          "file-menu-release-notes"}
-      [:span {:class (stl/css :item-name)}
-       (tr "labels.release-notes")]]
-
-     [:> dropdown-menu-item* {:class (stl/css :base-menu-item :submenu-item)
-                              :on-click    nav-to-templates
-                              :on-key-down (fn [event]
-                                             (when (kbd/enter? event)
-                                               (nav-to-templates event)))
-                              :id          "file-menu-templates"}
-      [:span {:class (stl/css :item-name)}
-       (tr "labels.libraries-and-templates")]]
-
-     [:> dropdown-menu-item* {:class (stl/css :base-menu-item :submenu-item)
-                              :on-click    nav-to-github
-                              :on-key-down (fn [event]
-                                             (when (kbd/enter? event)
-                                               (nav-to-github event)))
-                              :id          "file-menu-github"}
-      [:span {:class (stl/css :item-name)}
-       (tr "labels.github-repo")]]
-
-     [:> dropdown-menu-item* {:class (stl/css :base-menu-item :submenu-item)
-                              :on-click    nav-to-terms
-                              :on-key-down (fn [event]
-                                             (when (kbd/enter? event)
-                                               (nav-to-terms event)))
-                              :id          "file-menu-terms"}
-      [:span {:class (stl/css :item-name)}
-       (tr "auth.terms-of-service")]]
-
      [:> dropdown-menu-item* {:class (stl/css :base-menu-item :submenu-item)
                               :on-click    show-shortcuts
                               :on-key-down (fn [event]

@@ -197,6 +197,25 @@
                           ::ev/origin origin})
                (persist-profile))))))
 
+;; --- Set Theme
+
+(defn set-theme
+  "Sets the UI theme preference to \"light\", \"dark\" or \"system\" and
+  persists it on the profile."
+  [theme]
+  (assert (contains? #{"light" "dark" "system"} theme) "unknown theme")
+  (ptk/reify ::set-theme
+    ptk/UpdateEvent
+    (update [_ state]
+      (assoc-in state [:profile :theme] theme))
+
+    ptk/WatchEvent
+    (watch [it _ _]
+      (rx/of (ev/event {:theme theme
+                        ::ev/name "activate-theme"
+                        ::ev/origin (::ev/origin (meta it))})
+             (persist-profile)))))
+
 ;; --- Request Email Change
 
 (defn request-email-change

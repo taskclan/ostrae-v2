@@ -498,6 +498,8 @@
                      (assoc ::bfc/profile-id profile-id)
                      (assoc ::bfc/team-id (:id team))
                      (assoc ::bfc/input template)
+                     ;; Built-in templates come from Penpot's library.
+                     (assoc ::bfc/rebrand? true)
                      (assoc ::bfc/features (cfeat/get-team-enabled-features cf/flags team))
                      (assoc ::bfc/import-max-binary-entry-size (cf/get :binfile-import-max-binary-entry-size))
                      (assoc ::bfc/import-max-text-entry-size (cf/get :binfile-import-max-text-entry-size))

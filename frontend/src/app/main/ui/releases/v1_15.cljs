@@ -24,7 +24,7 @@
           [:h2 "What's new?"]]
          [:span.release "Beta version " version]
          [:div.modal-content
-          [:p "Penpot continues to grow with new features that improve performance, user experience and visual design."]
+          [:p "Ostrae continues to grow with new features that improve performance, user experience and visual design."]
           [:p "We are happy to show you a sneak peek of the most important stuff that the Beta 1.15 version brings."]]
          [:div.modal-navigation
           [:button.btn-secondary {:on-click next} "Continue"]]]
@@ -60,7 +60,7 @@
          [:div.modal-title
           [:h2 "Share prototype options"]]
          [:div.modal-content
-          [:p "Have you ever wanted to share a Penpot file and get feedback from people that are not in your Penpot team?"]
+          [:p "Have you ever wanted to share an Ostrae file and get feedback from people that are not in your Ostrae team?"]
           [:p "Now you can thanks to new permissions that allow you to decide who can comment and/or inspect the code at a shared prototype link."]]
          [:div.modal-navigation
           [:button.btn-secondary {:on-click next} "Continue"]

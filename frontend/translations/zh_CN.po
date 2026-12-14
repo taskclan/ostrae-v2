@@ -49,7 +49,7 @@ msgstr "在这里登录。"
 
 #: src/app/main/ui/auth/login.cljs:298
 msgid "auth.login-tagline"
-msgstr "Penpot 是一款用于设计与代码协作的自由开源设计工具"
+msgstr ""
 
 #: src/app/main/ui/auth/login.cljs:255
 msgid "auth.login-with-github-submit"
@@ -170,7 +170,7 @@ msgstr "发布"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "所有 Penpot 用户"
+msgstr "所有 Ostrae 用户"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"
@@ -244,7 +244,7 @@ msgstr "团队管理"
 
 #: src/app/main/ui/dashboard/projects.cljs:97
 msgid "dasboard.team-hero.text"
-msgstr "Penpot 专为团队协作而设计。邀请成员共同处理项目和文件"
+msgstr "Ostrae 专为团队协作而设计。邀请成员共同处理项目和文件"
 
 #: src/app/main/ui/dashboard/projects.cljs:95
 msgid "dasboard.team-hero.title"
@@ -288,7 +288,7 @@ msgstr "固定此版本"
 
 #: src/app/main/ui/components/context_menu_a11y.cljs:304
 msgid "dashboard.default-team-name"
-msgstr "你的 Penpot"
+msgstr "你的 Ostrae"
 
 #: src/app/main/ui/dashboard/deleted.cljs:274
 msgid "dashboard.delete-all-forever-confirmation.description"
@@ -332,7 +332,7 @@ msgstr "将于 %s 删除"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:329, src/app/main/ui/workspace/main_menu.cljs:738
 msgid "dashboard.download-binary-file"
-msgstr "下载 Penpot 文件（.penpot）"
+msgstr "下载 Ostrae 文件（.ostrae）"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:302, src/app/main/ui/dashboard/project_menu.cljs:94
 msgid "dashboard.duplicate"
@@ -361,9 +361,7 @@ msgstr "还没有文件。"
 #: src/app/main/ui/dashboard/placeholder.cljs:117
 #, markdown
 msgid "dashboard.empty-placeholder-libraries"
-msgstr ""
-"添加到项目的库会显示在这里。你可以尝试共享文件，或从我们的[库和模板](https://penpot.app/libraries-templates)"
-"中添加。"
+msgstr "添加到项目的库会显示在这里。你可以尝试共享文件。"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:113
 msgid "dashboard.empty-placeholder-libraries-subtitle-viewer-role"
@@ -395,7 +393,7 @@ msgstr "导入文件"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:52
 msgid "dashboard.empty-project.import-penpot"
-msgstr "导入 .penpot 文件"
+msgstr "导入 .ostrae 文件"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:44
 msgid "dashboard.empty-project.start"
@@ -423,7 +421,7 @@ msgstr "恢复项目 %s 及其文件时出错。"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:279
 msgid "dashboard.export-binary-multi"
-msgstr "下载 %s 个 Penpot 文件（.penpot）"
+msgstr "下载 %s 个 Ostrae 文件（.ostrae）"
 
 #: src/app/main/ui/workspace/main_menu.cljs:746
 msgid "dashboard.export-frames"
@@ -447,7 +445,7 @@ msgstr "你可以在设计属性中为元素添加导出设置（位于右侧边
 
 #: src/app/main/ui/exports/assets.cljs:175
 msgid "dashboard.export-shapes.how-to-link"
-msgstr "了解如何在 Penpot 中设置导出。"
+msgstr "了解如何在 Ostrae 中设置导出。"
 
 #: src/app/main/ui/exports/assets.cljs:170
 msgid "dashboard.export-shapes.no-elements"
@@ -507,7 +505,7 @@ msgstr ""
 #, markdown
 msgid "dashboard.fonts.hero-text2"
 msgstr ""
-"你应当只向 Penpot 上传你拥有或获准使用的字体。请参阅 [Penpot "
+"你应当只向 Ostrae 上传你拥有或获准使用的字体。请参阅 [Ostrae "
 "服务条款](%s)中的“内容权利”章节了解更多信息。你也可以阅读有关[字体许可](https://www.typography.com/faq)的信息。"
 
 #: src/app/main/ui/dashboard/fonts.cljs:245
@@ -528,7 +526,7 @@ msgstr "前往管理控制台"
 
 #: src/app/main/ui/dashboard/project_menu.cljs:110
 msgid "dashboard.import"
-msgstr "导入 Penpot 文件"
+msgstr "导入 Ostrae 文件"
 
 #: src/app/main/data/imports.cljs:272, src/app/main/data/imports.cljs:275, src/app/main/ui/dashboard/import.cljs:343
 msgid "dashboard.import.analyze-error"
@@ -850,11 +848,11 @@ msgstr "选择界面主题"
 
 #: src/app/main/ui/settings/options.cljs:82
 msgid "dashboard.select-ui-theme.dark"
-msgstr "Penpot 深色模式（默认）"
+msgstr "Ostrae 深色模式（默认）"
 
 #: src/app/main/ui/settings/options.cljs:83
 msgid "dashboard.select-ui-theme.light"
-msgstr "Penpot 浅色模式"
+msgstr "Ostrae 浅色模式"
 
 #: src/app/main/ui/settings/options.cljs:84
 msgid "dashboard.select-ui-theme.system"
@@ -1086,7 +1084,7 @@ msgstr "Webhook 创建成功。"
 
 #: src/app/main/ui/dashboard/team.cljs:1428
 msgid "dashboard.webhooks.description"
-msgstr "Webhook 是一种让其他网站和应用在 Penpot 中发生特定事件时收到通知的简便方式。我们会向你提供的每个 URL 发送 POST 请求。"
+msgstr "Webhook 是一种让其他网站和应用在 Ostrae 中发生特定事件时收到通知的简便方式。我们会向你提供的每个 URL 发送 POST 请求。"
 
 #: src/app/main/ui/dashboard/team.cljs:1562
 msgid "dashboard.webhooks.empty.add-one"
@@ -1182,7 +1180,7 @@ msgstr "超出字符限制"
 
 #: src/app/main/ui/components/mcp_menu.cljs:34, src/app/main/ui/settings/integrations.cljs:93, src/app/util/clipboard.cljs:274
 msgid "errors.clipboard-api-unavailable"
-msgstr "剪贴板 API 不可用。请通过 HTTPS 提供 Penpot 服务以启用剪贴板访问"
+msgstr "剪贴板 API 不可用。请通过 HTTPS 提供 Ostrae 服务以启用剪贴板访问"
 
 #: src/app/main/data/workspace/clipboard.cljs:554
 msgid "errors.clipboard-not-implemented"
@@ -1198,7 +1196,7 @@ msgstr "处理评论时出错"
 
 #: src/app/main/errors.cljs:1013
 msgid "errors.deprecated"
-msgstr "抱歉！这是一个使用已弃用 Penpot 素材类型的旧文件，你无法打开它。"
+msgstr "抱歉！这是一个使用已弃用 Ostrae 素材类型的旧文件，你无法打开它。"
 
 #: src/app/main/errors.cljs:1016
 msgid "errors.deprecated.contact.after"
@@ -1206,7 +1204,7 @@ msgstr "链接并向我们说明情况。"
 
 #: src/app/main/errors.cljs:1014
 msgid "errors.deprecated.contact.before"
-msgstr "虽然 Penpot 不再支持此类素材，但如需帮助，请点击下方的"
+msgstr "虽然 Ostrae 不再支持此类素材，但如需帮助，请点击下方的"
 
 #: src/app/main/errors.cljs:1015
 msgid "errors.deprecated.contact.text"
@@ -1246,7 +1244,7 @@ msgstr "电子邮箱 «%s» 已被举报为垃圾邮件来源或有永久退信�
 
 #: src/app/main/errors.cljs:990
 msgid "errors.feature-mismatch"
-msgstr "你打开的文件启用了“%s”功能，但当前 Penpot 版本不支持或未启用此功能。"
+msgstr "你打开的文件启用了“%s”功能，但当前 Ostrae 版本不支持或未启用此功能。"
 
 #: src/app/main/errors.cljs:994, src/app/main/errors.cljs:1008
 msgid "errors.feature-not-supported"
@@ -1628,7 +1626,7 @@ msgstr "很高兴在这里见到你。如需帮助，请先搜索再发帖。"
 
 #: src/app/main/ui/settings/feedback.cljs:152
 msgid "feedback.discourse-title"
-msgstr "Penpot 社区"
+msgstr "Ostrae 社区"
 
 #: src/app/main/ui/settings/feedback.cljs:146
 msgid "feedback.other-ways-contact"
@@ -1636,7 +1634,7 @@ msgstr "其他联系方式"
 
 #: src/app/main/ui/settings/feedback.cljs:127
 msgid "feedback.penpot.link"
-msgstr "如果反馈与某个文件或项目有关，请在此添加 Penpot 链接："
+msgstr "如果反馈与某个文件或项目有关，请在此添加 Ostrae 链接："
 
 #: src/app/main/ui/settings/feedback.cljs:106
 msgid "feedback.subject"
@@ -1792,7 +1790,7 @@ msgstr "选择颜色空间"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:235
 msgid "inspect.empty.help"
-msgstr "如需进一步了解设计检查功能，请访问 Penpot 帮助中心"
+msgstr "如需进一步了解设计检查功能，请访问 Ostrae 帮助中心"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:239
 msgid "inspect.empty.more"
@@ -1916,7 +1914,7 @@ msgstr "个人访问令牌"
 
 #: src/app/main/ui/settings/integrations.cljs:607
 msgid "integrations.access-tokens.personal.description"
-msgstr "个人访问令牌可替代账号密码认证，让应用访问 Penpot 内部 API"
+msgstr "个人访问令牌可替代账号密码认证，让应用访问 Ostrae 内部 API"
 
 #: src/app/main/ui/settings/integrations.cljs:68
 msgid "integrations.copy-to-clipboard"
@@ -1984,7 +1982,7 @@ msgstr "MCP 密钥已生成"
 
 #: src/app/main/ui/settings/integrations.cljs:193
 msgid "integrations.info.mcp-server"
-msgstr "Penpot MCP 服务器让 MCP 客户端能够直接与 Penpot 设计文件交互。"
+msgstr "Kin MCP 服务器让 MCP 客户端能够直接与 Ostrae 设计文件交互。"
 
 #: src/app/main/ui/settings/integrations.cljs:119
 msgid "integrations.mcp-key.will-expire"
@@ -1996,7 +1994,7 @@ msgstr "MCP 密钥没有到期日期"
 
 #: src/app/main/ui/settings/integrations.cljs:494
 msgid "integrations.mcp-server.description"
-msgstr "Penpot MCP 服务器让 MCP 客户端能够直接与 Penpot 设计文件交互。"
+msgstr "Kin MCP 服务器让 MCP 客户端能够直接与 Ostrae 设计文件交互。"
 
 #: src/app/main/ui/settings/integrations.cljs:577
 msgid "integrations.mcp-server.mcp-keys.help"
@@ -2004,7 +2002,7 @@ msgstr "如何配置 MCP 客户端"
 
 #: src/app/main/ui/settings/integrations.cljs:564
 msgid "integrations.mcp-server.mcp-keys.info"
-msgstr "你需要使用此服务器 URL 配置 MCP 客户端，以连接到 Penpot MCP 服务器。"
+msgstr "你需要使用此服务器 URL 配置 MCP 客户端，以连接到 Kin MCP 服务器。"
 
 #: src/app/main/ui/settings/integrations.cljs:544
 msgid "integrations.mcp-server.mcp-keys.regenerate"
@@ -2116,7 +2114,7 @@ msgstr "快捷方式"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:731
 msgid "labels.about-penpot"
-msgstr "关于 Penpot"
+msgstr "关于 Ostrae"
 
 #: src/app/main/data/common.cljs:92, src/app/main/data/team.cljs:193, src/app/main/data/team.cljs:650, src/app/main/ui/dashboard/import.cljs:776, src/app/main/ui/dashboard/import.cljs:782
 msgid "labels.accept"
@@ -2236,7 +2234,7 @@ msgstr "继续"
 
 #: src/app/main/ui/auth/login_modal.cljs:89
 msgid "labels.continue-with-penpot"
-msgstr "你可以使用 Penpot 账号继续"
+msgstr "你可以使用 Ostrae 账号继续"
 
 #: src/app/main/ui/components/copy_button.cljs:41
 msgid "labels.copy"
@@ -2252,7 +2250,7 @@ msgstr "复制链接"
 
 #: src/app/main/ui/static.cljs:72, src/app/main/ui/static.cljs:357, src/app/main/ui/static.cljs:378
 msgid "labels.copyright-period"
-msgstr "Kaleidos © 2019 - 至今"
+msgstr "Ostrae © 2026 - 至今"
 
 #: src/app/main/ui/workspace/sidebar/assets/groups.cljs:187, src/app/main/ui/workspace/sidebar/options/menus/component.cljs:206
 msgid "labels.create"
@@ -2524,7 +2522,7 @@ msgstr "下一项"
 
 #: src/app/main/ui/static.cljs:355
 msgid "labels.nitrate-unavailable.main-message"
-msgstr "由于系统问题，Penpot 暂时不可用。请稍后重试。"
+msgstr "由于系统问题，Ostrae 暂时不可用。请稍后重试。"
 
 #: src/app/main/ui/dashboard/comments.cljs:118, src/app/main/ui/workspace/comments.cljs:171
 msgid "labels.no-comments-available"
@@ -2602,11 +2600,11 @@ msgstr "待处理"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:529
 msgid "labels.penpot-changelog"
-msgstr "Penpot 更新日志"
+msgstr "Ostrae 更新日志"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:435
 msgid "labels.penpot-hub"
-msgstr "Penpot 中心"
+msgstr "Ostrae 中心"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:379
 msgid "labels.pinned-projects"
@@ -2960,7 +2958,7 @@ msgstr "交互式原型"
 
 #: src/app/main/ui/ds/product/loader.cljs:33
 msgid "loader.tips.07.message"
-msgstr "Penpot 使用 SVG 和 CSS 进行无缝开发。"
+msgstr "Ostrae 使用 SVG 和 CSS 进行无缝开发。"
 
 #: src/app/main/ui/ds/product/loader.cljs:32
 msgid "loader.tips.07.title"
@@ -2984,7 +2982,7 @@ msgstr "深色和浅色模式"
 
 #: src/app/main/ui/ds/product/loader.cljs:39
 msgid "loader.tips.10.message"
-msgstr "使用社区开发的插件扩展 Penpot，获得更多功能。"
+msgstr "使用社区开发的插件扩展 Ostrae，获得更多功能。"
 
 #: src/app/main/ui/ds/product/loader.cljs:38
 msgid "loader.tips.10.title"
@@ -3538,7 +3536,7 @@ msgstr "通过专用管理控制台，集中管理人员在各处可执行的操
 
 #: src/app/main/ui/nitrate/nitrate_form.cljs:87
 msgid "nitrate.form.enterprise-feature-3"
-msgstr "保留完整的开源自由，同时满足组织的治理需求"
+msgstr ""
 
 #: src/app/main/ui/nitrate/nitrate_form.cljs:80, src/app/main/ui/settings/subscription.cljs:857, src/app/main/ui/settings/subscription.cljs:879
 msgid "nitrate.form.enterprise-intro"
@@ -3590,7 +3588,7 @@ msgstr "404 错误"
 
 #: src/app/main/ui/static.cljs:171
 msgid "not-found.login.free"
-msgstr "Penpot 是免费且开源的设计工具，用于设计与代码之间的协作"
+msgstr ""
 
 #: src/app/main/ui/auth/recovery_request.cljs:112
 msgid "not-found.login.sent-recovery"
@@ -3606,11 +3604,11 @@ msgstr "免费注册"
 
 #: src/app/main/ui/static.cljs:188
 msgid "not-found.login.start-using"
-msgstr "并在数秒内开始使用 Penpot！"
+msgstr "并在数秒内开始使用 Ostrae！"
 
 #: src/app/main/ui/static.cljs:74
 msgid "not-found.made-with-love"
-msgstr "用爱和开源制作"
+msgstr ""
 
 #: src/app/main/ui/static.cljs:287
 msgid "not-found.no-permission.already-requested.file"
@@ -3646,7 +3644,7 @@ msgstr "你无权访问此文件。"
 
 #: src/app/main/ui/static.cljs:61, src/app/main/ui/static.cljs:283, src/app/main/ui/static.cljs:289, src/app/main/ui/static.cljs:295, src/app/main/ui/static.cljs:301, src/app/main/ui/static.cljs:310, src/app/main/ui/static.cljs:319, src/app/main/ui/static.cljs:565
 msgid "not-found.no-permission.go-dashboard"
-msgstr "前往你的 Penpot"
+msgstr "前往你的 Ostrae"
 
 #: src/app/main/ui/static.cljs:307, src/app/main/ui/static.cljs:316
 msgid "not-found.no-permission.if-approves"
@@ -3654,7 +3652,7 @@ msgstr "如果所有者批准请求，你将受邀加入此团队。"
 
 #: src/app/main/ui/static.cljs:485, src/app/main/ui/static.cljs:498
 msgid "not-found.no-permission.penpot-file"
-msgstr "Penpot 文件"
+msgstr "Ostrae 文件"
 
 #: src/app/main/ui/static.cljs:282, src/app/main/ui/static.cljs:314
 msgid "not-found.no-permission.project"
@@ -3710,7 +3708,7 @@ msgstr "向我发送产品更新（新功能、新版本、问题修复等）。
 
 #: src/app/main/ui/onboarding/team_choice.cljs:251
 msgid "onboarding-v2.welcome.title"
-msgstr "欢迎来到 Penpot！"
+msgstr "欢迎来到 Ostrae！"
 
 #: src/app/main/ui/onboarding/team_choice.cljs:242
 msgid "onboarding.choice.team-up.continue-without-a-team"
@@ -3762,11 +3760,11 @@ msgstr "线框设计"
 
 #: src/app/main/ui/onboarding/questions.cljs:116
 msgid "onboarding.questions.step1.question1"
-msgstr "你打算使用 Penpot 做什么？"
+msgstr "你打算使用 Ostrae 做什么？"
 
 #: src/app/main/ui/onboarding/questions.cljs:112
 msgid "onboarding.questions.step1.subtitle"
-msgstr "请告诉我们一些关于你的信息，帮助我们优化 Penpot。你的回答将帮助我们确定新功能的优先级，并指引你开始使用。"
+msgstr "请告诉我们一些关于你的信息，帮助我们优化 Ostrae。你的回答将帮助我们确定新功能的优先级，并指引你开始使用。"
 
 #: src/app/main/ui/onboarding/questions.cljs:109
 msgid "onboarding.questions.step1.title"
@@ -3830,7 +3828,7 @@ msgstr "创建一个团队"
 
 #: src/app/main/ui/onboarding/team_choice.cljs:54
 msgid "onboarding.team-modal.create-team-desc"
-msgstr "团队可以让你与其他 Penpot 用户协作处理相同的文件和项目。"
+msgstr "团队可以让你与其他 Ostrae 用户协作处理相同的文件和项目。"
 
 #: src/app/main/ui/onboarding/team_choice.cljs:58
 msgid "onboarding.team-modal.create-team-feature-1"
@@ -4656,7 +4654,7 @@ msgstr "付款尚未完成。准备好后可随时重试。"
 
 #: src/app/main/ui/settings/subscription.cljs:438, src/app/main/ui/settings/subscription.cljs:458
 msgid "subscription.error.nitrate.checkout-failed"
-msgstr "无法开始结算流程，请重试。如果问题仍然存在，请联系我们：support@penpot.app。"
+msgstr "无法开始结算流程，请重试。如果问题仍然存在，请联系我们：support@ostrae.ai。"
 
 #: src/app/main/ui/settings/sidebar.cljs:122, src/app/main/ui/settings/subscription.cljs:564, src/app/main/ui/settings/subscription.cljs:625
 msgid "subscription.labels"
@@ -4712,7 +4710,7 @@ msgstr "添加付款信息"
 
 #: src/app/main/ui/settings/subscription.cljs:343
 msgid "subscription.settings.management-dialog.step-2-description"
-msgstr "现在添加付款信息，即可在试用期结束后顺畅续订，并继续支持我们的开源项目。目前不会向你收费。"
+msgstr ""
 
 #: src/app/main/ui/settings/subscription.cljs:351
 msgid "subscription.settings.management-dialog.step-2-skip-button"
@@ -4763,7 +4761,7 @@ msgstr "提示：你可以现在增加席位数，为后续邀请预留空间。
 
 #: src/app/main/ui/settings/subscription.cljs:737
 msgid "subscription.settings.member-since"
-msgstr "加入 Penpot 的时间：%s"
+msgstr "加入 Ostrae 的时间：%s"
 
 #: src/app/main/ui/settings/subscription.cljs:759, src/app/main/ui/settings/subscription.cljs:774, src/app/main/ui/settings/subscription.cljs:790, src/app/main/ui/settings/subscription.cljs:810
 msgid "subscription.settings.more-information"
@@ -4775,7 +4773,7 @@ msgstr "每名组织成员每月"
 
 #: src/app/main/ui/settings/subscription.cljs:740
 msgid "subscription.settings.other-plans"
-msgstr "Penpot 的其他方案"
+msgstr "Ostrae 的其他方案"
 
 #: src/app/main/ui/settings/subscription.cljs:783
 msgid "subscription.settings.price-organization-month"
@@ -4835,7 +4833,7 @@ msgstr "尽情使用你的方案吧！"
 
 #: src/app/main/ui/settings/subscription.cljs:404
 msgid "subscription.settings.success.dialog.thanks"
-msgstr "感谢你选择 Penpot %s 方案！"
+msgstr "感谢你选择 Ostrae %s 方案！"
 
 #: src/app/main/ui/settings/subscription.cljs:401
 msgid "subscription.settings.success.dialog.title"
@@ -4892,79 +4890,79 @@ msgstr[1] "已选中 %s 个邀请"
 
 #: src/app/main/ui/dashboard/files.cljs:219
 msgid "title.dashboard.files"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:55
 msgid "title.dashboard.font-providers"
-msgstr "字体提供者 - %s - Penpot"
+msgstr "字体提供者 - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:54
 msgid "title.dashboard.fonts"
-msgstr "字体 - %s - Penpot"
+msgstr "字体 - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/projects.cljs:375
 msgid "title.dashboard.projects"
-msgstr "项目 - %s - Penpot"
+msgstr "项目 - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/search.cljs:51
 msgid "title.dashboard.search"
-msgstr "搜索 - %s - Penpot"
+msgstr "搜索 - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/libraries.cljs:62
 msgid "title.dashboard.shared-libraries"
-msgstr "共享库 - %s - Penpot"
+msgstr "共享库 - %s - Ostrae"
 
 #: src/app/main/ui/auth/verify_token.cljs:83, src/app/main/ui/auth.cljs:40
 msgid "title.default"
-msgstr "Penpot - 面向团队，设计自由"
+msgstr "Ostrae - 面向团队，设计自由"
 
 #: src/app/main/ui/settings/feedback.cljs:164
 msgid "title.settings.feedback"
-msgstr "提交反馈 - Penpot"
+msgstr "提交反馈 - Ostrae"
 
 #: src/app/main/ui/settings/integrations.cljs:642
 msgid "title.settings.integrations"
-msgstr "集成 - Penpot"
+msgstr "集成 - Ostrae"
 
 #: src/app/main/ui/settings/notifications.cljs:45
 msgid "title.settings.notifications"
-msgstr "通知 - Penpot"
+msgstr "通知 - Ostrae"
 
 #: src/app/main/ui/settings/options.cljs:129
 msgid "title.settings.options"
-msgstr "设置 - Penpot"
+msgstr "设置 - Ostrae"
 
 #: src/app/main/ui/settings/password.cljs:121
 msgid "title.settings.password"
-msgstr "密码 - Penpot"
+msgstr "密码 - Ostrae"
 
 #: src/app/main/ui/settings/profile.cljs:153
 msgid "title.settings.profile"
-msgstr "个人资料 - Penpot"
+msgstr "个人资料 - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1256
 msgid "title.team-invitations"
-msgstr "邀请函 - %s - Penpot"
+msgstr "邀请函 - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:636
 msgid "title.team-members"
-msgstr "成员 - %s - Penpot"
+msgstr "成员 - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1653
 msgid "title.team-settings"
-msgstr "设置 - %s - Penpot"
+msgstr "设置 - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1546
 msgid "title.team-webhooks"
-msgstr "Webhook - %s - Penpot"
+msgstr "Webhook - %s - Ostrae"
 
 #: src/app/main/ui/viewer.cljs:433
 msgid "title.viewer"
-msgstr "%s - 预览模式 - Penpot"
+msgstr "%s - 预览模式 - Ostrae"
 
 #: src/app/main/ui/workspace.cljs:240
 msgid "title.workspace"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/ds/controls/utilities/token_field.cljs:120, src/app/main/ui/workspace/sidebar/options/menus/token_typography_row.cljs:83, src/app/main/ui/workspace/sidebar/options/rows/color_row.cljs:172
 msgid "token-actions.detach-token"
@@ -5028,7 +5026,7 @@ msgstr "故障排除指南"
 
 #: src/app/main/ui/workspace/webgl_unavailable_modal.cljs:62
 msgid "webgl.modals.webgl-unavailable.message"
-msgstr "你的浏览器无法使用 WebGL，而 Penpot 必须使用 WebGL 才能正常运行。请检查浏览器设置和/或关闭占用大量图形资源的标签页。"
+msgstr "你的浏览器无法使用 WebGL，而 Ostrae 必须使用 WebGL 才能正常运行。请检查浏览器设置和/或关闭占用大量图形资源的标签页。"
 
 #: src/app/main/ui/workspace/webgl_unavailable_modal.cljs:58
 msgid "webgl.modals.webgl-unavailable.title"
@@ -5982,7 +5980,7 @@ msgstr "尝试使用下面的结构："
 
 #: src/app/main/ui/workspace/sidebar/options/menus/variants_help_modal.cljs:54
 msgid "workspace.options.component.variants-help-modal.intro"
-msgstr "为了在切换变体时保留更改，Penpot 会连接符合以下条件的图层："
+msgstr "为了在切换变体时保留更改，Ostrae 会连接符合以下条件的图层："
 
 #: src/app/main/ui/workspace/sidebar/options/menus/variants_help_modal.cljs:91
 msgid "workspace.options.component.variants-help-modal.outro"
@@ -8245,7 +8243,7 @@ msgstr "打开版本菜单"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr "如需提高此上限，请发送邮件至 [support@penpot.app](%s) 联系我们"
+msgstr "如需提高此上限，请发送邮件至 [support@ostrae.ai](%s) 联系我们"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"

@@ -7,6 +7,7 @@
 (ns backend-tests.rpc-media-test
   (:require
    [app.common.uuid :as uuid]
+   [app.config :as cf]
    [app.db :as db]
    [app.http.client :as http]
    [app.media :as media]
@@ -990,6 +991,26 @@
         (t/is (= :restriction (-> out :error ex-data :type)))
         (t/is (= :max-quote-reached (-> out :error ex-data :code)))))))
 
+(t/deftest chunked-upload-sessions-left-behind-stop-counting
+  ;; Sessions an upload gave up on more than an hour ago no longer
+  ;; count toward the limit, so they cannot block new uploads until the
+  ;; objects GC removes them.
+  (with-mocks [mock {:target 'app.config/get
+                     :return (th/config-get-mock
+                              {:quotes-upload-sessions-per-profile 2})}]
+    (let [prof (th/create-profile* 1)
+          old  [(create-session! prof 1) (create-session! prof 1)]]
+      (doseq [id old]
+        (th/db-exec! ["UPDATE upload_session
+                          SET created_at = now() - interval '2 hours'
+                        WHERE id = ?" id]))
+      (create-session! prof 1)
+      (create-session! prof 1)
+      (let [out (th/command! {::th/type        :create-upload-session
+                              ::rpc/profile-id (:id prof)
+                              :total-chunks    1})]
+        (t/is (= :max-quote-reached (-> out :error ex-data :code)))))))
+
 ;; --- upload_session_chunk mapping tests ---
 
 (t/deftest chunked-upload-creates-chunk-mapping
@@ -1410,3 +1431,146 @@
                                      :path (fs/path "/etc/passwd")
                                      :mtype "image/jpeg"}})]
     (t/is (th/ex-of-code? (:error out) :params-validation))))
+
+;; --------------------------------------------------------------------
+;; Video uploads
+;; --------------------------------------------------------------------
+
+(defn- upload-video!
+  "Uploads the fixture at `path` in one chunk and assembles it as a
+  video declared as `mtype`. Returns the command output."
+  [prof file path mtype]
+  (let [chunks     (split-file-into-chunks (th/tempfile path) 1000000)
+        session-id (create-session! prof (count chunks))]
+    (doseq [[idx data] (map-indexed vector chunks)]
+      (th/multipart-command! {::th/type        :upload-chunk
+                              ::rpc/profile-id (:id prof)
+                              :session-id      session-id
+                              :index           idx
+                              :content         (make-chunk-mfile data mtype)}))
+    (th/command! {::th/type        :assemble-file-video-object
+                  ::rpc/profile-id (:id prof)
+                  :session-id      session-id
+                  :file-id         (:id file)
+                  :is-local        true
+                  :name            "clip"
+                  :mtype           mtype
+                  :width           1280
+                  :height          720})))
+
+(defn- video-fixture
+  []
+  (let [prof (th/create-profile* 1)
+        file (th/create-file* 1 {:profile-id (:id prof)
+                                 :project-id (:default-project-id prof)
+                                 :is-shared false})]
+    [prof file]))
+
+(t/deftest video-upload-stores-the-video
+  (let [[prof file] (video-fixture)
+        out         (upload-video! prof file "backend_tests/test_files/sample.mp4" "video/mp4")
+        result      (:result out)]
+    (t/is (nil? (:error out)))
+    (t/is (= [(:id file) "video/mp4" 1280 720 nil]
+             ((juxt :file-id :mtype :width :height :thumbnail-id) result)))
+    (let [storage (:app.storage/storage th/*system*)
+          sobj    (sto/get-object storage (:media-id result))]
+      (t/is (= "video/mp4" (:content-type (meta sobj)))))))
+
+(t/deftest video-upload-accepts-webm
+  (let [[prof file] (video-fixture)
+        out         (upload-video! prof file "backend_tests/test_files/sample.webm" "video/webm")]
+    (t/is (nil? (:error out)))))
+
+(t/deftest video-upload-rejects-content-that-is-not-video
+  (let [[prof file] (video-fixture)
+        out         (upload-video! prof file "backend_tests/test_files/sample.jpg" "video/mp4")]
+    (t/is (th/ex-of-code? (:error out) :media-type-mismatch))))
+
+(defn- open-sessions
+  [prof]
+  (-> (th/db-exec-one! ["SELECT count(*) AS total FROM upload_session
+                          WHERE profile_id = ? AND deleted_at IS NULL" (:id prof)])
+      :total))
+
+(t/deftest video-upload-failure-releases-the-session
+  (let [[prof file] (video-fixture)]
+    (dotimes [_ 6]
+      (let [out (upload-video! prof file "backend_tests/test_files/sample.jpg" "video/mp4")]
+        (t/is (th/ex-of-code? (:error out) :media-type-mismatch))))
+    ;; Six failures under a quote of five: each one gave its session back.
+    (t/is (= 0 (open-sessions prof)))))
+
+(t/deftest video-upload-takes-a-sound-file
+  (let [[prof file] (video-fixture)
+        path        (fs/create-tempfile :dir "/tmp/penpot" :prefix "penpot-test-wav-")
+        rate        8000
+        frames      800
+        buf         (doto (java.nio.ByteBuffer/allocate (+ 44 (* 2 frames)))
+                      (.order java.nio.ByteOrder/LITTLE_ENDIAN))]
+    (.put buf (.getBytes "RIFF" "US-ASCII"))
+    (.putInt buf (+ 36 (* 2 frames)))
+    (.put buf (.getBytes "WAVEfmt " "US-ASCII"))
+    (.putInt buf 16)
+    (.putShort buf (short 1))
+    (.putShort buf (short 1))
+    (.putInt buf rate)
+    (.putInt buf (* 2 rate))
+    (.putShort buf (short 2))
+    (.putShort buf (short 16))
+    (.put buf (.getBytes "data" "US-ASCII"))
+    (.putInt buf (* 2 frames))
+    (with-open [out (java.io.FileOutputStream. (str path))]
+      (.write out (.array buf)))
+    (let [chunks     (split-file-into-chunks path 1000000)
+          session-id (create-session! prof (count chunks))]
+      (doseq [[idx data] (map-indexed vector chunks)]
+        (th/multipart-command! {::th/type        :upload-chunk
+                                ::rpc/profile-id (:id prof)
+                                :session-id      session-id
+                                :index           idx
+                                :content         (make-chunk-mfile data "audio/wav")}))
+      (let [out (th/command! {::th/type        :assemble-file-video-object
+                              ::rpc/profile-id (:id prof)
+                              :session-id      session-id
+                              :file-id         (:id file)
+                              :is-local        true
+                              :name            "beep.wav"
+                              :mtype           "audio/wav"
+                              :width           1
+                              :height          1})]
+        (t/is (nil? (:error out)))
+        (t/is (= "audio/wav" (-> out :result :mtype)))))))
+
+(t/deftest video-upload-takes-raster-images
+  (let [[prof file] (video-fixture)]
+    (doseq [[path mtype] [["backend_tests/test_files/sample.jpg" "image/jpeg"]
+                          ["backend_tests/test_files/sample.png" "image/png"]
+                          ["backend_tests/test_files/sample.webp" "image/webp"]]]
+      (let [out (upload-video! prof file path mtype)]
+        (t/is (nil? (:error out)) mtype)
+        (t/is (= mtype (-> out :result :mtype)))))))
+
+(t/deftest video-upload-rejects-svg
+  (let [[prof file] (video-fixture)
+        out         (upload-video! prof file "backend_tests/test_files/sample1.svg" "image/svg+xml")]
+    (t/is (th/ex-of-code? (:error out) :params-validation))))
+
+(t/deftest video-upload-keeps-images-to-the-image-limit
+  (let [[prof file] (video-fixture)
+        get-config  cf/get
+        over        (fn [k] (= k :media-max-file-size))
+        out         (with-redefs [cf/get (fn
+                                           ([k] (if (over k) 10 (get-config k)))
+                                           ([k d] (if (over k) 10 (get-config k d))))]
+                      (upload-video! prof file "backend_tests/test_files/sample.png" "image/png"))]
+    (t/is (th/ex-of-code? (:error out) :media-max-file-size-reached))))
+
+(t/deftest video-upload-rejects-a-video-over-the-limit
+  (let [[prof file] (video-fixture)
+        get-config  cf/get
+        out         (with-redefs [cf/get (fn
+                                           ([k] (if (= k :video-max-file-size) 10 (get-config k)))
+                                           ([k d] (if (= k :video-max-file-size) 10 (get-config k d))))]
+                      (upload-video! prof file "backend_tests/test_files/sample.mp4" "video/mp4"))]
+    (t/is (th/ex-of-code? (:error out) :video-max-file-size-reached))))

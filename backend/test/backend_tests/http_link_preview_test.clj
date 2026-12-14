@@ -23,7 +23,7 @@
                        th/clean-storage))
 
 (def ^:private default-title
-  "Penpot | Full-stack design")
+  "Ostrae | One brief, every screen")
 
 (defn- run-handler
   [query-params]
@@ -46,7 +46,7 @@
   (let [response (run-handler {})]
     (t/is (= 200 (::yres/status response)))
     (t/is (str/includes? (::yres/body response) default-title))
-    (t/is (str/includes? (::yres/body response) "/images/penpot-link-preview.png"))))
+    (t/is (str/includes? (::yres/body response) "/images/ostrae-link-preview.png"))))
 
 (t/deftest link-preview-file-without-thumbnail
   (let [profile  (th/create-profile* 1)
@@ -55,8 +55,8 @@
     (with-redefs [cf/flags (conj cf/flags :link-preview)]
       (let [response (run-handler {:file-id (str (:id file))})]
         (t/is (= 200 (::yres/status response)))
-        (t/is (str/includes? (::yres/body response) (str (:name file) " | Penpot")))
-        (t/is (str/includes? (::yres/body response) "/images/penpot-link-preview.png"))))))
+        (t/is (str/includes? (::yres/body response) (str (:name file) " | Ostrae")))
+        (t/is (str/includes? (::yres/body response) "/images/ostrae-link-preview.png"))))))
 
 (t/deftest link-preview-file-with-thumbnail
   (let [profile  (th/create-profile* 1)
@@ -66,7 +66,7 @@
     (with-redefs [cf/flags (conj cf/flags :link-preview)]
       (let [response (run-handler {:file-id (str (:id file))})]
         (t/is (= 200 (::yres/status response)))
-        (t/is (str/includes? (::yres/body response) (str (:name file) " | Penpot")))
+        (t/is (str/includes? (::yres/body response) (str (:name file) " | Ostrae")))
         (t/is (str/includes? (::yres/body response) (str "/assets/by-id/" (:id object))))))))
 
 (t/deftest link-preview-non-existent-file
@@ -83,14 +83,14 @@
   (with-redefs [cf/flags (conj cf/flags :link-preview)]
     (let [response (run-handler {:team-id (str (uuid/next))})]
       (t/is (= 200 (::yres/status response)))
-      (t/is (str/includes? (::yres/body response) "Team dashboard | Penpot")))))
+      (t/is (str/includes? (::yres/body response) "Team dashboard | Ostrae")))))
 
 (t/deftest link-preview-project-link
   (with-redefs [cf/flags (conj cf/flags :link-preview)]
     (let [response (run-handler {:team-id (str (uuid/next))
                                  :project-id (str (uuid/next))})]
       (t/is (= 200 (::yres/status response)))
-      (t/is (str/includes? (::yres/body response) "Project | Penpot")))))
+      (t/is (str/includes? (::yres/body response) "Project | Ostrae")))))
 
 (t/deftest link-preview-flag-disabled
   (let [profile (th/create-profile* 1)
@@ -127,8 +127,8 @@
     (with-redefs [cf/flags (conj cf/flags :link-preview)]
       (let [response (run-handler {:file-id (str (:id file))})]
         (t/is (= 200 (::yres/status response)))
-        (t/is (str/includes? (::yres/body response) (str (:name file) " | Penpot")))
-        (t/is (str/includes? (::yres/body response) "/images/penpot-link-preview.png"))
+        (t/is (str/includes? (::yres/body response) (str (:name file) " | Ostrae")))
+        (t/is (str/includes? (::yres/body response) "/images/ostrae-link-preview.png"))
         (t/is (not (str/includes? (::yres/body response) (str (:id object)))))))))
 
 (t/deftest link-preview-file-picks-latest-thumbnail
@@ -190,8 +190,8 @@
                                    :project-id (str (uuid/next))
                                    :team-id (str (uuid/next))})]
         (t/is (= 200 (::yres/status response)))
-        (t/is (str/includes? (::yres/body response) (str (:name file) " | Penpot")))
-        (t/is (not (str/includes? (::yres/body response) "Project | Penpot")))))))
+        (t/is (str/includes? (::yres/body response) (str (:name file) " | Ostrae")))
+        (t/is (not (str/includes? (::yres/body response) "Project | Ostrae")))))))
 
 (t/deftest link-preview-malformed-file-id-with-project
   ;; A present-but-malformed file-id is decisive: it renders the generic
@@ -201,11 +201,11 @@
                                  :project-id (str (uuid/next))})]
       (t/is (= 200 (::yres/status response)))
       (t/is (str/includes? (::yres/body response) default-title))
-      (t/is (not (str/includes? (::yres/body response) "Project | Penpot"))))))
+      (t/is (not (str/includes? (::yres/body response) "Project | Ostrae"))))))
 
 (t/deftest link-preview-absent-file-id-with-project
   ;; Without any file-id key, the project card still applies.
   (with-redefs [cf/flags (conj cf/flags :link-preview)]
     (let [response (run-handler {:project-id (str (uuid/next))})]
       (t/is (= 200 (::yres/status response)))
-      (t/is (str/includes? (::yres/body response) "Project | Penpot")))))
+      (t/is (str/includes? (::yres/body response) "Project | Ostrae")))))

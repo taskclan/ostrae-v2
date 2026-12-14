@@ -57,7 +57,7 @@
   (let [subscription-type   (get-subscription-type (:subscription team))
         is-owner?           (-> team :permissions :is-owner)
         email-owner         (:email (some #(when (:is-owner %) %) (:members team)))
-        support-email       "support@penpot.app"
+        support-email       "support@ostrae.ai"
         go-to-subscription  (dm/str cfg/public-uri "?screen=settings-subscription")]
 
     (if (contains? cfg/flags :subscriptions)

@@ -21,9 +21,9 @@ Graph Console
     <div style="flex: 0 0 350px; min-width: 300px;">
 
     <fieldset>
-      <legend>Load graph from Penpot</legend>
+      <legend>Load graph from Ostrae</legend>
       <desc>
-        Click file or paste UUID to load Penpot file into an in-memory
+        Click file or paste UUID to load Ostrae file into an in-memory
         Ladybug database. Loading a new file replaces the previous one.
       </desc>
       <div id="graph-files-tree" style="font-size: 13px; margin-bottom: 6px;">Loading&hellip;</div>
@@ -257,7 +257,7 @@ Graph Console
         (project.files || []).forEach(function (file) {
           if (file.id === fileId) {
             penpotLink.href = "/?screen=workspace&team-id=" + team.id + "&file-id=" + file.id;
-            penpotLink.title = "Open in Penpot";
+            penpotLink.title = "Open in Ostrae";
             const crumbs = document.getElementById("graph-file-crumbs");
             if (crumbs) crumbs.textContent = team.name + " › " + project.name + " › ";
           }

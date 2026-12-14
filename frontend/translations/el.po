@@ -133,7 +133,7 @@ msgstr "Δημιουργία νέας ομάδας"
 
 #: src/app/main/ui/components/context_menu_a11y.cljs:304
 msgid "dashboard.default-team-name"
-msgstr "Το Penpot σας"
+msgstr "Το Ostrae σας"
 
 #: src/app/main/ui/dashboard/organization_team_switch_menus.cljs:227, src/app/main/ui/dashboard/team_form.cljs:157
 msgid "dashboard.delete-team"

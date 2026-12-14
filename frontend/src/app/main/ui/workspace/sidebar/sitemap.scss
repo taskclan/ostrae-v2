@@ -157,3 +157,9 @@
 .page-delete-icon {
   display: var(--delete-button-display);
 }
+
+.sitemap-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xxs);
+}

@@ -648,12 +648,22 @@
    (mapcat vals)
    (mapcat collect-shape-media-refs)))
 
+(def ^:private
+  xform:collect-video-refs
+  "A transducer for the media a video page's clips play"
+  (comp
+   (map :timeline)
+   (mapcat (fn [timeline]
+             (concat (keep :media-id (vals (:clips timeline)))
+                     (keys (:media timeline)))))))
+
 (defn collect-used-media
   "Given a fdata (file data), returns all media references used in the
   file data"
   [data]
   (-> #{}
       (into xform:collect-media-refs (vals (:pages-index data)))
+      (into xform:collect-video-refs (vals (:pages-index data)))
       (into xform:collect-media-refs (vals (:components data)))
       (into (keys (:media data)))))
 
@@ -686,6 +696,20 @@
               ;; This covers all text shapes that have typography referenced
               (uuid? (:typography-ref-file form))
               (update :typography-ref-file lookup-index)
+
+              ;; Video clips playing a file media object
+              (and (uuid? (:media-id form))
+                   (string? (:track-id form)))
+              (update :media-id lookup-index)
+
+              ;; A video page's media bin, keyed by file media object
+              (and (map? (:clips form)) (map? (:media form)))
+              (update :media (fn [bin]
+                               (into {}
+                                     (map (fn [[id media]]
+                                            (let [id (lookup-index id)]
+                                              [id (assoc media :id id)])))
+                                     bin)))
 
               ;; This covers the component instance links
               (uuid? (:component-file form))

@@ -70,14 +70,14 @@
 
 (defn- async-text-reflow?
   "Whether `shape` enters an asynchronous text geometry pipeline. The HTML
-  renderer measures every changed text; WASM only resizes auto-sized texts.
-  A grow-type transition is included because `shape` is the value before the
-  update and may still be fixed."
-  [state shape changed]
+  renderer measures every changed text; WASM only resizes auto-sized texts,
+  so it is the grow type after the update (`changed-shape`) that counts: a
+  text resized to fixed is never measured, and waiting for it would block
+  every layout wait until it times out."
+  [state shape changed-shape]
   (and (cfh/text-shape? shape)
        (or (not (features/active-feature? state "render-wasm/v1"))
-           (not= :fixed (:grow-type shape))
-           (contains? changed :grow-type))))
+           (not= :fixed (:grow-type (or changed-shape shape))))))
 
 (defn- get-reflow-changes
   [state objects changed-objects ids {:keys [attrs] :as props}]
@@ -110,7 +110,7 @@
     (let [edition (dm/get-in state [:workspace-local :edition])]
       (->> reflow-changes
            (into [] (comp (filter (fn [[shape changed-shape changed]]
-                                    (and (async-text-reflow? state shape changed)
+                                    (and (async-text-reflow? state shape changed-shape)
                                          (text-reflow-changed?
                                           state shape changed-shape changed))))
                           (map (comp :id first))

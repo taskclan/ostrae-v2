@@ -14,6 +14,7 @@
    [app.common.time :as ct]
    [app.common.transit :as t]
    [app.common.types.plugins :as ctp]
+   [app.common.types.video :as ctv]
    [app.common.uuid :as uuid]
    [app.config :as cf]
    [app.db :as db]
@@ -78,7 +79,9 @@
    [:workspace-visited {:optional true} ::sm/boolean]
    [:custom-shortcuts {:optional true}
     [:map-of {:gen/max 10} :keyword [:map-of :keyword :string]]]
-   [:nudge {:optional true} schema:nudge]])
+   [:nudge {:optional true} schema:nudge]
+   [:video-templates {:optional true}
+    [:vector {:max ctv/max-templates} ctv/schema:template]]])
 
 (def schema:props-writeable
   "Props schema for user-writable fields (excludes system-managed keys)."

@@ -50,7 +50,7 @@
           "Unsaved changes may be discarded during recovery."))
 
 (def ^:private retrying-message
-  (dm/str "Changes could not be saved yet: saves are failing and Penpot "
+  (dm/str "Changes could not be saved yet: saves are failing and Ostrae "
           "keeps retrying them. Try again later."))
 
 (defn- earlier-failure

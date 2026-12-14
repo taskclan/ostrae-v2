@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 540" width="680" height="540" fill="none" role="img" aria-label="Ostrae collaborative design canvas">
+  <defs>
+    <radialGradient id="glow-purple" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(275 235) rotate(28) scale(265 215)">
+      <stop offset="0%" stop-color="#7c23c9" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#7c23c9" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#7c23c9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-lime" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(515 320) rotate(-20) scale(185 165)">
+      <stop offset="0%" stop-color="#d7f55b" stop-opacity="0.20"/>
+      <stop offset="70%" stop-color="#d7f55b" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#d7f55b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="story-grad" x1="436" y1="130" x2="624" y2="434" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#291242"/>
+      <stop offset="55%" stop-color="#4e1885"/>
+      <stop offset="100%" stop-color="#7c23c9"/>
+    </linearGradient>
+    <linearGradient id="canvas-top" x1="48" y1="54" x2="478" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#201a2a"/>
+      <stop offset="100%" stop-color="#17141c"/>
+    </linearGradient>
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#8b829c" fill-opacity="0.24"/>
+    </pattern>
+    <filter id="card-shadow" x="-12%" y="-12%" width="128%" height="132%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0b0811" flood-opacity="0.28"/>
+    </filter>
+    <filter id="soft-shadow" x="-16%" y="-16%" width="136%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0b0811" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+
+  <!-- Ambient backdrop and alignment dot grid -->
+  <rect x="64" y="42" width="552" height="444" rx="28" fill="url(#dot-grid)"/>
+  <ellipse cx="275" cy="240" rx="260" ry="205" fill="url(#glow-purple)"/>
+  <ellipse cx="508" cy="316" rx="185" ry="165" fill="url(#glow-lime)"/>
+
+  <!-- Top subtle alignment ruler marks -->
+  <g stroke="#8b829c" stroke-opacity="0.35" stroke-width="1.2" stroke-linecap="round">
+    <path d="M52 38h10M57 33v10"/>
+    <path d="M614 82h10M619 77v10"/>
+    <path d="M402 478h10M407 473v10"/>
+  </g>
+
+  <!-- Primary Canvas Frame (16:9 Studio Artboard) -->
+  <g filter="url(#card-shadow)">
+    <rect x="48" y="54" width="430" height="318" rx="18" fill="#17141c" stroke="#342b45" stroke-width="1.5"/>
+    <path d="M48 72a18 18 0 0 1 18-18h394a18 18 0 0 1 18 18v20H48V72Z" fill="url(#canvas-top)"/>
+    <line x1="48" y1="92" x2="478" y2="92" stroke="#2c243b" stroke-width="1"/>
+
+    <!-- Window controls + top frame pill -->
+    <circle cx="72" cy="73" r="4.5" fill="#7c23c9"/>
+    <circle cx="88" cy="73" r="4.5" fill="#d7f55b"/>
+    <circle cx="104" cy="73" r="4.5" fill="#463c59"/>
+    <rect x="206" y="65" width="116" height="16" rx="8" fill="#272034"/>
+    <rect x="220" y="71" width="54" height="4" rx="2" fill="#8b829c" fill-opacity="0.65"/>
+    <circle cx="308" cy="73" r="3.5" fill="#d7f55b"/>
+
+    <!-- Left layers panel -->
+    <rect x="62" y="108" width="70" height="244" rx="10" fill="#1f1928" stroke="#2d253b" stroke-width="1"/>
+    <rect x="72" y="122" width="38" height="5" rx="2.5" fill="#5e5472"/>
+    <rect x="70" y="138" width="54" height="22" rx="6" fill="#7c23c9" fill-opacity="0.28" stroke="#7c23c9" stroke-opacity="0.65" stroke-width="1"/>
+    <rect x="77" y="146" width="34" height="5" rx="2.5" fill="#ede6f6"/>
+    <rect x="77" y="172" width="42" height="5" rx="2.5" fill="#4f4660"/>
+    <rect x="82" y="188" width="32" height="4" rx="2" fill="#3a3347"/>
+    <rect x="82" y="202" width="38" height="4" rx="2" fill="#3a3347"/>
+    <rect x="77" y="220" width="36" height="5" rx="2.5" fill="#4f4660"/>
+    <rect x="77" y="236" width="44" height="5" rx="2.5" fill="#4f4660"/>
+
+    <!-- Warm paper design artboard inside canvas -->
+    <rect x="148" y="114" width="306" height="224" rx="10" fill="#f4f3f0"/>
+
+    <!-- Subtle internal layout grid inside artboard -->
+    <rect x="166" y="132" width="124" height="188" rx="8" fill="#eae8e3"/>
+    <rect x="304" y="132" width="132" height="72" rx="8" fill="#17141c"/>
+    <rect x="304" y="216" width="132" height="104" rx="8" fill="#e5ddf2"/>
+
+    <!-- Ostrae brand C-mark on artboard -->
+    <g transform="translate(182 180) scale(0.3538)">
+      <g transform="translate(-82 -83)">
+        <path fill="#17141c" d="M313.27 193.21A114 114 0 1 1 297.67 152.59L255.27 179.09A64 64 0 1 0 264.03 201.89Z"/>
+        <path fill="#7c23c9" d="M145 212L335 153L258 207L150 215Z"/>
+      </g>
+    </g>
+
+    <!-- Geometric layout lines on paper artboard -->
+    <rect x="184" y="282" width="76" height="8" rx="4" fill="#17141c"/>
+    <rect x="184" y="297" width="52" height="5" rx="2.5" fill="#8b829c"/>
+
+    <!-- Dark accent block content -->
+    <rect x="320" y="148" width="58" height="7" rx="3.5" fill="#f4f3f0"/>
+    <rect x="320" y="162" width="92" height="5" rx="2.5" fill="#7c728f"/>
+    <rect x="320" y="178" width="44" height="14" rx="7" fill="#d7f55b"/>
+
+    <!-- Vector Bezier curve & control handles inside lavender block -->
+    <path d="M322 292 C344 236, 396 298, 418 240" stroke="#7c23c9" stroke-width="3" stroke-linecap="round"/>
+    <line x1="322" y1="292" x2="344" y2="246" stroke="#c06cf0" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <line x1="418" y1="240" x2="394" y2="288" stroke="#c06cf0" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <circle cx="344" cy="246" r="4" fill="#f4f3f0" stroke="#7c23c9" stroke-width="2"/>
+    <circle cx="394" cy="288" r="4" fill="#d7f55b" stroke="#17141c" stroke-width="1.5"/>
+    <rect x="317" y="287" width="9" height="9" rx="2" fill="#ffffff" stroke="#7c23c9" stroke-width="2"/>
+    <rect x="413" y="235" width="9" height="9" rx="2" fill="#ffffff" stroke="#7c23c9" stroke-width="2"/>
+
+    <!-- Active selection frame + resize handles around artboard -->
+    <rect x="148" y="114" width="306" height="224" rx="10" stroke="#7c23c9" stroke-width="2"/>
+    <rect x="143" y="109" width="10" height="10" rx="2" fill="#ffffff" stroke="#7c23c9" stroke-width="2"/>
+    <rect x="449" y="109" width="10" height="10" rx="2" fill="#ffffff" stroke="#7c23c9" stroke-width="2"/>
+    <rect x="143" y="333" width="10" height="10" rx="2" fill="#ffffff" stroke="#7c23c9" stroke-width="2"/>
+    <rect x="449" y="333" width="10" height="10" rx="2" fill="#ffffff" stroke="#7c23c9" stroke-width="2"/>
+  </g>
+
+  <!-- Secondary Responsive Format Frame (9:16 Story) -->
+  <g filter="url(#card-shadow)">
+    <rect x="436" y="130" width="188" height="304" rx="18" fill="url(#story-grad)" stroke="#a35ae6" stroke-width="1.5"/>
+    <!-- Decorative electric lime sweep -->
+    <path d="M436 276 C474 242, 534 294, 624 236 L624 318 C550 356, 480 318, 436 350 Z" fill="#d7f55b" fill-opacity="0.18"/>
+    <circle cx="530" cy="222" r="42" fill="#17141c" fill-opacity="0.34" stroke="#d7f55b" stroke-width="2"/>
+    <!-- Mini Ostrae mark inside story circle -->
+    <g transform="translate(507 199) scale(0.1769)">
+      <g transform="translate(-82 -83)">
+        <path fill="#f4f3f0" d="M313.27 193.21A114 114 0 1 1 297.67 152.59L255.27 179.09A64 64 0 1 0 264.03 201.89Z"/>
+        <path fill="#d7f55b" d="M145 212L335 153L258 207L150 215Z"/>
+      </g>
+    </g>
+    <!-- Story UI header & layout blocks -->
+    <rect x="456" y="148" width="46" height="6" rx="3" fill="#d7f55b"/>
+    <rect x="572" y="146" width="32" height="10" rx="5" fill="#ffffff" fill-opacity="0.2"/>
+    <rect x="456" y="294" width="112" height="10" rx="5" fill="#ffffff"/>
+    <rect x="456" y="313" width="144" height="6" rx="3" fill="#e5ddf2" fill-opacity="0.72"/>
+    <rect x="456" y="326" width="122" height="6" rx="3" fill="#e5ddf2" fill-opacity="0.52"/>
+    <rect x="456" y="358" width="148" height="44" rx="10" fill="#17141c" fill-opacity="0.48" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1"/>
+    <circle cx="478" cy="380" r="10" fill="#d7f55b"/>
+    <rect x="498" y="373" width="64" height="6" rx="3" fill="#ffffff"/>
+    <rect x="498" y="384" width="44" height="4" rx="2" fill="#c06cf0"/>
+    <!-- Corner selection handle -->
+    <rect x="431" y="125" width="10" height="10" rx="2" fill="#d7f55b" stroke="#17141c" stroke-width="1.5"/>
+    <rect x="619" y="429" width="10" height="10" rx="2" fill="#d7f55b" stroke="#17141c" stroke-width="1.5"/>
+  </g>
+
+  <!-- Floating Design Tokens Card -->
+  <g filter="url(#soft-shadow)">
+    <rect x="86" y="340" width="276" height="132" rx="14" fill="#1d1826" stroke="#392f4d" stroke-width="1.5"/>
+    <!-- Header row -->
+    <rect x="106" y="358" width="68" height="6" rx="3" fill="#b4a9c9"/>
+    <rect x="288" y="356" width="54" height="10" rx="5" fill="#2d243c"/>
+    <circle cx="298" cy="361" r="2.5" fill="#d7f55b"/>
+    <rect x="305" y="359" width="28" height="4" rx="2" fill="#c8bed9"/>
+
+    <!-- Color token swatches -->
+    <rect x="106" y="380" width="38" height="38" rx="9" fill="#17141c" stroke="#3c334f" stroke-width="1.5"/>
+    <rect x="154" y="380" width="38" height="38" rx="9" fill="#7c23c9" stroke="#d7f55b" stroke-width="2"/>
+    <rect x="202" y="380" width="38" height="38" rx="9" fill="#c06cf0"/>
+    <rect x="250" y="380" width="38" height="38" rx="9" fill="#d7f55b"/>
+    <rect x="298" y="380" width="38" height="38" rx="9" fill="#f4f3f0"/>
+
+    <!-- Token metadata bars -->
+    <rect x="106" y="434" width="104" height="18" rx="6" fill="#272034"/>
+    <circle cx="118" cy="443" r="4" fill="#7c23c9"/>
+    <rect x="128" y="440.5" width="68" height="5" rx="2.5" fill="#d8cfe8"/>
+
+    <rect x="220" y="434" width="122" height="18" rx="6" fill="#272034"/>
+    <circle cx="232" cy="443" r="4" fill="#d7f55b"/>
+    <rect x="242" y="440.5" width="84" height="5" rx="2.5" fill="#9f94b4"/>
+  </g>
+
+  <!-- Live Collaborator & Kin Cursors -->
+  <!-- Kin AI Cursor (purple + spark pill) -->
+  <g filter="url(#soft-shadow)" transform="translate(362 292)">
+    <path d="M2 2 L10 26 L14.5 16.5 L24 12 Z" fill="#7c23c9" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="18" y="18" width="64" height="24" rx="12" fill="#7c23c9" stroke="#ffffff" stroke-width="1.5"/>
+    <path d="M31 24.5 L32.6 28.4 L36.5 30 L32.6 31.6 L31 35.5 L29.4 31.6 L25.5 30 L29.4 28.4 Z" fill="#d7f55b"/>
+    <rect x="42" y="27.5" width="28" height="5" rx="2.5" fill="#ffffff"/>
+  </g>
+
+  <!-- Designer Cursor (electric lime) -->
+  <g filter="url(#soft-shadow)" transform="translate(494 94)">
+    <path d="M2 2 L10 26 L14.5 16.5 L24 12 Z" fill="#d7f55b" stroke="#17141c" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="18" y="18" width="54" height="22" rx="11" fill="#17141c" stroke="#d7f55b" stroke-width="1.5"/>
+    <circle cx="29" cy="29" r="3.5" fill="#d7f55b"/>
+    <rect x="37" y="26.5" width="24" height="5" rx="2.5" fill="#f4f3f0"/>
+  </g>
+
+  <!-- Floating vector spark accents -->
+  <path d="M582 464 L585 473 L594 476 L585 479 L582 488 L579 479 L570 476 L579 473 Z" fill="#7c23c9" fill-opacity="0.75"/>
+  <circle cx="62" cy="422" r="5" fill="#d7f55b" fill-opacity="0.85"/>
+  <circle cx="634" cy="116" r="4" fill="#c06cf0" fill-opacity="0.7"/>
+</svg>
