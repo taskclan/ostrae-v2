@@ -1,0 +1,213 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+@use "ds/_sizes.scss" as *;
+@use "ds/_borders.scss" as *;
+@use "ds/_utils.scss" as *;
+@use "ds/typography.scss" as t;
+@use "../sidebar/common/sidebar.scss" as sidebar;
+
+.inspector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-s);
+  padding: var(--sp-s) var(--sp-m) var(--sp-l);
+  overflow: hidden auto;
+}
+
+.clip-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-xxs);
+  padding-inline: var(--sp-xxs);
+}
+
+.clip-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-foreground-primary);
+}
+
+.clip-timing {
+  color: var(--color-foreground-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.section {
+  @include sidebar.option-grid-structure;
+}
+
+.section-title {
+  grid-column: span 8;
+}
+
+.section-content {
+  grid-column: span 8;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-xs);
+  margin-block-end: var(--sp-s);
+}
+
+.field {
+  min-inline-size: 0;
+}
+
+.text-input {
+  @include t.use-typography("body-small");
+
+  grid-column: span 2;
+  block-size: $sz-32;
+  padding-inline: var(--sp-s);
+  border: $b-1 solid transparent;
+  border-radius: $br-8;
+  background-color: var(--color-background-tertiary);
+  color: var(--color-foreground-primary);
+
+  &:hover {
+    background-color: var(--color-background-quaternary);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-accent-primary);
+  }
+}
+
+.color-field {
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-s);
+  block-size: $sz-32;
+  padding-inline: var(--sp-xs) var(--sp-s);
+  border-radius: $br-8;
+  background-color: var(--color-background-tertiary);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-background-quaternary);
+  }
+}
+
+.color-swatch {
+  inline-size: $sz-24;
+  block-size: $sz-24;
+  padding: 0;
+  border: none;
+  border-radius: $br-6;
+  background: none;
+  cursor: pointer;
+
+  &::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+
+  &::-webkit-color-swatch {
+    border: $b-1 solid var(--color-background-quaternary);
+    border-radius: $br-6;
+  }
+}
+
+.color-label {
+  flex: 1;
+  color: var(--color-foreground-secondary);
+}
+
+.color-value {
+  color: var(--color-foreground-primary);
+  text-transform: uppercase;
+}
+
+.hint {
+  padding-inline: var(--sp-xxs);
+  color: var(--color-foreground-secondary);
+}
+
+.field-wide {
+  grid-column: span 2;
+}
+
+.toggle-field {
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  block-size: $sz-32;
+  padding-inline: var(--sp-xxs);
+}
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-s);
+  min-block-size: 0;
+}
+
+.empty {
+  padding-block: var(--sp-l);
+}
+
+.key-nav {
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.key-count {
+  color: var(--color-foreground-secondary);
+}
+
+.curve-editor {
+  grid-column: span 2;
+  inline-size: 100%;
+  max-block-size: $sz-160;
+  touch-action: none;
+}
+
+.curve-box {
+  fill: var(--color-background-tertiary);
+  stroke: var(--color-background-quaternary);
+  stroke-width: 1;
+}
+
+.curve-arm {
+  stroke: var(--color-foreground-secondary);
+  stroke-width: 1;
+}
+
+.curve-line {
+  fill: none;
+  stroke: var(--color-accent-primary);
+  stroke-width: 2;
+}
+
+.curve-handle {
+  fill: var(--color-background-primary);
+  stroke: var(--color-accent-primary);
+  stroke-width: 2;
+  cursor: grab;
+}
+
+.keyed-color {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xs);
+  grid-column: 1 / -1;
+
+  > :first-child {
+    flex: 1;
+  }
+}
+
+.key-copy {
+  display: flex;
+  gap: var(--sp-xs);
+  grid-column: 1 / -1;
+
+  > * {
+    flex: 1;
+  }
+}

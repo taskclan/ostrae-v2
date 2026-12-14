@@ -1,0 +1,223 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+@use "ds/_sizes.scss" as *;
+@use "ds/_borders.scss" as *;
+@use "ds/_utils.scss" as *;
+
+.section {
+  border-block-end: $b-1 solid var(--color-background-quaternary);
+}
+
+.section-title {
+  padding: 0 var(--sp-m);
+}
+
+.section-content {
+  display: grid;
+  gap: var(--sp-s);
+  padding: 0 var(--sp-m) var(--sp-m);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-xs);
+}
+
+.field {
+  min-inline-size: 0;
+}
+
+// --- Wheels
+
+.wheels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-s);
+}
+
+.wheel {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-xxs);
+  min-inline-size: 0;
+}
+
+.wheel-disc {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: px2rem(72);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 $b-1 var(--color-background-quaternary);
+  cursor: crosshair;
+  touch-action: none;
+
+  // Paler towards the centre, where the wheel does nothing.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--color-background-primary) 0%, transparent 75%);
+  }
+}
+
+.wheel-dot {
+  position: absolute;
+  inset-block-start: calc(50% + var(--y));
+  inset-inline-start: calc(50% + var(--x));
+  inline-size: $sz-12;
+  block-size: $sz-12;
+  margin: calc(-1 * #{$sz-12} / 2);
+  border: $b-2 solid var(--color-foreground-primary);
+  border-radius: 50%;
+  background-color: var(--color-background-primary);
+  pointer-events: none;
+}
+
+// The wheel's name and the diamond that keys it.
+.wheel-label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xxs);
+  color: var(--color-foreground-secondary);
+}
+
+.wheel-luma {
+  inline-size: 100%;
+}
+
+// --- Curves
+
+.curves {
+  display: grid;
+  gap: var(--sp-xs);
+}
+
+.curves-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-xs);
+}
+
+.curves-channel {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.curve-box {
+  --curve: var(--color-foreground-primary);
+
+  inline-size: 100%;
+  aspect-ratio: 1;
+  border-radius: $br-8;
+  background-color: var(--color-background-tertiary);
+  overflow: visible;
+  touch-action: none;
+}
+
+.curve-red {
+  --curve: #e5484d;
+}
+
+.curve-green {
+  --curve: #30a46c;
+}
+
+.curve-blue {
+  --curve: #3e63dd;
+}
+
+.curve-hue,
+.curve-sat,
+.curve-luma {
+  --curve: var(--color-foreground-primary);
+}
+
+.hue-strip {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.curve-grid {
+  fill: none;
+  stroke: var(--color-background-quaternary);
+  stroke-width: 1;
+}
+
+.curve-hit {
+  fill: transparent;
+  cursor: copy;
+}
+
+.curve-line {
+  fill: none;
+  stroke: var(--curve);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.curve-point {
+  fill: var(--color-background-primary);
+  stroke: var(--curve);
+  stroke-width: 2;
+  cursor: grab;
+}
+
+// --- Chroma key
+
+.toggle {
+  display: flex;
+}
+
+.key-color {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-s);
+  color: var(--color-foreground-secondary);
+}
+
+.key-color-label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--sp-s);
+  min-inline-size: 0;
+}
+
+.key-swatch {
+  inline-size: $sz-24;
+  block-size: $sz-24;
+  padding: 0;
+  border: none;
+  border-radius: $br-4;
+  background: none;
+  cursor: pointer;
+}
+
+.key-value {
+  margin-inline-start: auto;
+  color: var(--color-foreground-primary);
+}
+
+// The background brush.
+.brush {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-s);
+}
+
+.brush-modes,
+.brush-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-xs);
+}
+
+.brush-hint {
+  color: var(--color-foreground-secondary);
+}

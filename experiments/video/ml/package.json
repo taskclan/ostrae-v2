@@ -1,0 +1,14 @@
+{
+  "name": "@penpot/video-ml",
+  "private": true,
+  "description": "Model jobs for the video editor, run by the backend as commands.",
+  "type": "module",
+  "license": "MPL-2.0",
+  "dependencies": {
+    "kokoro-js": "1.2.1",
+    "onnxruntime-node": "1.21.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

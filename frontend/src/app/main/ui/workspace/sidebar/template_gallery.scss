@@ -1,0 +1,224 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+//
+// Copyright (c) KALEIDOS SUBSIDIARY SL
+
+@use "ds/_utils.scss" as *;
+@use "ds/_sizes.scss" as *;
+@use "ds/_borders.scss" as *;
+@use "ds/spacing.scss" as *;
+@use "ds/typography.scss" as *;
+
+// Lives in the Kin panel's scrolling body, which already pads the sides.
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-s);
+  padding-block-end: var(--sp-m);
+}
+
+// Same as the panel's other section titles (Tokens' THEMES, SETS).
+.section-title {
+  padding-block: var(--sp-m) var(--sp-xxs);
+  color: var(--title-foreground-color);
+}
+
+.hint {
+  color: var(--color-foreground-secondary);
+}
+
+.save-row {
+  padding-block-start: var(--sp-xs);
+}
+
+.save-button {
+  inline-size: 100%;
+}
+
+// One scrolling row of filters, styled like the Chat / Templates switch.
+.categories {
+  display: flex;
+  gap: var(--sp-xxs);
+  margin-inline: calc(-1 * var(--sp-xxs));
+  padding: var(--sp-xxs);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.category {
+  flex-shrink: 0;
+  padding: var(--sp-xxs) var(--sp-s);
+  border: none;
+  border-radius: $br-8;
+  background-color: transparent;
+  color: var(--color-foreground-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-background-tertiary);
+    color: var(--color-foreground-primary);
+  }
+
+  &:focus-visible {
+    outline: $b-1 solid var(--color-accent-primary);
+  }
+}
+
+.category-active,
+.category-active:hover {
+  background-color: var(--color-background-quaternary);
+  color: var(--color-foreground-primary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-s);
+}
+
+.card-wrapper {
+  position: relative;
+
+  &:hover .card-delete,
+  &:focus-within .card-delete {
+    opacity: 1;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-xxs);
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: var(--sp-xs) var(--sp-xs) var(--sp-s);
+  border: $b-1 solid transparent;
+  border-radius: $br-8;
+  background-color: var(--color-background-tertiary);
+  color: var(--color-foreground-primary);
+  text-align: start;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-accent-primary);
+  }
+
+  &:focus-visible {
+    outline: $b-1 solid var(--color-accent-primary);
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.6;
+  }
+}
+
+.preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: px2rem(120);
+  border-radius: $br-6;
+  background-color: var(--color-background-secondary);
+  overflow: hidden;
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  inline-size: 80%;
+  max-block-size: 90%;
+  border-radius: $br-4;
+  overflow: hidden;
+  box-shadow: var(--el-shadow-dark);
+}
+
+.swatch-portrait {
+  inline-size: auto;
+  block-size: 90%;
+}
+
+.swatch-band {
+  flex-basis: 0;
+  min-block-size: px2rem(4);
+}
+
+.thumbnail {
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  object-fit: contain;
+}
+
+.thumbnail-empty {
+  inline-size: 60%;
+  block-size: 70%;
+  border-radius: $br-4;
+  background-color: var(--color-background-secondary);
+}
+
+.card-name {
+  padding-inline: var(--sp-xxs);
+  overflow: hidden;
+  color: inherit;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.card-meta {
+  padding-inline: var(--sp-xxs);
+  overflow: hidden;
+  color: var(--color-foreground-secondary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.card-delete {
+  position: absolute;
+  inset-block-start: var(--sp-xs);
+  inset-inline-end: var(--sp-xs);
+  opacity: 0;
+}
+
+.save-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-s);
+  padding: var(--sp-s);
+  border-radius: $br-8;
+  background-color: var(--color-background-tertiary);
+}
+
+.field-label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-xxs);
+  color: var(--color-foreground-secondary);
+}
+
+.input {
+  @include use-typography("body-small");
+
+  block-size: $sz-32;
+  padding-inline: var(--sp-s);
+  border: $b-1 solid var(--color-background-quaternary);
+  border-radius: $br-8;
+  background-color: var(--color-background-tertiary);
+  color: var(--color-foreground-primary);
+  outline: none;
+
+  &:focus {
+    border-color: var(--color-accent-primary);
+  }
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-s);
+}

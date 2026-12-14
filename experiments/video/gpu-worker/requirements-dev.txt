@@ -1,0 +1,3 @@
+# Tests: the CPU requirements and pytest.
+-r requirements-cpu.txt
+pytest

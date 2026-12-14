@@ -1,0 +1,42 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+#
+# The cut-out worker as a self-hosted server on CPU (server.py), e.g.
+# next to the backend until there is a GPU. Build it after
+# ./fetch-models.sh has put the models in ./models:
+#
+#   docker build -f Dockerfile.cpu \
+#     --build-arg BASE_IMAGE=python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 \
+#     -t ostrae-matte-cpu:<version> .
+#   docker run -e OSTRAE_ML_API_KEY=... -p 8000:8000 ostrae-matte-cpu:<version>
+#
+# BASE_IMAGE must be pinned by digest.
+
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+ARG BASE_IMAGE
+
+RUN case "${BASE_IMAGE}" in \
+      *@sha256:*) ;; \
+      *) echo "BASE_IMAGE must be pinned by digest" >&2; exit 1 ;; \
+    esac
+
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+COPY requirements-cpu.txt /app/requirements-cpu.txt
+RUN pip install -r /app/requirements-cpu.txt
+
+COPY models/ /models/
+COPY matte.py job.py server.py /app/
+WORKDIR /app
+
+RUN useradd --system --no-create-home matte
+USER matte
+
+ENV OSTRAE_ML_MODELS=/models \
+    OSTRAE_ML_DEVICE=cpu
+
+EXPOSE 8000
+CMD ["python", "-u", "server.py"]
