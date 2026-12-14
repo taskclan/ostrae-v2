@@ -1,0 +1,102 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+@use "ds/_sizes.scss" as *;
+
+// Lies over the frame in the video's own pixels; strokes keep their
+// width on screen.
+.overlay {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  touch-action: none;
+}
+
+.box {
+  fill: transparent;
+  stroke: var(--color-accent-primary);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  cursor: move;
+}
+
+.stem {
+  stroke: var(--color-accent-primary);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.handle {
+  fill: var(--color-static-white);
+  stroke: var(--color-accent-primary);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.corner {
+  cursor: nwse-resize;
+
+  &[data-corner="ne"],
+  &[data-corner="sw"] {
+    cursor: nesw-resize;
+  }
+}
+
+.rotate {
+  fill: var(--color-accent-primary);
+  cursor: grab;
+}
+
+.readout {
+  fill: var(--color-static-white);
+  paint-order: stroke;
+  stroke: var(--color-accent-primary);
+  stroke-width: 4;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.mask-outline {
+  fill: transparent;
+  stroke: var(--color-static-white);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+  vector-effect: non-scaling-stroke;
+  cursor: move;
+}
+
+.mask-centre {
+  cursor: move;
+}
+
+// The background brush paints with a cross.
+.brushing {
+  cursor: crosshair;
+}
+
+.stroke {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.stroke-add {
+  stroke: var(--color-accent-success);
+}
+
+.stroke-remove {
+  stroke: var(--color-accent-error);
+}
+
+.stroke-applied {
+  stroke-dasharray: 2 6;
+  opacity: 0.6;
+}

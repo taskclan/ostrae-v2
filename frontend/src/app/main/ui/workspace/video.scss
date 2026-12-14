@@ -1,0 +1,35 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+@use "ds/_sizes.scss" as *;
+@use "ds/_utils.scss" as *;
+
+// Takes the canvas's place in the workspace grid: bin and preview above,
+// the timeline across the bottom.
+.video-editor {
+  grid-area: viewport;
+  display: grid;
+  grid-template-areas:
+    "bin preview"
+    "timeline timeline";
+  grid-template-rows: minmax(0, 1fr) px2rem(300);
+  grid-template-columns: px2rem(272) minmax(0, 1fr);
+  gap: var(--sp-xxs);
+  min-inline-size: 0;
+  min-block-size: 0;
+  background-color: var(--color-background-tertiary);
+  overflow: hidden;
+}
+
+.bin {
+  grid-area: bin;
+}
+
+.preview {
+  grid-area: preview;
+}
+
+.timeline {
+  grid-area: timeline;
+}

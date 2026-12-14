@@ -1,0 +1,8 @@
+tests/
+__pycache__/
+.pytest_cache/
+bench.py
+run-parity.sh
+requirements-dev.txt
+Dockerfile.cpu
+README.md

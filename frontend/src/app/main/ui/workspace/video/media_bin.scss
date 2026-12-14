@@ -1,0 +1,251 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+@use "ds/_sizes.scss" as *;
+@use "ds/_borders.scss" as *;
+@use "ds/_utils.scss" as *;
+@use "ds/typography.scss" as t;
+
+.media-bin {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  min-block-size: 0;
+  background-color: var(--color-background-primary);
+  outline: $b-2 dashed transparent;
+  outline-offset: calc(-1 * #{$b-2});
+}
+
+.dropping {
+  outline-color: var(--color-accent-primary);
+  background-color: var(--color-background-secondary);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-s) var(--sp-s) var(--sp-s) var(--sp-m);
+}
+
+.title {
+  color: var(--color-foreground-primary);
+}
+
+.file-input {
+  display: none;
+}
+
+.items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: var(--sp-s);
+  padding: 0 var(--sp-m) var(--sp-m);
+  margin: 0;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.item {
+  display: grid;
+  gap: var(--sp-xs);
+  cursor: grab;
+
+  &:hover .item-remove,
+  &:focus-within .item-remove {
+    opacity: 1;
+  }
+}
+
+.item-uploading {
+  cursor: default;
+}
+
+.thumb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  border-radius: $br-8;
+  background-color: var(--color-background-tertiary);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.item:hover .thumb {
+  box-shadow: 0 0 0 $b-1 var(--color-accent-primary);
+}
+
+.thumb-error {
+  color: var(--color-accent-error);
+}
+
+.length {
+  @include t.use-typography("body-small");
+
+  position: absolute;
+  inset-block-end: var(--sp-xs);
+  inset-inline-end: var(--sp-xs);
+  padding: 0 var(--sp-xs);
+  border-radius: $br-4;
+  background-color: var(--color-background-primary);
+  color: var(--color-foreground-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.item-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xxs);
+  min-inline-size: 0;
+}
+
+.item-name {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-foreground-secondary);
+}
+
+.item-remove {
+  opacity: 0;
+}
+
+.progress {
+  inline-size: 70%;
+  block-size: $sz-6;
+  border-radius: $br-4;
+  background-color: var(--color-background-quaternary);
+  overflow: hidden;
+}
+
+.progress-bar {
+  block-size: 100%;
+  background-color: var(--color-accent-primary);
+  transition: inline-size 0.2s ease-out;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-m);
+  padding: var(--sp-l);
+  text-align: center;
+}
+
+.empty-icon {
+  color: var(--color-foreground-secondary);
+}
+
+.empty-text {
+  color: var(--color-foreground-secondary);
+}
+
+// --- Tabs
+
+.panel-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-xxs);
+  padding: var(--sp-s) var(--sp-s) 0;
+}
+
+.panel-tabs-sep {
+  inline-size: $b-1;
+  block-size: $sz-16;
+  margin-inline: var(--sp-xxs);
+  background-color: var(--color-background-quaternary);
+}
+
+// Title styles, then stickers, in one scroll.
+.text-tab {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-m);
+  min-block-size: 0;
+  overflow-y: auto;
+}
+
+.media-pane {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--sp-s);
+  min-block-size: 0;
+}
+
+.groups {
+  margin-inline: var(--sp-m);
+}
+
+// --- Title styles
+
+.presets {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-s);
+  padding: 0 var(--sp-m);
+  margin: 0;
+  list-style: none;
+}
+
+.preset {
+  display: block;
+  inline-size: 100%;
+  min-block-size: $sz-48;
+  padding: var(--sp-s) var(--sp-m);
+  border: $b-1 solid var(--color-background-quaternary);
+  border-radius: $br-8;
+  background-color: var(--color-background-tertiary);
+  color: var(--color-foreground-primary);
+  font-family: inherit;
+  font-size: var(--preset-size);
+  font-style: var(--preset-style);
+  font-weight: var(--preset-weight);
+  line-height: 1.2;
+  text-align: var(--preset-align);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-accent-primary);
+  }
+
+  &:focus-visible {
+    outline: $b-2 solid var(--color-accent-primary);
+    outline-offset: $b-1;
+  }
+}
+
+.preset-boxed {
+  background-color: var(--color-static-black);
+  color: var(--color-static-white);
+}
+
+// --- Audio
+
+.thumb-sound {
+  color: var(--color-foreground-secondary);
+}
+
+.audio-pane {
+  display: grid;
+  align-content: start;
+  min-block-size: 0;
+  overflow-y: auto;
+
+  .items {
+    overflow-y: visible;
+  }
+}
+
+.audio-empty {
+  padding: 0 var(--sp-m) var(--sp-m);
+  color: var(--color-foreground-secondary);
+}

@@ -1,0 +1,469 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+@use "ds/_sizes.scss" as *;
+@use "ds/_borders.scss" as *;
+@use "ds/_utils.scss" as *;
+@use "ds/typography.scss" as t;
+
+.timeline {
+  --head-w: #{px2rem(184)};
+
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  min-block-size: 0;
+  background-color: var(--color-background-primary);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-xs) var(--sp-s);
+  border-block-end: $b-1 solid var(--color-background-tertiary);
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xxs);
+}
+
+.scroll {
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.inner {
+  position: relative;
+  inline-size: calc(var(--head-w) + var(--content-width));
+  min-inline-size: 100%;
+  min-block-size: 100%;
+}
+
+.row {
+  display: flex;
+}
+
+// Track names stay put while the lanes scroll under them.
+.head {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 4;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-xs);
+  inline-size: var(--head-w);
+  padding-inline: var(--sp-s);
+  border-block-end: $b-1 solid var(--color-background-tertiary);
+  background-color: var(--color-background-primary);
+}
+
+.ruler-head {
+  border-block-end: none;
+}
+
+.head-icon {
+  color: var(--color-foreground-secondary);
+}
+
+.head-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-foreground-secondary);
+}
+
+.ruler {
+  @include t.use-typography("body-small");
+
+  position: relative;
+  flex: 1;
+  block-size: $sz-24;
+  color: var(--color-foreground-secondary);
+  cursor: col-resize;
+  font-variant-numeric: tabular-nums;
+}
+
+.ruler-mark {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--x);
+  padding-inline-start: var(--sp-xs);
+  border-inline-start: $b-1 solid var(--color-background-quaternary);
+  pointer-events: none;
+}
+
+.lane {
+  position: relative;
+  flex: 1;
+  block-size: $sz-48;
+  border-block-end: $b-1 solid var(--color-background-tertiary);
+  background-color: var(--color-background-secondary);
+
+  &[data-kind="text"],
+  &[data-kind="audio"] {
+    block-size: $sz-36;
+  }
+}
+
+.lane-target {
+  box-shadow: inset 0 0 0 $b-2 var(--color-accent-primary);
+}
+
+.clip {
+  position: absolute;
+  inset-block: var(--sp-xs);
+  inset-inline-start: var(--left);
+  display: flex;
+  align-items: center;
+  inline-size: var(--width);
+  border-radius: $br-6;
+  overflow: hidden;
+  background-color: var(--color-background-quaternary);
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  box-shadow: inset 0 0 0 $b-1 var(--color-background-tertiary);
+  cursor: grab;
+
+  &:focus-visible {
+    outline: $b-2 solid var(--color-accent-primary);
+    outline-offset: $b-1;
+  }
+}
+
+.clip-text {
+  background-color: var(--color-accent-primary-muted);
+}
+
+.selected {
+  z-index: 1;
+  box-shadow: 0 0 0 $b-2 var(--color-accent-primary);
+
+  .handle {
+    background-color: var(--color-accent-primary);
+  }
+}
+
+.dragging {
+  z-index: 2;
+  opacity: 0.85;
+  cursor: grabbing;
+}
+
+// A transition's length at the clip's end, as a wedge.
+// A keyframe on the clip; a click moves the playhead to it.
+.key-mark {
+  position: absolute;
+  inset-block-end: px2rem(3);
+  inset-inline-start: calc(var(--x) - px2rem(4));
+  inline-size: px2rem(8);
+  block-size: px2rem(8);
+  padding: 0;
+  border: $b-1 solid var(--color-background-primary);
+  background-color: var(--color-accent-primary);
+  transform: rotate(45deg);
+  cursor: pointer;
+  z-index: 1;
+}
+
+.key-mark-moving {
+  cursor: ew-resize;
+  outline: $b-2 solid var(--color-foreground-primary);
+}
+
+.transition-mark {
+  position: absolute;
+  inset-block: 0;
+  inline-size: min(var(--length), 50%);
+  pointer-events: none;
+}
+
+.transition-in {
+  inset-inline-start: 0;
+  background: linear-gradient(to bottom right, var(--color-background-primary) 50%, transparent 50%);
+  opacity: 0.55;
+}
+
+.transition-out {
+  inset-inline-end: 0;
+  background: linear-gradient(to bottom left, var(--color-background-primary) 50%, transparent 50%);
+  opacity: 0.55;
+}
+
+// A transition on the cut into the clip: its half on this side of the
+// cut, as a band at the left edge.
+.cut-mark {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: min(calc(var(--length) / 2), 50%);
+  border-inline-start: $b-2 solid var(--color-accent-primary);
+  background: linear-gradient(to right, var(--color-accent-primary), transparent);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+// Drags the cut transition's length.
+.cut-handle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: px2rem(-3);
+  inline-size: px2rem(6);
+  cursor: ew-resize;
+  pointer-events: auto;
+
+  &:hover {
+    background: var(--color-accent-primary);
+  }
+}
+
+// Where a dragged look would land.
+.look-in {
+  box-shadow:
+    inset px2rem(3) 0 0 0 var(--color-accent-primary),
+    0 0 0 $b-2 var(--color-accent-primary);
+}
+
+.look-out {
+  box-shadow:
+    inset px2rem(-3) 0 0 0 var(--color-accent-primary),
+    0 0 0 $b-2 var(--color-accent-primary);
+}
+
+// A transition dropped here goes on the cut.
+.look-cut-in {
+  box-shadow:
+    inset px2rem(6) 0 0 0 var(--color-accent-warning),
+    0 0 0 $b-2 var(--color-accent-warning);
+}
+
+.look-cut-out {
+  box-shadow:
+    inset px2rem(-6) 0 0 0 var(--color-accent-warning),
+    0 0 0 $b-2 var(--color-accent-warning);
+}
+
+.clip-fx {
+  flex: none;
+  margin-inline: auto var(--sp-s);
+  color: var(--color-foreground-primary);
+  pointer-events: none;
+}
+
+.clip-label {
+  @include t.use-typography("body-small");
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xxs);
+  max-inline-size: calc(100% - #{px2rem(20)});
+  margin-inline-start: px2rem(10);
+  padding: 0 var(--sp-xs);
+  border-radius: $br-4;
+  overflow: hidden;
+  background-color: var(--color-background-primary);
+  color: var(--color-foreground-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.clip-icon {
+  flex: none;
+}
+
+.handle {
+  position: absolute;
+  inset-block: 0;
+  inline-size: px2rem(8);
+  cursor: ew-resize;
+}
+
+.handle-left {
+  inset-inline-start: 0;
+}
+
+.handle-right {
+  inset-inline-end: 0;
+}
+
+.playhead,
+.snap-line {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--head-w) + var(--x));
+  z-index: 3;
+  pointer-events: none;
+}
+
+.playhead {
+  inline-size: $b-2;
+  margin-inline-start: calc(-1 * #{$b-1});
+  background-color: var(--color-accent-primary);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(-1 * #{px2rem(5)});
+    inline-size: px2rem(12);
+    block-size: px2rem(12);
+    border-radius: 0 0 $br-circle $br-circle;
+    background-color: var(--color-accent-primary);
+  }
+}
+
+.snap-line {
+  inline-size: $b-1;
+  background-color: var(--color-accent-warning);
+}
+
+// --- Tabs for the file's videos
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xxs);
+  padding: var(--sp-xxs) var(--sp-s) 0;
+  border-block-end: $b-1 solid var(--color-background-tertiary);
+}
+
+.tab-list {
+  display: flex;
+  gap: var(--sp-xxs);
+  min-inline-size: 0;
+  overflow-x: auto;
+}
+
+.tab {
+  @include t.use-typography("body-small");
+
+  flex: none;
+  padding: var(--sp-xs) var(--sp-m);
+  border: none;
+  border-block-end: $b-2 solid transparent;
+  background: none;
+  color: var(--color-foreground-secondary);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-foreground-primary);
+  }
+
+  &:focus-visible {
+    outline: $b-2 solid var(--color-accent-primary);
+    outline-offset: calc(-1 * #{$b-2});
+  }
+}
+
+.tab-current {
+  border-block-end-color: var(--color-accent-primary);
+  color: var(--color-foreground-primary);
+  cursor: default;
+}
+
+.toolbar-sep {
+  inline-size: $b-1;
+  block-size: $sz-16;
+  margin-inline: var(--sp-xs);
+  background-color: var(--color-background-quaternary);
+}
+
+// --- Track flags
+
+.head-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-inline-start: auto;
+}
+
+.flag {
+  color: var(--color-foreground-secondary);
+  opacity: 0.55;
+
+  .head:hover &,
+  &:focus-visible {
+    opacity: 1;
+  }
+}
+
+.flag-on {
+  color: var(--color-accent-primary);
+  opacity: 1;
+}
+
+.head-remove {
+  display: none;
+
+  .head:hover &,
+  &:focus-visible {
+    display: inline-flex;
+  }
+}
+
+.lane-locked {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 #{px2rem(6)},
+    var(--color-background-tertiary) #{px2rem(6)} #{px2rem(8)}
+  );
+
+  .clip {
+    cursor: default;
+  }
+
+  .handle {
+    cursor: default;
+  }
+}
+
+.lane-hidden .clip {
+  opacity: 0.4;
+}
+
+.clip-audio {
+  background-color: var(--color-background-success);
+}
+
+.clip-sticker {
+  background-color: var(--color-background-warning);
+}
+
+.clip-adjustment {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--color-background-quaternary) 0 #{px2rem(6)},
+    var(--color-background-tertiary) #{px2rem(6)} #{px2rem(12)}
+  );
+}
+
+.waveform {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  color: var(--color-foreground-primary);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.scroll-hand {
+  cursor: grab;
+
+  .clip,
+  .handle,
+  .ruler {
+    cursor: grab;
+  }
+
+  &:active,
+  &:active .clip {
+    cursor: grabbing;
+  }
+}

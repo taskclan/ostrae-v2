@@ -1,0 +1,91 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+@use "ds/_borders.scss" as *;
+@use "ds/typography.scss" as t;
+
+.library {
+  display: grid;
+  gap: var(--sp-s);
+  padding: var(--sp-s) var(--sp-m) var(--sp-m);
+  border-block-start: $b-1 solid var(--color-background-quaternary);
+}
+
+.library-title {
+  color: var(--color-foreground-primary);
+}
+
+.sound-group {
+  display: grid;
+  gap: var(--sp-xxs);
+}
+
+.sound-group-title {
+  color: var(--color-foreground-secondary);
+  text-transform: uppercase;
+}
+
+.sounds {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sound {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xs);
+  border-radius: $br-8;
+
+  &:hover {
+    background-color: var(--color-background-tertiary);
+  }
+}
+
+.sound-name {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-foreground-primary);
+}
+
+.sound-length {
+  color: var(--color-foreground-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.licence {
+  color: var(--color-foreground-secondary);
+}
+
+.speech {
+  display: grid;
+  gap: var(--sp-xs);
+}
+
+.speech-text {
+  @include t.use-typography("body-small");
+
+  inline-size: 100%;
+  padding: var(--sp-xs) var(--sp-s);
+  resize: vertical;
+  color: var(--color-foreground-primary);
+  background-color: var(--color-background-tertiary);
+  border: $b-1 solid transparent;
+  border-radius: $br-8;
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-accent-primary);
+  }
+}
+
+.speech-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--sp-xs);
+}

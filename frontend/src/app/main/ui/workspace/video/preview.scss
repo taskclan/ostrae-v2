@@ -1,0 +1,138 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+@use "ds/_sizes.scss" as *;
+@use "ds/_borders.scss" as *;
+@use "ds/_utils.scss" as *;
+@use "ds/typography.scss" as t;
+
+.preview {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-inline-size: 0;
+  min-block-size: 0;
+  background-color: var(--color-background-secondary);
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 0;
+  padding: var(--sp-l);
+  overflow: hidden;
+  container-type: size;
+}
+
+.stage-full {
+  padding: 0;
+  background-color: var(--color-static-black);
+}
+
+// As large as fits the stage at the video's shape (`--ratio`, width over
+// height). The canvas fills it whatever size the player draws at; the
+// on-picture handles sit over it.
+.frame-box {
+  position: relative;
+  inline-size: min(100cqi, 100cqb * var(--ratio, 1.7778));
+  block-size: auto;
+}
+
+.frame {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: $br-4;
+  box-shadow: 0 0 0 $sz-1 var(--color-background-quaternary);
+  background-color: var(--color-static-black);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-m);
+  padding: var(--sp-s) var(--sp-m);
+  background-color: var(--color-background-primary);
+}
+
+.title {
+  color: var(--color-foreground-primary);
+}
+
+.meta {
+  color: var(--color-foreground-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.transport {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--sp-s);
+  padding: var(--sp-s) var(--sp-m);
+  background-color: var(--color-background-primary);
+}
+
+.transport-side {
+  display: flex;
+  align-items: center;
+}
+
+.transport-end {
+  justify-content: flex-end;
+  gap: var(--sp-xxs);
+}
+
+.quality {
+  inline-size: px2rem(104);
+}
+
+.transport-center {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-s);
+}
+
+.format {
+  inline-size: px2rem(96);
+}
+
+.timecode {
+  @include t.use-typography("code-font");
+
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xs);
+  color: var(--color-foreground-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.timecode-now {
+  @include t.use-typography("code-font");
+
+  inline-size: px2rem(96);
+  padding: var(--sp-xs) var(--sp-s);
+  border: $b-1 solid transparent;
+  border-radius: $br-8;
+  background-color: var(--color-background-tertiary);
+  color: var(--color-foreground-primary);
+  font-variant-numeric: tabular-nums;
+
+  &:hover {
+    border-color: var(--color-background-quaternary);
+  }
+
+  &:focus {
+    border-color: var(--color-accent-primary);
+    outline: none;
+  }
+}
+
+.timecode-sep {
+  opacity: 0.6;
+}
+
+.export {
+  margin-inline-start: auto;
+}

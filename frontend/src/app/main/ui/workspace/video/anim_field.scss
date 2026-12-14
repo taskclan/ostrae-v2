@@ -1,0 +1,61 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+@use "ds/_sizes.scss" as *;
+@use "ds/_borders.scss" as *;
+@use "ds/_utils.scss" as *;
+
+.field {
+  min-inline-size: 0;
+}
+
+// A number that can change over the clip, with its keyframe diamond.
+.anim-field {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xxs);
+
+  > :first-child {
+    flex: 1;
+    min-inline-size: 0;
+  }
+}
+
+.key-button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: $sz-16;
+  block-size: $sz-32;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--color-foreground-secondary);
+
+  &:hover {
+    color: var(--color-foreground-primary);
+  }
+
+  &:focus-visible {
+    outline: $b-1 solid var(--color-accent-primary);
+  }
+}
+
+.diamond {
+  inline-size: px2rem(8);
+  block-size: px2rem(8);
+  border: $b-1 solid currentcolor;
+  transform: rotate(45deg);
+}
+
+// The value moves, but not at this frame.
+.key-moving {
+  color: var(--color-accent-primary);
+}
+
+// A keyframe sits at this frame.
+.key-here .diamond {
+  background: currentcolor;
+}

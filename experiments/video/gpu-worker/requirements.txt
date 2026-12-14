@@ -1,0 +1,9 @@
+# The worker image. onnxruntime matches experiments/video/ml's
+# onnxruntime-node (1.21.0); the GPU build needs CUDA 12 and cuDNN 9.
+onnxruntime-gpu==1.21.0
+numpy==2.5.5
+pillow==13.0.0
+requests==2.34.2
+runpod==2.5.0
+pyvips==3.2.0
+pyvips-binary==8.18.8

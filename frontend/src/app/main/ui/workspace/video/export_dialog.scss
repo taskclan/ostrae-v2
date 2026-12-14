@@ -1,0 +1,56 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+@use "ds/_sizes.scss" as *;
+@use "ds/_borders.scss" as *;
+@use "ds/_utils.scss" as *;
+
+.dialog {
+  min-inline-size: px2rem(360);
+}
+
+.form {
+  display: grid;
+  gap: var(--sp-m);
+}
+
+.field {
+  display: grid;
+  grid-template-columns: px2rem(96) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-s);
+}
+
+.label {
+  color: var(--color-foreground-secondary);
+}
+
+.summary {
+  color: var(--color-foreground-secondary);
+  overflow-wrap: anywhere;
+}
+
+.warning {
+  margin-block-start: var(--sp-m);
+  color: var(--color-foreground-error);
+  overflow-wrap: anywhere;
+}
+
+.progress-box {
+  display: grid;
+  gap: var(--sp-s);
+}
+
+.bar {
+  overflow: hidden;
+  block-size: px2rem(6);
+  border-radius: $br-4;
+  background-color: var(--color-background-quaternary);
+}
+
+.bar-fill {
+  block-size: 100%;
+  background-color: var(--color-accent-primary);
+  transition: inline-size 0.2s linear;
+}
