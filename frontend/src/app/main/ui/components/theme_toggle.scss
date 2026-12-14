@@ -1,0 +1,61 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+//
+// Copyright (c) KALEIDOS SUBSIDIARY SL
+
+@use "ds/_borders.scss" as *;
+@use "ds/_utils.scss" as *;
+
+// Pill segmented control, as the Taskclan consoles' ThemeToggle: the chosen
+// option is filled with the ink colour, the others are muted icons.
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: px2rem(2);
+  padding: px2rem(2);
+  border: $b-1 solid var(--color-background-secondary);
+  border-radius: px2rem(999);
+  background-color: var(--color-background-tertiary);
+}
+
+.option {
+  display: grid;
+  place-items: center;
+  width: px2rem(28);
+  height: px2rem(28);
+  padding: 0;
+  border: none;
+  border-radius: px2rem(999);
+  background: transparent;
+  color: var(--color-foreground-secondary);
+  cursor: pointer;
+  transition:
+    color 120ms ease,
+    background-color 120ms ease;
+
+  svg {
+    width: px2rem(14);
+    height: px2rem(14);
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:hover {
+    color: var(--color-foreground-primary);
+  }
+
+  &:focus-visible {
+    outline: $b-2 solid var(--color-accent-primary);
+    outline-offset: $b-1;
+  }
+}
+
+.option-on,
+.option-on:hover {
+  background-color: var(--color-foreground-primary);
+  color: var(--color-background-primary);
+}
