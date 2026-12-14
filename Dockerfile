@@ -104,7 +104,7 @@ COPY --from=penpotapp/imagemagick:7.1.2-32 /opt/imagick /opt/imagick
 COPY docker/images/files/imagemagick-policy.xml /opt/imagick/etc/ImageMagick-7/policy.xml
 
 # Frontend, served by nginx with Penpot's own config templates.
-COPY --from=build /home/penpot/dist-frontend /var/www/app/
+COPY --from=build --chown=penpot:penpot /home/penpot/dist-frontend /var/www/app/
 COPY docker/images/files/config.js /var/www/app/js/config.js
 COPY docker/images/files/nginx.conf.template /tmp/nginx.conf.template
 COPY docker/images/files/nginx-resolvers.conf.template /tmp/resolvers.conf.template
@@ -118,17 +118,23 @@ RUN if [ -f /var/www/app/csp-script-hashes.txt ]; then \
       mv /var/www/app/csp-script-hashes.txt /etc/nginx/csp-script-hashes.txt; \
     fi
 
-COPY --from=build /home/penpot/dist-backend /opt/penpot/backend/
-COPY --from=build /home/penpot/dist-exporter /opt/penpot/exporter/
-COPY --from=build /home/penpot/dist-mcp /opt/penpot/mcp/
+COPY --from=build --chown=penpot:penpot /home/penpot/dist-backend /opt/penpot/backend/
+COPY --from=build --chown=penpot:penpot /home/penpot/dist-exporter /opt/penpot/exporter/
+COPY --from=build --chown=penpot:penpot /home/penpot/dist-mcp /opt/penpot/mcp/
 COPY docker/cloud/start.sh /opt/penpot/start.sh
 
 # Production dependencies of the exporter (with its Chromium) and the MCP
-# server, installed with the pnpm the build used.
+# server, installed with the pnpm the build used. The copied app files are
+# already owned by penpot (COPY --chown): a recursive chown here would write a
+# second copy of them into this layer. pnpm's store and the download caches
+# are removed in the same step for the same reason.
 RUN set -ex; \
     cd /opt/penpot/exporter && ./setup; \
     cd /opt/penpot/mcp && ./setup; \
-    chown -R penpot:penpot /opt/penpot /opt/data /var/www /etc/nginx; \
+    rm -rf /root/.cache /root/.npm /root/.local/share/pnpm; \
+    chown -R penpot:penpot /opt/penpot/exporter/node_modules /opt/penpot/mcp/node_modules \
+      /opt/penpot/browsers /opt/data /etc/nginx; \
+    chown penpot:penpot /opt/penpot /opt/penpot/start.sh /var/www/app /var/www/app/js/config.js; \
     chmod +x /opt/penpot/start.sh
 
 USER penpot:penpot
