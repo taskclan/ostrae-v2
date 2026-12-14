@@ -10,6 +10,8 @@ on:
       - 'common/**'
 
     types:
+      - opened
+      - reopened
       - labeled
       - synchronize
       - ready_for_review
@@ -18,6 +20,7 @@ on:
     branches:
       - develop
       - staging
+      - main
 
     paths:
       - 'common/**'
@@ -34,20 +37,20 @@ jobs:
     if: >-
       ${{
         !github.event.pull_request.draft &&
-        (github.event_name == 'push' ||
+        (github.event_name != 'pull_request' ||
+         github.event.pull_request.head.repo.full_name == github.repository ||
          contains(github.event.pull_request.labels.*.name, 'ci:run')) &&
-        (github.event.action != 'labeled' || github.event.label.name == 'ci:run')
+        (github.event.action != 'labeled' ||
+         (github.event.label.name == 'ci:run' &&
+          github.event.pull_request.head.repo.full_name != github.repository))
       }}
     permissions:
       contents: read
       pull-requests: write  # coverage comment on the PR
     name: "Common Tests"
-    runs-on: penpot-extended-runner
+    runs-on: ubuntu-latest
     container:
       image: penpotapp/devenv:latest
-      volumes:
-        - /var/cache/github-runner/m2:/root/.m2
-        - /var/cache/github-runner/gitlib:/root/.gitlibs
 
     steps:
       - name: Checkout repository

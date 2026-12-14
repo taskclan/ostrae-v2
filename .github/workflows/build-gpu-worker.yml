@@ -1,0 +1,115 @@
+name: "GPU Cut-out Worker"
+
+on:
+  pull_request:
+    paths:
+      - 'experiments/video/gpu-worker/**'
+      - '.github/workflows/build-gpu-worker.yml'
+
+  push:
+    branches:
+      - main
+    paths:
+      - 'experiments/video/gpu-worker/**'
+      - '.github/workflows/build-gpu-worker.yml'
+
+  workflow_dispatch:
+    inputs:
+      push_image:
+        description: 'Push the built image to ghcr.io'
+        type: boolean
+        required: false
+        default: true
+      tag:
+        description: 'Additional image tag (defaults to short SHA)'
+        type: string
+        required: false
+        default: ''
+
+permissions: {}
+
+concurrency:
+  group: build-gpu-worker-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: "GPU Worker Unit Tests"
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python and run unit tests
+        working-directory: ./experiments/video/gpu-worker
+        run: |
+          python3 -m venv /tmp/gw-venv
+          /tmp/gw-venv/bin/pip install --no-cache-dir -r requirements-dev.txt
+          /tmp/gw-venv/bin/python -m pytest
+
+  build:
+    name: "Build & Push GPU Worker Image"
+    needs: test
+    if: >-
+      ${{
+        github.event_name == 'push' ||
+        (github.event_name == 'workflow_dispatch' && inputs.push_image)
+      }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Fetch and verify ML models
+        env:
+          OSTRAE_ML_MODELS: /tmp/ml-models
+        run: |
+          mkdir -p "$OSTRAE_ML_MODELS/Xenova/modnet/onnx"
+          curl -fsSL -o "$OSTRAE_ML_MODELS/Xenova/modnet/onnx/model.onnx" \
+            "https://huggingface.co/Xenova/modnet/resolve/main/onnx/model.onnx"
+          bash experiments/video/ml/fetch-mobilesam.sh
+          bash experiments/video/gpu-worker/fetch-models.sh
+
+      - name: Log in to GitHub Container Registry
+        env:
+          REGISTRY_USER: ${{ github.actor }}
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$REGISTRY_USER" --password-stdin
+
+      - name: Build and push CUDA worker image
+        working-directory: ./experiments/video/gpu-worker
+        env:
+          REPO_OWNER: ${{ github.repository_owner }}
+          GIT_SHA: ${{ github.sha }}
+          CUSTOM_TAG: ${{ inputs.tag }}
+          BASE_IMAGE: nvidia/cuda:12.8.1-cudnn-runtime-ubuntu24.04@sha256:ac55d124da4882b497f732d8dfd9a702d5447a5f29d08d56da6f64f0a1eb34bc
+        run: |
+          image="ghcr.io/${REPO_OWNER,,}/ostrae-matte"
+          short_sha="${GIT_SHA:0:12}"
+          tags=(-t "${image}:${short_sha}" -t "${image}:latest")
+          if [ -n "$CUSTOM_TAG" ]; then
+            tags+=(-t "${image}:${CUSTOM_TAG}")
+          fi
+
+          docker build --platform linux/amd64 \
+            --build-arg "BASE_IMAGE=${BASE_IMAGE}" \
+            "${tags[@]}" .
+
+          docker push "${image}:${short_sha}"
+          docker push "${image}:latest"
+          if [ -n "$CUSTOM_TAG" ]; then
+            docker push "${image}:${CUSTOM_TAG}"
+          fi
