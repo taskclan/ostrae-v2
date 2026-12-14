@@ -48,8 +48,6 @@ msgstr "Přihlaste se zde."
 #: src/app/main/ui/auth/login.cljs:298
 msgid "auth.login-tagline"
 msgstr ""
-"Penpot je bezplatný open-source návrhářský nástroj pro spolupráci v oblasti "
-"designu a kódu"
 
 #: src/app/main/ui/auth/login.cljs:255
 msgid "auth.login-with-github-submit"
@@ -162,7 +160,7 @@ msgstr "Zveřejnit"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "Všichni uživatelé Penpotu"
+msgstr "Všichni uživatelé Ostraeu"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"
@@ -240,7 +238,7 @@ msgstr "Správa týmu"
 #: src/app/main/ui/dashboard/projects.cljs:97
 msgid "dasboard.team-hero.text"
 msgstr ""
-"Penpot je určený pro týmy. Pozvěte členy ke spolupráci na projektech a "
+"Ostrae je určený pro týmy. Pozvěte členy ke spolupráci na projektech a "
 "souborech"
 
 #: src/app/main/ui/dashboard/projects.cljs:95
@@ -273,7 +271,7 @@ msgstr "Připnout tuto verzi"
 
 #: src/app/main/ui/components/context_menu_a11y.cljs:304
 msgid "dashboard.default-team-name"
-msgstr "Váš Penpot"
+msgstr "Váš Ostrae"
 
 #: src/app/main/ui/dashboard/organization_team_switch_menus.cljs:227, src/app/main/ui/dashboard/team_form.cljs:157
 msgid "dashboard.delete-team"
@@ -281,7 +279,7 @@ msgstr "Smazat tým"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:329, src/app/main/ui/workspace/main_menu.cljs:738
 msgid "dashboard.download-binary-file"
-msgstr "Stáhnout soubor Penpot (.penpot)"
+msgstr "Stáhnout soubor Ostrae (.ostrae)"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:302, src/app/main/ui/dashboard/project_menu.cljs:94
 msgid "dashboard.duplicate"
@@ -310,9 +308,7 @@ msgstr "Zatím žádné soubory."
 #: src/app/main/ui/dashboard/placeholder.cljs:117
 #, markdown
 msgid "dashboard.empty-placeholder-libraries"
-msgstr ""
-"Zde se zobrazí knihovny přidané do projektu. Zkuste své soubory sdílet nebo "
-"je přidat z [Knihovny a šablony](https://penpot.app/libraries-templates)."
+msgstr "Zde se zobrazí knihovny přidané do projektu. Zkuste své soubory sdílet."
 
 #: src/app/main/ui/dashboard/placeholder.cljs:113
 msgid "dashboard.empty-placeholder-libraries-subtitle-viewer-role"
@@ -324,7 +320,7 @@ msgstr "Zatím žádné knihovny."
 
 #: src/app/main/ui/dashboard/file_menu.cljs:279
 msgid "dashboard.export-binary-multi"
-msgstr "Stáhnout soubory %s Penpot (.penpot)"
+msgstr "Stáhnout soubory %s Ostrae (.ostrae)"
 
 #: src/app/main/ui/workspace/main_menu.cljs:746
 msgid "dashboard.export-frames"
@@ -350,7 +346,7 @@ msgstr ""
 
 #: src/app/main/ui/exports/assets.cljs:175
 msgid "dashboard.export-shapes.how-to-link"
-msgstr "Informace o nastavování exportů v Penpotu."
+msgstr "Informace o nastavování exportů v Ostraeu."
 
 #: src/app/main/ui/exports/assets.cljs:170
 msgid "dashboard.export-shapes.no-elements"
@@ -402,8 +398,8 @@ msgstr ""
 msgid "dashboard.fonts.hero-text2"
 msgstr ""
 "Měli byste nahrávat pouze písma, která vlastníte nebo máte licenci k "
-"použití v Penpotu. Další informace najdete v části Obsahová práva "
-"[smluvních podmínek společnosti Penpot](%s). Můžete si také přečíst o "
+"použití v Ostraeu. Další informace najdete v části Obsahová práva "
+"[smluvních podmínek společnosti Ostrae](%s). Můžete si také přečíst o "
 "[licencování písem](https://www.typography.com/faq)."
 
 #: src/app/main/ui/dashboard/fonts.cljs:245
@@ -423,7 +419,7 @@ msgstr ""
 
 #: src/app/main/ui/dashboard/project_menu.cljs:110
 msgid "dashboard.import"
-msgstr "Importovat Penpot soubory"
+msgstr "Importovat Ostrae soubory"
 
 #: src/app/main/data/imports.cljs:272, src/app/main/data/imports.cljs:275, src/app/main/ui/dashboard/import.cljs:343
 msgid "dashboard.import.analyze-error"
@@ -782,7 +778,7 @@ msgstr "Webhook byl úspěšně vytvořen."
 msgid "dashboard.webhooks.description"
 msgstr ""
 "Webhooky jsou jednoduchým způsobem, jak umožnit jiným webům a aplikacím, "
-"aby byly upozorňovány na určité události v Penpotu. Na každou z vámi "
+"aby byly upozorňovány na určité události v Ostraeu. Na každou z vámi "
 "poskytnutých adres URL odešleme požadavek POST."
 
 #: src/app/main/ui/dashboard/team.cljs:1562
@@ -889,7 +885,7 @@ msgstr "E-mail «%s» byl nahlášen jako spam nebo byl trvale nedostupný."
 msgid "errors.feature-mismatch"
 msgstr ""
 "Vypadá to, že otevíráte soubor, který má povolenou funkci '%s', ale "
-"aktuální verze penpotu ji nepodporuje nebo je deaktivovaná."
+"aktuální verze Ostraeu ji nepodporuje nebo je deaktivovaná."
 
 #: src/app/main/errors.cljs:994, src/app/main/errors.cljs:1008
 msgid "errors.feature-not-supported"
@@ -1076,7 +1072,7 @@ msgstr ""
 
 #: src/app/main/ui/settings/feedback.cljs:152
 msgid "feedback.discourse-title"
-msgstr "Penpot komunita"
+msgstr "Ostrae komunita"
 
 #: src/app/main/ui/settings/feedback.cljs:106
 msgid "feedback.subject"
@@ -1188,7 +1184,7 @@ msgstr "Velká písmena"
 msgid "inspect.empty.help"
 msgstr ""
 "Pokud se chcete dozvědět více o inspektorovi designu, navštivte centrum "
-"nápovědy společnosti Penpot"
+"nápovědy společnosti Ostrae"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:233
 msgid "inspect.empty.select"
@@ -1340,7 +1336,7 @@ msgstr "Pokračovat"
 
 #: src/app/main/ui/auth/login_modal.cljs:89
 msgid "labels.continue-with-penpot"
-msgstr "Můžete pokračovat s účtem Penpot"
+msgstr "Můžete pokračovat s účtem Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:760
 msgid "labels.copy-invitation-link"
@@ -2277,8 +2273,6 @@ msgstr "Chyba 404"
 #: src/app/main/ui/static.cljs:171
 msgid "not-found.login.free"
 msgstr ""
-"Penpot je bezplatný a open-source návrhářský nástroj pro spolupráci mezi "
-"designem a kódem"
 
 #: src/app/main/ui/auth/recovery_request.cljs:112
 msgid "not-found.login.sent-recovery"
@@ -2294,11 +2288,11 @@ msgstr "Zaregistrujte se zdarma"
 
 #: src/app/main/ui/static.cljs:188
 msgid "not-found.login.start-using"
-msgstr "A začněte používat Penpot během několika sekund!"
+msgstr "A začněte používat Ostrae během několika sekund!"
 
 #: src/app/main/ui/static.cljs:74
 msgid "not-found.made-with-love"
-msgstr "Vytvořeno s LÁSKOU a Open Source"
+msgstr ""
 
 #: src/app/main/ui/static.cljs:287
 msgid "not-found.no-permission.already-requested.file"
@@ -2338,7 +2332,7 @@ msgstr "K tomuto souboru nemáte přístup."
 
 #: src/app/main/ui/static.cljs:61, src/app/main/ui/static.cljs:283, src/app/main/ui/static.cljs:289, src/app/main/ui/static.cljs:295, src/app/main/ui/static.cljs:301, src/app/main/ui/static.cljs:310, src/app/main/ui/static.cljs:319, src/app/main/ui/static.cljs:565
 msgid "not-found.no-permission.go-dashboard"
-msgstr "Přejděte na svůj Penpot"
+msgstr "Přejděte na svůj Ostrae"
 
 #: src/app/main/ui/static.cljs:307, src/app/main/ui/static.cljs:316
 msgid "not-found.no-permission.if-approves"
@@ -2346,7 +2340,7 @@ msgstr "Pokud to vlastník dovolí, budete pozváni do týmu."
 
 #: src/app/main/ui/static.cljs:485, src/app/main/ui/static.cljs:498
 msgid "not-found.no-permission.penpot-file"
-msgstr "Soubor Penpot"
+msgstr "Soubor Ostrae"
 
 #: src/app/main/ui/static.cljs:282, src/app/main/ui/static.cljs:314
 msgid "not-found.no-permission.project"
@@ -2398,7 +2392,7 @@ msgstr "Zasílejte mi aktualizace produktu (nové funkce, verze, opravy...)."
 
 #: src/app/main/ui/onboarding/team_choice.cljs:251
 msgid "onboarding-v2.welcome.title"
-msgstr "Vítejte v Penpot!"
+msgstr "Vítejte v Ostrae!"
 
 #: src/app/main/ui/onboarding/team_choice.cljs:242
 msgid "onboarding.choice.team-up.continue-without-a-team"
@@ -2450,12 +2444,12 @@ msgstr "Wireframing"
 
 #: src/app/main/ui/onboarding/questions.cljs:116
 msgid "onboarding.questions.step1.question1"
-msgstr "K čemu budete Penpot používat?"
+msgstr "K čemu budete Ostrae používat?"
 
 #: src/app/main/ui/onboarding/questions.cljs:112
 msgid "onboarding.questions.step1.subtitle"
 msgstr ""
-"Řekněte nám něco o sobě, abyste nám pomohli nastavit Penpot pro vás. Vaše "
+"Řekněte nám něco o sobě, abyste nám pomohli nastavit Ostrae pro vás. Vaše "
 "odpovědi nám pomohou stanovit priority nových funkcí a nasměrovat vás "
 "správným směrem, abyste mohli začít."
 
@@ -2498,7 +2492,7 @@ msgstr "Vytvořte tým"
 #: src/app/main/ui/onboarding/team_choice.cljs:54
 msgid "onboarding.team-modal.create-team-desc"
 msgstr ""
-"Tým vám umožňuje spolupracovat s ostatními uživateli Penpot pracujícími na "
+"Tým vám umožňuje spolupracovat s ostatními uživateli Ostrae pracujícími na "
 "stejných souborech a projektech."
 
 #: src/app/main/ui/onboarding/team_choice.cljs:58
@@ -3153,75 +3147,75 @@ msgstr "Přiblížit vybrané"
 
 #: src/app/main/ui/dashboard/files.cljs:219
 msgid "title.dashboard.files"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:55
 msgid "title.dashboard.font-providers"
-msgstr "Poskytovatelé písem - %s - Penpot"
+msgstr "Poskytovatelé písem - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:54
 msgid "title.dashboard.fonts"
-msgstr "Písma - %s - Penpot"
+msgstr "Písma - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/projects.cljs:375
 msgid "title.dashboard.projects"
-msgstr "Projekty - %s - Penpot"
+msgstr "Projekty - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/search.cljs:51
 msgid "title.dashboard.search"
-msgstr "Hledat - %s - Penpot"
+msgstr "Hledat - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/libraries.cljs:62
 msgid "title.dashboard.shared-libraries"
-msgstr "Sdílené knihovny - %s - Penpot"
+msgstr "Sdílené knihovny - %s - Ostrae"
 
 #: src/app/main/ui/auth/verify_token.cljs:83, src/app/main/ui/auth.cljs:40
 msgid "title.default"
-msgstr "Penpot – Svoboda designu pro týmy"
+msgstr "Ostrae – Svoboda designu pro týmy"
 
 #: src/app/main/ui/settings/feedback.cljs:164
 msgid "title.settings.feedback"
-msgstr "Poskytněte zpětnou vazbu – Penpot"
+msgstr "Poskytněte zpětnou vazbu – Ostrae"
 
 #: src/app/main/ui/settings/notifications.cljs:45
 msgid "title.settings.notifications"
-msgstr "Upozornění – Penpot"
+msgstr "Upozornění – Ostrae"
 
 #: src/app/main/ui/settings/options.cljs:129
 msgid "title.settings.options"
-msgstr "Nastavení - Penpot"
+msgstr "Nastavení - Ostrae"
 
 #: src/app/main/ui/settings/password.cljs:121
 msgid "title.settings.password"
-msgstr "Heslo - Penpot"
+msgstr "Heslo - Ostrae"
 
 #: src/app/main/ui/settings/profile.cljs:153
 msgid "title.settings.profile"
-msgstr "Profil - Penpot"
+msgstr "Profil - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1256
 msgid "title.team-invitations"
-msgstr "Pozvánky – %s – Penpot"
+msgstr "Pozvánky – %s – Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:636
 msgid "title.team-members"
-msgstr "Členové - %s - Penpot"
+msgstr "Členové - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1653
 msgid "title.team-settings"
-msgstr "Nastavení - %s - Penpot"
+msgstr "Nastavení - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1546
 msgid "title.team-webhooks"
-msgstr "Webhooks - %s - Penpot"
+msgstr "Webhooks - %s - Ostrae"
 
 #: src/app/main/ui/viewer.cljs:433
 msgid "title.viewer"
-msgstr "%s - Režim zobrazení - Penpot"
+msgstr "%s - Režim zobrazení - Ostrae"
 
 #: src/app/main/ui/workspace.cljs:240
 msgid "title.workspace"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/viewer.cljs:583
 msgid "viewer.empty-state"
@@ -5575,9 +5569,7 @@ msgstr "Otevřít nabídku verzí"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr ""
-"Pokud byste chtěli tento limit zvýšit, napište nám na "
-"[support@penpot.app](%s)"
+msgstr "Pokud byste chtěli tento limit zvýšit, napište nám na [support@ostrae.ai](%s)"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"

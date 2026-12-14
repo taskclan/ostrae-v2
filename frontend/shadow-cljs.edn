@@ -14,7 +14,9 @@
 
    :dev {;; allows remote-relay per parallel environment
          ;; inside :dev so the integration tests won't use it
-         :devtools {:devtools-url #shadow/env ["SHADOW_SERVER_URL" :default ""]}}
+         ;; the preload re-points the url at the page origin (ws/wss)
+         :devtools {:devtools-url #shadow/env ["SHADOW_SERVER_URL" :default ""]
+                    :preloads [devenv.shadow-ws-url]}}
    :build-options {:manifest-name "manifest.json"}
    :modules
    {:shared
@@ -97,7 +99,9 @@
               :browser-inject :main}
    :dev {;; allows remote-relay per parallel environment
          ;; inside :dev so the integration tests won't use it
-         :devtools {:devtools-url #shadow/env ["SHADOW_SERVER_URL" :default ""]}}
+         ;; the preload re-points the url at the page origin (ws/wss)
+         :devtools {:devtools-url #shadow/env ["SHADOW_SERVER_URL" :default ""]
+                    :preloads [devenv.shadow-ws-url]}}
    :build-options {:manifest-name "manifest.json"}
    :modules
    {:main

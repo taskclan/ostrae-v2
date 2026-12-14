@@ -158,7 +158,7 @@
                     (if (nil? entry)
                       (rx/throw (ex/error :type :validation
                                           :code :invalid-penpot-file
-                                          :hint "Not a valid Penpot file: manifest.json is missing"))
+                                          :hint "Not a valid Ostrae (.ostrae) file: manifest.json is missing"))
                       (uz/read-as-text entry))))
        (rx/map json/decode)))
 
@@ -381,7 +381,7 @@
         (map (fn [entry]
                {:uri     (:uri entry)
                 :version 1
-                :name    (str/replace (:name entry) #".penpot$" "")
+                :name    (str/replace (:name entry) #"\.(ostrae|penpot)$" "")
                 :entries [entry]})))
 
    (->> entries

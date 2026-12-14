@@ -8,6 +8,7 @@
   (:require-macros [app.main.style :as stl])
   (:require
    [app.common.data.macros :as dm]
+   [app.common.types.video :as ctvd]
    [app.main.data.common :as dcm]
    [app.main.data.helpers :as dsh]
    [app.main.data.persistence :as dps]
@@ -31,6 +32,7 @@
    [app.main.ui.workspace.libraries]
    [app.main.ui.workspace.nudge]
    [app.main.ui.workspace.palette :refer [palette*]]
+   [app.main.ui.workspace.pending-template :refer [pending-template*]]
    [app.main.ui.workspace.plugins]
    [app.main.ui.workspace.sidebar :refer [sidebar*]]
    [app.main.ui.workspace.sidebar.history :refer [history-toolbox*]]
@@ -43,6 +45,7 @@
    [app.main.ui.workspace.tokens.remapping-modal]
    [app.main.ui.workspace.tokens.settings]
    [app.main.ui.workspace.tokens.themes.create-modal]
+   [app.main.ui.workspace.video :refer [video-editor*]]
    [app.main.ui.workspace.viewport :refer [viewport*]]
    [app.main.ui.workspace.webgl-unavailable-modal]
    [app.util.debug :as dbg]
@@ -70,6 +73,8 @@
         drawing
         (mf/deref refs/workspace-drawing)
 
+        video?         (ctvd/video-page? page)
+
         colorpalette?  (:colorpalette layout)
         textpalette?   (:textpalette layout)
         hide-ui?       (:hide-ui layout)
@@ -89,33 +94,39 @@
 
         node-ref (use-resize-observer on-resize)]
     [:*
-     (when (not ^boolean hide-ui?)
+     [:> pending-template* {:file-id (get file :id)}]
+
+     (when (and (not ^boolean hide-ui?) (not video?))
        [:> palette* {:layout layout
                      :on-change-size on-resize-palette}])
 
-     [:section
-      {:key (dm/str "workspace-" page-id)
-       :class (stl/css :workspace-content)
-       :ref node-ref}
+     (if video?
+       [:> video-editor* {:key (dm/str "video-" page-id)
+                          :file file
+                          :page page}]
+       [:section
+        {:key (dm/str "workspace-" page-id)
+         :class (stl/css :workspace-content)
+         :ref node-ref}
 
-      [:section {:class (stl/css :workspace-viewport)}
-       (when (dbg/enabled? :coordinates)
-         [:> coordinates/coordinates* {:is-colorpalette colorpalette?}])
+        [:section {:class (stl/css :workspace-viewport)}
+         (when (dbg/enabled? :coordinates)
+           [:> coordinates/coordinates* {:is-colorpalette colorpalette?}])
 
-       (when (dbg/enabled? :history-overlay)
-         [:div {:class (stl/css :history-debug-overlay)}
-          [:button {:on-click #(st/emit! dw/reinitialize-undo)} "CLEAR"]
-          [:> history-toolbox*]])
+         (when (dbg/enabled? :history-overlay)
+           [:div {:class (stl/css :history-debug-overlay)}
+            [:button {:on-click #(st/emit! dw/reinitialize-undo)} "CLEAR"]
+            [:> history-toolbox*]])
 
-       [:> viewport*
-        {:file file
-         :page page
-         :wglobal wglobal
-         :selected selected
-         :layout layout
-         :palete-size
-         (when (and (or colorpalette? textpalette?) (not hide-ui?))
-           @palete-size)}]]]
+         [:> viewport*
+          {:file file
+           :page page
+           :wglobal wglobal
+           :selected selected
+           :layout layout
+           :palete-size
+           (when (and (or colorpalette? textpalette?) (not hide-ui?))
+             @palete-size)}]]])
 
      (when-not hide-ui?
        [:> sidebar* {:layout layout
@@ -123,6 +134,7 @@
                      :file-id (get file :id)
                      :page-id page-id
                      :file file
+                     :is-video video?
                      :scroll-store scroll-store
                      :selected selected
                      :section options-mode

@@ -5,7 +5,7 @@
   },
   {
     "~:id": "penpot-design-system",
-    "~:name": "Penpot Design System | Pencil"
+    "~:name": "Ostrae Design System | Pencil"
   },
   {
     "~:id": "wireframing-kit",
@@ -18,10 +18,6 @@
   {
     "~:id": "plants-app",
     "~:name": "UI mockup example"
-  },
-  {
-    "~:id": "tutorial-for-beginners",
-    "~:name": "Tutorial for beginners"
   },
   {
     "~:id": "lucide-icons",

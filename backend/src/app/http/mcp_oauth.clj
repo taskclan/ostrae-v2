@@ -59,7 +59,7 @@
    :authorization_servers [(issuer)]
    :scopes_supported ["mcp"]
    :bearer_methods_supported ["header"]
-   :resource_name "Penpot MCP"})
+   :resource_name "Kin MCP"})
 
 (defn- response
   ([body] (response 200 body))
@@ -309,7 +309,7 @@
                (errors/handle cause request))
              (cond-> (response status {:error (or oauth-error "temporarily_unavailable")})
                (and (= status 401) (= oauth-error "invalid_client"))
-               (assoc-in [::yres/headers "www-authenticate"] "Basic realm=\"Penpot MCP\"")))))))
+               (assoc-in [::yres/headers "www-authenticate"] "Basic realm=\"Kin MCP\"")))))))
 
 (defn- wrap-public
   "CORS for discovery, registration and exchange without browser credentials.

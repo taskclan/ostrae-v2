@@ -136,9 +136,13 @@
         (u/not-valid plugin-id :findByName name)
 
         :else
-        (->> (vals @fonts/fontsdb)
-             (d/seek #(str/includes? (str/lower (:name %)) (str/lower name)))
-             (font-proxy plugin-id))))
+        ;; An exact name wins over a longer one containing it: "Barlow" is
+        ;; Barlow, not Barlow Condensed.
+        (let [wanted (str/lower name)
+              fonts  (vals @fonts/fontsdb)]
+          (->> (or (d/seek #(= (str/lower (:name %)) wanted) fonts)
+                   (d/seek #(str/includes? (str/lower (:name %)) wanted) fonts))
+               (font-proxy plugin-id)))))
 
     :findAllById
     (fn [id]

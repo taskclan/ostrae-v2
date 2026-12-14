@@ -26,7 +26,7 @@
    [app.util.avatars :as avatars]
    [app.util.dom :as dom]
    [app.util.globals :as global]
-   [app.util.i18n :as i18n :refer [tr]]
+   [app.util.i18n :refer [tr]]
    [beicon.v2.core :as rx]
    [cuerdas.core :as str]
    [rumext.v2 :as mf]))
@@ -244,27 +244,13 @@
          [:div {:class (stl/css-case :info true :error error?)}
           (tr "workspace.plugins.error.global-not-allowed")])
 
-       (when-not (empty? plugins-state)
-         [:> i18n/tr-html*
-          {:class (stl/css :discover)
-           :on-click #(st/emit! (ev/event {::ev/name "open-plugins-list"}))
-           :content (tr "workspace.plugins.discover" cfg/plugins-list-uri)}])
-
        [:hr]
 
        (if (empty? plugins-state)
          [:div {:class (stl/css :plugins-empty)}
           [:div {:class (stl/css :plugins-empty-logo)}
            [:> icon* {:icon-id i/puzzle :size "m"}]]
-          [:div {:class (stl/css :plugins-empty-text)} (tr "workspace.plugins.empty-plugins")]
-          [:a {:class (stl/css :plugins-link)
-               :href cfg/plugins-list-uri
-               :target "_blank"
-               :on-click #(st/emit! (ev/event {::ev/name "open-plugins-list"}))}
-           (tr "workspace.plugins.plugin-list-link")
-           [:> icon* {:icon-id i/external-link
-                      :size "s"
-                      :class (stl/css :plugins-link-icon)}]]]
+          [:div {:class (stl/css :plugins-empty-text)} (tr "workspace.plugins.empty-plugins")]]
 
          [:*
           [:> title-bar* {:collapsable false

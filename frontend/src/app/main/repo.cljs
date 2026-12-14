@@ -367,6 +367,16 @@
        (rx/map http/conditional-decode-transit)
        (rx/mapcat handle-response)))
 
+(defmethod cmd! :get-export-job
+  [_ {:keys [job-id]}]
+  (->> (http/send! {:method :get
+                    :uri (u/join cf/public-uri "api/export/jobs/" (str job-id))
+                    :headers {"x-external-session-id" (cf/external-session-id)}
+                    :credentials "include"
+                    :response-type :text})
+       (rx/map http/conditional-decode-transit)
+       (rx/mapcat handle-response)))
+
 (defn- multipart-upload
   [id params]
   (->> (http/send! {:method :post
@@ -377,7 +387,31 @@
        (rx/map http/conditional-decode-transit)
        (rx/mapcat handle-response)))
 
+;; Errors come back as transit text even when the answer is a blob.
+(defn- decode-blob-error
+  [{:keys [status body] :as response}]
+  (if (and (>= status 400) (instance? js/Blob body))
+    (->> (rx/from (.text ^js body))
+         (rx/map #(http/conditional-decode-transit
+                   (assoc response :body %))))
+    (rx/of response)))
+
+(defmethod cmd! :matte-frames-result
+  [id params]
+  (->> (http/send! {:method :post
+                    :uri  (u/join cf/public-uri "api/main/methods/" (name id))
+                    :credentials "include"
+                    :headers (get-backend-headers params)
+                    :body (http/transit-data params)
+                    :response-type :blob})
+       (rx/mapcat decode-blob-error)
+       (rx/mapcat handle-response)))
+
 (defmethod cmd! :upload-file-media-object [id params] (multipart-upload id params))
 (defmethod cmd! :upload-chunk [id params] (multipart-upload id params))
+(defmethod cmd! :transcribe-audio [id params] (multipart-upload id params))
+(defmethod cmd! :denoise-audio [id params] (multipart-upload id params))
+(defmethod cmd! :upscale-image [id params] (multipart-upload id params))
+(defmethod cmd! :start-matte-frames [id params] (multipart-upload id params))
 (defmethod cmd! :update-profile-photo [id params] (multipart-upload id params))
 (defmethod cmd! :update-team-photo [id params] (multipart-upload id params))

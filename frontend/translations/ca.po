@@ -52,8 +52,6 @@ msgstr "Inicieu la sessió aquí."
 #: src/app/main/ui/auth/login.cljs:298
 msgid "auth.login-tagline"
 msgstr ""
-"El Penpot és l'eina de disseny lliure i de codi obert per a la "
-"col·laboració entre el disseny i el codi"
 
 #: src/app/main/ui/auth/login.cljs:255
 msgid "auth.login-with-github-submit"
@@ -182,7 +180,7 @@ msgstr "Publica"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "Tots els usuaris de Penpot"
+msgstr "Tots els usuaris de Ostrae"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"
@@ -259,7 +257,7 @@ msgstr "Gestió de l'equip"
 #: src/app/main/ui/dashboard/projects.cljs:97
 msgid "dasboard.team-hero.text"
 msgstr ""
-"El Penpot està pensat per a equips. Convida a membres i treballeu plegats "
+"El Ostrae està pensat per a equips. Convida a membres i treballeu plegats "
 "en projectes i fitxers"
 
 #: src/app/main/ui/dashboard/projects.cljs:95
@@ -316,7 +314,7 @@ msgstr ""
 
 #: src/app/main/ui/dashboard/check_updates.cljs:309
 msgid "dashboard.check-updates.available-title"
-msgstr "HI HA UNA NOVA VERSIÓ DEL PENPOT DISPONIBLE"
+msgstr "HI HA UNA NOVA VERSIÓ DEL OSTRAE DISPONIBLE"
 
 #: src/app/main/ui/dashboard/check_updates.cljs:341
 msgid "dashboard.check-updates.highlights-title"
@@ -342,7 +340,7 @@ msgstr "Comproveu la xarxa o la configuració de la instància i torneu-ho a pro
 msgid "dashboard.check-updates.unable-message"
 msgstr ""
 "Aquesta instal·lació no ha pogut contactar amb el servei de versions del "
-"Penpot."
+"Ostrae."
 
 #: src/app/main/ui/dashboard/check_updates.cljs:215
 msgid "dashboard.check-updates.unable-title"
@@ -354,7 +352,7 @@ msgstr "Feu servir la darrera versió estable:"
 
 #: src/app/main/ui/dashboard/check_updates.cljs:254
 msgid "dashboard.check-updates.uptodate-title"
-msgstr "EL PENPOT ESTÀ ACTUALITZAT"
+msgstr "EL OSTRAE ESTÀ ACTUALITZAT"
 
 #: src/app/main/ui/dashboard/check_updates.cljs:371
 msgid "dashboard.check-updates.view-changelog"
@@ -386,7 +384,7 @@ msgstr "Fixa aquesta versió"
 
 #: src/app/main/ui/components/context_menu_a11y.cljs:304
 msgid "dashboard.default-team-name"
-msgstr "El meu Penpot"
+msgstr "El meu Ostrae"
 
 #: src/app/main/ui/dashboard/deleted.cljs:274
 msgid "dashboard.delete-all-forever-confirmation.description"
@@ -439,7 +437,7 @@ msgstr "Se suprimirà %s"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:329, src/app/main/ui/workspace/main_menu.cljs:738
 msgid "dashboard.download-binary-file"
-msgstr "Baixa el fitxer Penpot (.penpot)"
+msgstr "Baixa el fitxer Ostrae (.ostrae)"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:302, src/app/main/ui/dashboard/project_menu.cljs:94
 msgid "dashboard.duplicate"
@@ -468,10 +466,7 @@ msgstr "Encara no hi ha fitxers."
 #: src/app/main/ui/dashboard/placeholder.cljs:117
 #, markdown
 msgid "dashboard.empty-placeholder-libraries"
-msgstr ""
-"Les biblioteques afegides al projecte apareixeran aquí. Proveu de compartir "
-"els vostres fitxers o afegiu-ne des de [Biblioteques i "
-"plantilles](https://penpot.app/libraries-templates)."
+msgstr "Les biblioteques afegides al projecte apareixeran aquí. Proveu de compartir els vostres fitxers."
 
 #: src/app/main/ui/dashboard/placeholder.cljs:113
 msgid "dashboard.empty-placeholder-libraries-subtitle-viewer-role"
@@ -503,7 +498,7 @@ msgstr "Importa un fitxer"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:52
 msgid "dashboard.empty-project.import-penpot"
-msgstr "Importa un fitxer .penpot"
+msgstr "Importa un fitxer .ostrae"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:44
 msgid "dashboard.empty-project.start"
@@ -531,7 +526,7 @@ msgstr "S'ha produït un error en restaurar el projecte %s i els seus fitxers."
 
 #: src/app/main/ui/dashboard/file_menu.cljs:279
 msgid "dashboard.export-binary-multi"
-msgstr "Baixa %s fitxers Penpot (.penpot)"
+msgstr "Baixa %s fitxers Ostrae (.ostrae)"
 
 #: src/app/main/ui/workspace/main_menu.cljs:746
 msgid "dashboard.export-frames"
@@ -557,7 +552,7 @@ msgstr ""
 
 #: src/app/main/ui/exports/assets.cljs:175
 msgid "dashboard.export-shapes.how-to-link"
-msgstr "Informació sobre com establir exportacions a Penpot."
+msgstr "Informació sobre com establir exportacions a Ostrae."
 
 #: src/app/main/ui/exports/assets.cljs:170
 msgid "dashboard.export-shapes.no-elements"
@@ -630,9 +625,9 @@ msgstr ""
 msgid "dashboard.fonts.hero-text2"
 msgstr ""
 "Només podeu pujar tipografies de la vostra propietat o de les que tingueu "
-"una llicència que us permeti utilitzar-los al Penpot. Teniu més informació "
+"una llicència que us permeti utilitzar-los al Ostrae. Teniu més informació "
 "a la secció de drets de contingut de les [Condicions del servei del "
-"Penpot](%s). També podeu llegir sobre les [llicències de les "
+"Ostrae](%s). També podeu llegir sobre les [llicències de les "
 "tipografies](https://www.typography.com/faq)."
 
 #: src/app/main/ui/dashboard/fonts.cljs:245
@@ -660,7 +655,7 @@ msgstr "Darrera modificació %s"
 
 #: src/app/main/ui/dashboard/project_menu.cljs:110
 msgid "dashboard.import"
-msgstr "Importa fitxers de Penpot"
+msgstr "Importa fitxers de Ostrae"
 
 #: src/app/main/data/imports.cljs:272, src/app/main/data/imports.cljs:275, src/app/main/ui/dashboard/import.cljs:343
 msgid "dashboard.import.analyze-error"
@@ -716,7 +711,7 @@ msgstr "Alguns fitxers contenen objectes no vàlids que s'han eliminat."
 
 #: src/app/main/data/imports.cljs:78
 msgid "dashboard.import.limit-admin"
-msgstr "La persona administradora del vostre Penpot pot augmentar aquest límit."
+msgstr "La persona administradora del vostre Ostrae pot augmentar aquest límit."
 
 #: src/app/main/data/imports.cljs:57
 msgid "dashboard.import.limit-binary-entry"
@@ -724,11 +719,11 @@ msgstr "Una imatge d'aquest fitxer supera el límit d'importació de %s. Substit
 
 #: src/app/main/data/imports.cljs:62
 msgid "dashboard.import.limit-entries"
-msgstr "Aquest fitxer té més capes i recursos que el límit d'importació de %s. Dividiu-lo en diversos fitxers al Penpot d'origen, exporteu-los i importeu-los un per un."
+msgstr "Aquest fitxer té més capes i recursos que el límit d'importació de %s. Dividiu-lo en diversos fitxers al Ostrae d'origen, exporteu-los i importeu-los un per un."
 
 #: src/app/main/data/imports.cljs:48
 msgid "dashboard.import.limit-file-size"
-msgstr "Aquest fitxer supera el límit d'importació de %s. Dividiu-lo en diversos fitxers al Penpot d'origen, exporteu-los i importeu-los un per un."
+msgstr "Aquest fitxer supera el límit d'importació de %s. Dividiu-lo en diversos fitxers al Ostrae d'origen, exporteu-los i importeu-los un per un."
 
 #: src/app/main/data/imports.cljs:48, src/app/main/data/imports.cljs:53, src/app/main/data/imports.cljs:58, src/app/main/data/imports.cljs:63, src/app/main/data/imports.cljs:66
 msgid "dashboard.import.limit-size"
@@ -740,7 +735,7 @@ msgstr "Una part d'aquest fitxer (una capa, un component o els tokens de disseny
 
 #: src/app/main/data/imports.cljs:52
 msgid "dashboard.import.limit-text-total"
-msgstr "Aquest fitxer i les biblioteques exportades amb ell contenen més dades de disseny que el límit d'importació de %s. Dividiu-lo en diversos fitxers al Penpot d'origen, exporteu-los i importeu-los un per un."
+msgstr "Aquest fitxer i les biblioteques exportades amb ell contenen més dades de disseny que el límit d'importació de %s. Dividiu-lo en diversos fitxers al Ostrae d'origen, exporteu-los i importeu-los un per un."
 
 #: src/app/main/ui/dashboard.cljs:265
 msgid "dashboard.import.no-perms"
@@ -1125,11 +1120,11 @@ msgstr "Selecciona un tema"
 
 #: src/app/main/ui/settings/options.cljs:82
 msgid "dashboard.select-ui-theme.dark"
-msgstr "Penpot Dark (per defecte)"
+msgstr "Ostrae Dark (per defecte)"
 
 #: src/app/main/ui/settings/options.cljs:83
 msgid "dashboard.select-ui-theme.light"
-msgstr "Penpot Light"
+msgstr "Ostrae Light"
 
 #: src/app/main/ui/settings/options.cljs:84
 msgid "dashboard.select-ui-theme.system"
@@ -1391,7 +1386,7 @@ msgstr "S'ha creat el webhook correctament."
 msgid "dashboard.webhooks.description"
 msgstr ""
 "Els webhooks són una manera senzilla de permetre que altres llocs web i "
-"aplicacions rebin avisos quan passen determinats esdeveniments al Penpot. "
+"aplicacions rebin avisos quan passen determinats esdeveniments al Ostrae. "
 "Enviarem una petició POST a cadascuna de les URL que indiqueu."
 
 #: src/app/main/ui/dashboard/team.cljs:1562
@@ -1493,7 +1488,7 @@ msgstr "No es pot afegir la biblioteca: això crearia una dependència circular"
 #: src/app/main/ui/components/mcp_menu.cljs:34, src/app/main/ui/settings/integrations.cljs:93, src/app/util/clipboard.cljs:274
 msgid "errors.clipboard-api-unavailable"
 msgstr ""
-"L'API del porta-retalls no està disponible. Serviu el Penpot amb HTTPS per "
+"L'API del porta-retalls no està disponible. Serviu el Ostrae amb HTTPS per "
 "a habilitar l'accés al porta-retalls"
 
 #: src/app/main/data/workspace/clipboard.cljs:554
@@ -1514,7 +1509,7 @@ msgstr "S'ha produït un error amb el comentari"
 msgid "errors.deprecated"
 msgstr ""
 "Ho sentim! Aquest és un fitxer antic que utilitza un tipus d'element del "
-"Penpot obsolet i no el podeu obrir."
+"Ostrae obsolet i no el podeu obrir."
 
 #: src/app/main/errors.cljs:1016
 msgid "errors.deprecated.contact.after"
@@ -1522,7 +1517,7 @@ msgstr "perquè us puguem ajudar."
 
 #: src/app/main/errors.cljs:1014
 msgid "errors.deprecated.contact.before"
-msgstr "Tot i que el Penpot ja no admet aquest tipus d'elements, podeu"
+msgstr "Tot i que el Ostrae ja no admet aquest tipus d'elements, podeu"
 
 #: src/app/main/errors.cljs:1015
 msgid "errors.deprecated.contact.text"
@@ -1564,7 +1559,7 @@ msgstr "El correu «%s» s'ha marcat com a brossa o rebot permanent."
 msgid "errors.feature-mismatch"
 msgstr ""
 "Sembla que esteu obrint un fitxer que té la funcionalitat «%s» habilitada, "
-"però la versió actual del Penpot no l'admet o la té inhabilitada."
+"però la versió actual del Ostrae no l'admet o la té inhabilitada."
 
 #: src/app/main/errors.cljs:994, src/app/main/errors.cljs:1008
 msgid "errors.feature-not-supported"
@@ -2032,7 +2027,7 @@ msgstr "Ens encanta que sigueu aquí. Si necessiteu ajuda, cerqueu abans de publ
 
 #: src/app/main/ui/settings/feedback.cljs:152
 msgid "feedback.discourse-title"
-msgstr "Comunitat de Penpot"
+msgstr "Comunitat de Ostrae"
 
 #: src/app/main/ui/settings/feedback.cljs:146
 msgid "feedback.other-ways-contact"
@@ -2042,7 +2037,7 @@ msgstr "Altres maneres de contactar amb nosaltres"
 msgid "feedback.penpot.link"
 msgstr ""
 "Si el comentari està relacionat amb un fitxer o un projecte, afegiu aquí "
-"l'enllaç del Penpot:"
+"l'enllaç del Ostrae:"
 
 #: src/app/main/ui/settings/feedback.cljs:106
 msgid "feedback.subject"
@@ -2255,7 +2250,7 @@ msgstr "Seleccioneu l'espai de color"
 msgid "inspect.empty.help"
 msgstr ""
 "Si voleu saber més sobre la inspecció del disseny, visiteu el centre "
-"d'ajuda del Penpot"
+"d'ajuda del Ostrae"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:239
 msgid "inspect.empty.more"
@@ -2384,7 +2379,7 @@ msgid "integrations.access-tokens.personal.description"
 msgstr ""
 "Els tokens d'accés personals funcionen com una alternativa al nostre "
 "sistema d'autenticació amb usuari i contrasenya i es poden utilitzar per a "
-"permetre que una aplicació accedeixi a l'API interna del Penpot"
+"permetre que una aplicació accedeixi a l'API interna del Ostrae"
 
 #: src/app/main/ui/settings/integrations.cljs:68
 msgid "integrations.copy-to-clipboard"
@@ -2453,8 +2448,8 @@ msgstr "S'ha generat la clau MCP"
 #: src/app/main/ui/settings/integrations.cljs:193
 msgid "integrations.info.mcp-server"
 msgstr ""
-"El servidor MCP del Penpot permet que els clients MCP interactuïn "
-"directament amb els fitxers de disseny del Penpot."
+"El servidor MCP del Ostrae permet que els clients MCP interactuïn "
+"directament amb els fitxers de disseny del Ostrae."
 
 #: src/app/main/ui/settings/integrations.cljs:119
 msgid "integrations.mcp-key.will-expire"
@@ -2467,8 +2462,8 @@ msgstr "La clau MCP no té data de caducitat"
 #: src/app/main/ui/settings/integrations.cljs:494
 msgid "integrations.mcp-server.description"
 msgstr ""
-"El servidor MCP del Penpot permet que els clients MCP interactuïn "
-"directament amb els fitxers de disseny del Penpot."
+"El servidor MCP del Ostrae permet que els clients MCP interactuïn "
+"directament amb els fitxers de disseny del Ostrae."
 
 #: src/app/main/ui/settings/integrations.cljs:577
 msgid "integrations.mcp-server.mcp-keys.help"
@@ -2478,7 +2473,7 @@ msgstr "Com configurar els clients MCP"
 msgid "integrations.mcp-server.mcp-keys.info"
 msgstr ""
 "Aquesta és l'URL del servidor que haureu de configurar al vostre client MCP "
-"per a connectar-lo al servidor MCP del Penpot."
+"per a connectar-lo al servidor MCP del Ostrae."
 
 #: src/app/main/ui/settings/integrations.cljs:544
 msgid "integrations.mcp-server.mcp-keys.regenerate"
@@ -2598,7 +2593,7 @@ msgstr "Dreceres"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:731
 msgid "labels.about-penpot"
-msgstr "Quant a Penpot"
+msgstr "Quant a Ostrae"
 
 #: src/app/main/data/common.cljs:92, src/app/main/data/team.cljs:193, src/app/main/data/team.cljs:650, src/app/main/ui/dashboard/import.cljs:776, src/app/main/ui/dashboard/import.cljs:782
 msgid "labels.accept"
@@ -2728,7 +2723,7 @@ msgstr "Continua"
 
 #: src/app/main/ui/auth/login_modal.cljs:89
 msgid "labels.continue-with-penpot"
-msgstr "Podeu continuar amb un compte de Penpot"
+msgstr "Podeu continuar amb un compte de Ostrae"
 
 #: src/app/main/ui/components/copy_button.cljs:41
 msgid "labels.copy"
@@ -2744,7 +2739,7 @@ msgstr "Copia l'enllaç"
 
 #: src/app/main/ui/static.cljs:72, src/app/main/ui/static.cljs:357, src/app/main/ui/static.cljs:378
 msgid "labels.copyright-period"
-msgstr "Kaleidos © 2019-actualitat"
+msgstr "Ostrae © 2026-actualitat"
 
 #: src/app/main/ui/workspace/sidebar/assets/groups.cljs:187, src/app/main/ui/workspace/sidebar/options/menus/component.cljs:206
 msgid "labels.create"
@@ -3036,7 +3031,7 @@ msgstr "Consulteu la nostra"
 
 #: src/app/main/ui/static.cljs:365
 msgid "labels.nitrate-not-configured.main-message"
-msgstr "El Penpot encara no es pot iniciar."
+msgstr "El Ostrae encara no es pot iniciar."
 
 #: src/app/main/ui/static.cljs:375
 msgid "labels.nitrate-not-configured.technical-guide"
@@ -3045,7 +3040,7 @@ msgstr "guia tècnica"
 #: src/app/main/ui/static.cljs:355
 msgid "labels.nitrate-unavailable.main-message"
 msgstr ""
-"El Penpot no està disponible temporalment per un problema del sistema. "
+"El Ostrae no està disponible temporalment per un problema del sistema. "
 "Torneu-ho a provar d'aquí a una estona."
 
 #: src/app/main/ui/dashboard/comments.cljs:118, src/app/main/ui/workspace/comments.cljs:171
@@ -3124,11 +3119,11 @@ msgstr "Pendent"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:529
 msgid "labels.penpot-changelog"
-msgstr "Registre de canvis del Penpot"
+msgstr "Registre de canvis del Ostrae"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:435
 msgid "labels.penpot-hub"
-msgstr "Penpot hub"
+msgstr "Ostrae hub"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:379
 msgid "labels.pinned-projects"
@@ -3501,7 +3496,7 @@ msgstr "Prototips interactius"
 
 #: src/app/main/ui/ds/product/loader.cljs:33
 msgid "loader.tips.07.message"
-msgstr "El Penpot utilitza SVG i CSS per a un desenvolupament sense friccions."
+msgstr "El Ostrae utilitza SVG i CSS per a un desenvolupament sense friccions."
 
 #: src/app/main/ui/ds/product/loader.cljs:32
 msgid "loader.tips.07.title"
@@ -3528,7 +3523,7 @@ msgstr "Mode clar i fosc"
 #: src/app/main/ui/ds/product/loader.cljs:39
 msgid "loader.tips.10.message"
 msgstr ""
-"Amplieu el Penpot amb plugins creats per la comunitat per a obtenir "
+"Amplieu el Ostrae amb plugins creats per la comunitat per a obtenir "
 "funcionalitats addicionals."
 
 #: src/app/main/ui/ds/product/loader.cljs:38
@@ -4279,8 +4274,6 @@ msgstr ""
 #: src/app/main/ui/nitrate/nitrate_form.cljs:87
 msgid "nitrate.form.enterprise-feature-3"
 msgstr ""
-"Llibertat total del codi obert, amb la governança que la vostra "
-"organització necessita"
 
 #: src/app/main/ui/nitrate/nitrate_form.cljs:80, src/app/main/ui/settings/subscription.cljs:857, src/app/main/ui/settings/subscription.cljs:879
 msgid "nitrate.form.enterprise-intro"
@@ -4353,8 +4346,6 @@ msgstr "Error 404"
 #: src/app/main/ui/static.cljs:171
 msgid "not-found.login.free"
 msgstr ""
-"El Penpot és l'eina de disseny lliure i de codi obert per a la "
-"col·laboració entre disseny i codi"
 
 #: src/app/main/ui/auth/recovery_request.cljs:112
 msgid "not-found.login.sent-recovery"
@@ -4370,11 +4361,11 @@ msgstr "Registreu-vos gratuïtament"
 
 #: src/app/main/ui/static.cljs:188
 msgid "not-found.login.start-using"
-msgstr "I comenceu a utilitzar el Penpot en segons!"
+msgstr "I comenceu a utilitzar el Ostrae en segons!"
 
 #: src/app/main/ui/static.cljs:74
 msgid "not-found.made-with-love"
-msgstr "Fet amb AMOR i codi obert"
+msgstr ""
 
 #: src/app/main/ui/static.cljs:287
 msgid "not-found.no-permission.already-requested.file"
@@ -4422,7 +4413,7 @@ msgstr "Si el propietari ho permet, us convidaran a l'equip."
 
 #: src/app/main/ui/static.cljs:485, src/app/main/ui/static.cljs:498
 msgid "not-found.no-permission.penpot-file"
-msgstr "Fitxer del Penpot"
+msgstr "Fitxer del Ostrae"
 
 #: src/app/main/ui/static.cljs:282, src/app/main/ui/static.cljs:314
 msgid "not-found.no-permission.project"
@@ -4488,7 +4479,7 @@ msgstr ""
 
 #: src/app/main/ui/onboarding/team_choice.cljs:251
 msgid "onboarding-v2.welcome.title"
-msgstr "Us donem la benvinguda a Penpot!"
+msgstr "Us donem la benvinguda a Ostrae!"
 
 #: src/app/main/ui/onboarding/team_choice.cljs:242
 msgid "onboarding.choice.team-up.continue-without-a-team"
@@ -4554,12 +4545,12 @@ msgstr "Wireframing"
 
 #: src/app/main/ui/onboarding/questions.cljs:116
 msgid "onboarding.questions.step1.question1"
-msgstr "Per a què utilitzareu el Penpot?"
+msgstr "Per a què utilitzareu el Ostrae?"
 
 #: src/app/main/ui/onboarding/questions.cljs:112
 msgid "onboarding.questions.step1.subtitle"
 msgstr ""
-"Expliqueu-nos una mica qui sou per a ajudar-nos a fer que el Penpot "
+"Expliqueu-nos una mica qui sou per a ajudar-nos a fer que el Ostrae "
 "funcioni per a vosaltres. Les vostres respostes ens ajudaran a prioritzar "
 "funcionalitats noves i a orientar-vos per a començar."
 
@@ -4626,7 +4617,7 @@ msgstr "Crea un equip"
 #: src/app/main/ui/onboarding/team_choice.cljs:54
 msgid "onboarding.team-modal.create-team-desc"
 msgstr ""
-"Un equip us permet col·laborar amb altres usuaris del Penpot treballant en "
+"Un equip us permet col·laborar amb altres usuaris del Ostrae treballant en "
 "els mateixos fitxers i projectes."
 
 #: src/app/main/ui/onboarding/team_choice.cljs:58
@@ -5179,7 +5170,7 @@ msgstr "Refés"
 msgid "shortcuts.reload-hint"
 msgstr ""
 "Després d'editar les dreceres, recarregueu les altres pestanyes obertes del "
-"Penpot per aplicar els canvis."
+"Ostrae per aplicar els canvis."
 
 #: src/app/main/data/workspace/shortcuts.cljs:198
 msgid "shortcuts.rename"
@@ -5605,9 +5596,7 @@ msgstr "El pagament no s'ha completat. Torneu-ho a intentar quan vulgueu."
 
 #: src/app/main/ui/settings/subscription.cljs:438, src/app/main/ui/settings/subscription.cljs:458
 msgid "subscription.error.nitrate.checkout-failed"
-msgstr ""
-"El pagament no s'ha completat. Torneu-ho a intentar. Si el problema "
-"continua, contacteu amb nosaltres: support@penpot.app."
+msgstr "El pagament no s'ha completat. Torneu-ho a intentar. Si el problema continua, contacteu amb nosaltres: support@ostrae.ai."
 
 #: src/app/main/ui/settings/sidebar.cljs:122, src/app/main/ui/settings/subscription.cljs:564, src/app/main/ui/settings/subscription.cljs:625
 msgid "subscription.labels"
@@ -5702,10 +5691,6 @@ msgstr "Afegiu les dades de pagament"
 #: src/app/main/ui/settings/subscription.cljs:343
 msgid "subscription.settings.management-dialog.step-2-description"
 msgstr ""
-"Afegiu ara les vostres dades de pagament perquè la vostra subscripció "
-"continuï funcionant sense problemes després del període de prova i "
-"continueu donant suport al nostre projecte de codi obert. De moment no se "
-"us farà cap càrrec."
 
 #: src/app/main/ui/settings/subscription.cljs:351
 msgid "subscription.settings.management-dialog.step-2-skip-button"
@@ -5768,7 +5753,7 @@ msgstr ""
 
 #: src/app/main/ui/settings/subscription.cljs:737
 msgid "subscription.settings.member-since"
-msgstr "Membre del Penpot des de: %s"
+msgstr "Membre del Ostrae des de: %s"
 
 #: src/app/main/ui/settings/subscription.cljs:759, src/app/main/ui/settings/subscription.cljs:774, src/app/main/ui/settings/subscription.cljs:790, src/app/main/ui/settings/subscription.cljs:810
 msgid "subscription.settings.more-information"
@@ -5780,7 +5765,7 @@ msgstr "membre de l'organització / mes"
 
 #: src/app/main/ui/settings/subscription.cljs:740
 msgid "subscription.settings.other-plans"
-msgstr "Altres plans del Penpot"
+msgstr "Altres plans del Ostrae"
 
 #: src/app/main/ui/settings/subscription.cljs:783
 msgid "subscription.settings.price-organization-month"
@@ -5850,7 +5835,7 @@ msgstr "Gaudiu del vostre pla!"
 
 #: src/app/main/ui/settings/subscription.cljs:404
 msgid "subscription.settings.success.dialog.thanks"
-msgstr "Gràcies per triar el pla %s del Penpot!"
+msgstr "Gràcies per triar el pla %s del Ostrae!"
 
 #: src/app/main/ui/settings/subscription.cljs:401
 msgid "subscription.settings.success.dialog.title"
@@ -5909,79 +5894,79 @@ msgstr[1] "%s invitacions seleccionades"
 
 #: src/app/main/ui/dashboard/files.cljs:219
 msgid "title.dashboard.files"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:55
 msgid "title.dashboard.font-providers"
-msgstr "Proveïdors de tipografies - %s - Penpot"
+msgstr "Proveïdors de tipografies - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:54
 msgid "title.dashboard.fonts"
-msgstr "Tipografies - %s - Penpot"
+msgstr "Tipografies - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/projects.cljs:375
 msgid "title.dashboard.projects"
-msgstr "Projectes - %s - Penpot"
+msgstr "Projectes - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/search.cljs:51
 msgid "title.dashboard.search"
-msgstr "Cerca - %s - Penpot"
+msgstr "Cerca - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/libraries.cljs:62
 msgid "title.dashboard.shared-libraries"
-msgstr "Biblioteques compartides - %s - Penpot"
+msgstr "Biblioteques compartides - %s - Ostrae"
 
 #: src/app/main/ui/auth/verify_token.cljs:83, src/app/main/ui/auth.cljs:40
 msgid "title.default"
-msgstr "Penpot - Llibertat de disseny per a equips"
+msgstr "Ostrae - Llibertat de disseny per a equips"
 
 #: src/app/main/ui/settings/feedback.cljs:164
 msgid "title.settings.feedback"
-msgstr "Envia opinions - Penpot"
+msgstr "Envia opinions - Ostrae"
 
 #: src/app/main/ui/settings/integrations.cljs:642
 msgid "title.settings.integrations"
-msgstr "Integracions - Penpot"
+msgstr "Integracions - Ostrae"
 
 #: src/app/main/ui/settings/notifications.cljs:45
 msgid "title.settings.notifications"
-msgstr "Notificacions - Penpot"
+msgstr "Notificacions - Ostrae"
 
 #: src/app/main/ui/settings/options.cljs:129
 msgid "title.settings.options"
-msgstr "Configuració - Penpot"
+msgstr "Configuració - Ostrae"
 
 #: src/app/main/ui/settings/password.cljs:121
 msgid "title.settings.password"
-msgstr "Contrasenya - Penpot"
+msgstr "Contrasenya - Ostrae"
 
 #: src/app/main/ui/settings/profile.cljs:153
 msgid "title.settings.profile"
-msgstr "Perfil - Penpot"
+msgstr "Perfil - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1256
 msgid "title.team-invitations"
-msgstr "Invitacions - %s - Penpot"
+msgstr "Invitacions - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:636
 msgid "title.team-members"
-msgstr "Membres - %s - Penpot"
+msgstr "Membres - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1653
 msgid "title.team-settings"
-msgstr "Configuració - %s - Penpot"
+msgstr "Configuració - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1546
 msgid "title.team-webhooks"
-msgstr "Webhooks - %s - Penpot"
+msgstr "Webhooks - %s - Ostrae"
 
 #: src/app/main/ui/viewer.cljs:433
 msgid "title.viewer"
-msgstr "%s - Visor - Penpot"
+msgstr "%s - Visor - Ostrae"
 
 #: src/app/main/ui/workspace.cljs:240
 msgid "title.workspace"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/ds/controls/utilities/token_field.cljs:120, src/app/main/ui/workspace/sidebar/options/menus/token_typography_row.cljs:83, src/app/main/ui/workspace/sidebar/options/rows/color_row.cljs:172
 msgid "token-actions.detach-token"
@@ -6047,7 +6032,7 @@ msgstr "Guia de resolució de problemes"
 msgid "webgl.modals.webgl-unavailable.message"
 msgstr ""
 "WebGL no està disponible al vostre navegador, i és necessari perquè el "
-"Penpot funcioni. Comproveu la configuració del navegador i/o tanqueu les "
+"Ostrae funcioni. Comproveu la configuració del navegador i/o tanqueu les "
 "pestanyes que consumeixin molts gràfics."
 
 #: src/app/main/ui/workspace/webgl_unavailable_modal.cljs:58
@@ -7033,7 +7018,7 @@ msgstr "Proveu d'utilitzar l'estructura següent:"
 #: src/app/main/ui/workspace/sidebar/options/menus/variants_help_modal.cljs:54
 msgid "workspace.options.component.variants-help-modal.intro"
 msgstr ""
-"Per a conservar els canvis en canviar de variant, el Penpot connecta les "
+"Per a conservar els canvis en canviar de variant, el Ostrae connecta les "
 "capes que:"
 
 #: src/app/main/ui/workspace/sidebar/options/menus/variants_help_modal.cljs:91
@@ -9408,7 +9393,7 @@ msgstr "Obre el menú de versions"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr "Si voleu augmentar aquest límit, escriviu-nos a [support@penpot.app](%s)"
+msgstr "Si voleu augmentar aquest límit, escriviu-nos a [support@ostrae.ai](%s)"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"

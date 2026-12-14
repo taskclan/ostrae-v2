@@ -8,6 +8,7 @@
   "A binfile related file processing common code, used for different
   binfile format implementations and management rpc methods."
   (:require
+   [app.binfile.rebrand :as rebrand]
    [app.common.data :as d]
    [app.common.exceptions :as ex]
    [app.common.features :as cfeat]
@@ -841,6 +842,15 @@
                               (update :media relink-media)
                               (update :colors relink-colors)
                               (d/without-nils))))
+          ;; Built-in templates come from Penpot's library; take its name
+          ;; out of them. Files people import themselves keep their text.
+          (cond-> (::rebrand? cfg)
+            (update :data (fn [fdata]
+                            (-> fdata
+                                (update :pages-index rebrand/rebrand-pages)
+                                (d/update-when :components rebrand/rebrand-data)
+                                (d/update-when :colors rebrand/rebrand-data)
+                                (d/update-when :typographies rebrand/rebrand-data)))))
           (fmg/migrate-file libs)
 
           ;; NOTE: this is necessary because when we just creating a new

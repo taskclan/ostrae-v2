@@ -360,7 +360,7 @@
   validation flag."
   []
   (when-let [reason (read-only-reason @st/state)]
-    (throw (ex-info (str "[PENPOT PLUGIN] The workspace is read-only " reason)
+    (throw (ex-info (str "[OSTRAE PLUGIN] The workspace is read-only " reason)
                     {:type ::read-only}))))
 
 (def ^:private write-permissions

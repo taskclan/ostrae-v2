@@ -28,6 +28,16 @@ fi
 
 export PENPOT_MEDIA_PROCESSING_SERVICE_URI=http://localhost:6065
 
+# Speech to text for video captions (whisper.cpp, built in the
+# container's home; see experiments/video/PLAN.md, phase 6).
+export PENPOT_WHISPER_BIN=/home/penpot/whisper/build/whisper-cli
+export PENPOT_WHISPER_MODEL=/home/penpot/whisper/models/ggml-base.en.bin
+
+# Model jobs (text to speech, cut-outs, ...): experiments/video/ml.
+export PENPOT_VIDEO_ML_DIR=/home/penpot/penpot/experiments/video/ml
+export PENPOT_VIDEO_ML_MODELS=/home/penpot/ml-models
+export PENPOT_RNNOISE_BIN=/home/penpot/rnnoise/build/rnnoise_demo
+
 export PENPOT_FLAGS="\
        $PENPOT_FLAGS \
        disable-admin-console \

@@ -390,7 +390,7 @@
         {::yres/status  200
          ::yres/body    (io/input-stream path)
          ::yres/headers {"content-type" "application/octet-stream"
-                         "content-disposition" (str "attachmen; filename=" (first file-ids) ".penpot")}}))))
+                         "content-disposition" (str "attachmen; filename=" (first file-ids) ".ostrae")}}))))
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

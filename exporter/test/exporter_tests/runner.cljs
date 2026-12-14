@@ -13,6 +13,7 @@
    [exporter-tests.browser-test]
    [exporter-tests.config-test]
    [exporter-tests.export-shapes-test]
+   [exporter-tests.export-video-test]
    [exporter-tests.jobs-test]
    [exporter-tests.renderer-svg-test]
    [exporter-tests.scheduler-test]
@@ -27,6 +28,7 @@
   ['exporter-tests.browser-test
    'exporter-tests.config-test
    'exporter-tests.export-shapes-test
+   'exporter-tests.export-video-test
    'exporter-tests.jobs-test
    'exporter-tests.renderer-svg-test
    'exporter-tests.scheduler-test

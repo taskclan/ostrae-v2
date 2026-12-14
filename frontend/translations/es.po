@@ -52,8 +52,6 @@ msgstr "Inicia sesión aquí."
 #: src/app/main/ui/auth/login.cljs:298
 msgid "auth.login-tagline"
 msgstr ""
-"Penpot es la herramienta de diseño libre y open-source para la colaboración "
-"entre Diseño y Código"
 
 #: src/app/main/ui/auth/login.cljs:255
 msgid "auth.login-with-github-submit"
@@ -182,7 +180,7 @@ msgstr "Publicar"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "Todo usario de Penpot"
+msgstr "Todo usario de Ostrae"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"
@@ -259,7 +257,7 @@ msgstr "Gestión del equipo"
 #: src/app/main/ui/dashboard/projects.cljs:97
 msgid "dasboard.team-hero.text"
 msgstr ""
-"Penpot está dirigido a equipos. Invita a personas para trabajar "
+"Ostrae está dirigido a equipos. Invita a personas para trabajar "
 "conjuntamente en proyectos y archivos"
 
 #: src/app/main/ui/dashboard/projects.cljs:95
@@ -316,7 +314,7 @@ msgstr ""
 
 #: src/app/main/ui/dashboard/check_updates.cljs:309
 msgid "dashboard.check-updates.available-title"
-msgstr "HAY UNA NUEVA VERSIÓN DE PENPOT DISPONIBLE"
+msgstr "HAY UNA NUEVA VERSIÓN DE OSTRAE DISPONIBLE"
 
 #: src/app/main/ui/dashboard/check_updates.cljs:341
 msgid "dashboard.check-updates.highlights-title"
@@ -340,7 +338,7 @@ msgstr "Comprueba tu red o la configuración de la instancia e inténtalo de nue
 
 #: src/app/main/ui/dashboard/check_updates.cljs:226
 msgid "dashboard.check-updates.unable-message"
-msgstr "Esta instalación no pudo contactar con el servicio de versiones de Penpot."
+msgstr "Esta instalación no pudo contactar con el servicio de versiones de Ostrae."
 
 #: src/app/main/ui/dashboard/check_updates.cljs:215
 msgid "dashboard.check-updates.unable-title"
@@ -352,7 +350,7 @@ msgstr "Estás usando la última versión estable:"
 
 #: src/app/main/ui/dashboard/check_updates.cljs:254
 msgid "dashboard.check-updates.uptodate-title"
-msgstr "PENPOT ESTÁ ACTUALIZADO"
+msgstr "OSTRAE ESTÁ ACTUALIZADO"
 
 #: src/app/main/ui/dashboard/check_updates.cljs:371
 msgid "dashboard.check-updates.view-changelog"
@@ -467,7 +465,7 @@ msgstr "Se eliminará %s"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:328, src/app/main/ui/workspace/main_menu.cljs:738
 msgid "dashboard.download-binary-file"
-msgstr "Descargar archivo Penpot (.penpot)"
+msgstr "Descargar archivo Ostrae (.ostrae)"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:301, src/app/main/ui/dashboard/project_menu.cljs:94
 msgid "dashboard.duplicate"
@@ -506,10 +504,7 @@ msgstr "Aún no hay archivos."
 #: src/app/main/ui/dashboard/placeholder.cljs:117
 #, markdown
 msgid "dashboard.empty-placeholder-libraries"
-msgstr ""
-"Las bibliotecas añadidas al proyecto aparecerán aquí. Si quieres probar con "
-"alguna plantilla ve a [Bibliotecas y "
-"plantillas](https://penpot.app/libraries-templates)."
+msgstr "Las bibliotecas añadidas al proyecto aparecerán aquí. Prueba a compartir tus archivos."
 
 #: src/app/main/ui/dashboard/placeholder.cljs:113
 msgid "dashboard.empty-placeholder-libraries-subtitle-viewer-role"
@@ -541,7 +536,7 @@ msgstr "Importa un fichero"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:52
 msgid "dashboard.empty-project.import-penpot"
-msgstr "Importa un fichero .penpot"
+msgstr "Importa un fichero .ostrae"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:44
 msgid "dashboard.empty-project.start"
@@ -569,7 +564,7 @@ msgstr "Hubo un error al restaurar el proyecto %s y sus archivos."
 
 #: src/app/main/ui/dashboard/file_menu.cljs:278
 msgid "dashboard.export-binary-multi"
-msgstr "Descargar %s archivos Penpot (.penpot)"
+msgstr "Descargar %s archivos Ostrae (.ostrae)"
 
 #: src/app/main/ui/workspace/main_menu.cljs:746
 msgid "dashboard.export-frames"
@@ -595,7 +590,7 @@ msgstr ""
 
 #: src/app/main/ui/exports/assets.cljs:175
 msgid "dashboard.export-shapes.how-to-link"
-msgstr "Información sobre cómo configurar exportaciones en Penpot."
+msgstr "Información sobre cómo configurar exportaciones en Ostrae."
 
 #: src/app/main/ui/exports/assets.cljs:170
 msgid "dashboard.export-shapes.no-elements"
@@ -672,8 +667,8 @@ msgstr ""
 msgid "dashboard.fonts.hero-text2"
 msgstr ""
 "Sólo deberías cargar fuentes que te pertenecen o de las que tienes una "
-"licencia que te permita usarlas en Penpot. Encuentra más información en la "
-"sección de Derechos de Contenido: [Penpot's Terms of Service](%s). También "
+"licencia que te permita usarlas en Ostrae. Encuentra más información en la "
+"sección de Derechos de Contenido: [Ostrae's Terms of Service](%s). También "
 "te puede interesar leer más sobre licencias tipográficas: [font "
 "licensing](https://www.typography.com/faq)."
 
@@ -702,7 +697,7 @@ msgstr "Última modificación %s"
 
 #: src/app/main/ui/dashboard/project_menu.cljs:110
 msgid "dashboard.import"
-msgstr "Importar archivos Penpot"
+msgstr "Importar archivos Ostrae"
 
 #: src/app/main/data/imports.cljs:272, src/app/main/data/imports.cljs:275, src/app/main/ui/dashboard/import.cljs:343
 msgid "dashboard.import.analyze-error"
@@ -792,7 +787,7 @@ msgstr[1] "Importando %s archivos"
 
 #: src/app/main/data/imports.cljs:78
 msgid "dashboard.import.limit-admin"
-msgstr "La persona administradora de tu Penpot puede aumentar este límite."
+msgstr "La persona administradora de tu Ostrae puede aumentar este límite."
 
 #: src/app/main/data/imports.cljs:57
 msgid "dashboard.import.limit-binary-entry"
@@ -800,11 +795,11 @@ msgstr "Una imagen de este archivo supera el límite de importación de %s. Sust
 
 #: src/app/main/data/imports.cljs:62
 msgid "dashboard.import.limit-entries"
-msgstr "Este archivo tiene más capas y recursos que el límite de importación de %s. Divídelo en varios archivos en el Penpot de origen, expórtalos e impórtalos uno a uno."
+msgstr "Este archivo tiene más capas y recursos que el límite de importación de %s. Divídelo en varios archivos en el Ostrae de origen, expórtalos e impórtalos uno a uno."
 
 #: src/app/main/data/imports.cljs:48
 msgid "dashboard.import.limit-file-size"
-msgstr "Este archivo supera el límite de importación de %s. Divídelo en varios archivos en el Penpot de origen, expórtalos e impórtalos uno a uno."
+msgstr "Este archivo supera el límite de importación de %s. Divídelo en varios archivos en el Ostrae de origen, expórtalos e impórtalos uno a uno."
 
 #: src/app/main/data/imports.cljs:48, src/app/main/data/imports.cljs:53, src/app/main/data/imports.cljs:58, src/app/main/data/imports.cljs:63, src/app/main/data/imports.cljs:66
 msgid "dashboard.import.limit-size"
@@ -816,7 +811,7 @@ msgstr "Una parte de este archivo (una capa, un componente o los tokens de dise�
 
 #: src/app/main/data/imports.cljs:52
 msgid "dashboard.import.limit-text-total"
-msgstr "Este archivo y las bibliotecas exportadas con él contienen más datos de diseño que el límite de importación de %s. Divídelo en varios archivos en el Penpot de origen, expórtalos e impórtalos uno a uno."
+msgstr "Este archivo y las bibliotecas exportadas con él contienen más datos de diseño que el límite de importación de %s. Divídelo en varios archivos en el Ostrae de origen, expórtalos e impórtalos uno a uno."
 
 #: src/app/main/ui/dashboard/import.cljs:815
 msgid "dashboard.import.next-file"
@@ -1283,11 +1278,11 @@ msgstr "Selecciona un tema"
 
 #: src/app/main/ui/settings/options.cljs:82
 msgid "dashboard.select-ui-theme.dark"
-msgstr "Penpot Dark (por defecto)"
+msgstr "Ostrae Dark (por defecto)"
 
 #: src/app/main/ui/settings/options.cljs:83
 msgid "dashboard.select-ui-theme.light"
-msgstr "Penpot Light"
+msgstr "Ostrae Light"
 
 #: src/app/main/ui/settings/options.cljs:84
 msgid "dashboard.select-ui-theme.system"
@@ -1561,7 +1556,7 @@ msgstr "Webhook creado con éxito."
 msgid "dashboard.webhooks.description"
 msgstr ""
 "Los webhooks son una forma simple de permitir notificar a otros sitios web "
-"y aplicaciones cuando ocurren ciertos eventos en Penpot. Enviaremos una "
+"y aplicaciones cuando ocurren ciertos eventos en Ostrae. Enviaremos una "
 "petición POST a cada una de las URLs que indiques."
 
 #: src/app/main/ui/dashboard/team.cljs:1562
@@ -1669,7 +1664,7 @@ msgstr "No se puede añadir la biblioteca: crearía una dependencia circular"
 #: src/app/main/ui/components/mcp_menu.cljs:34, src/app/main/ui/settings/integrations.cljs:93, src/app/util/clipboard.cljs:274
 msgid "errors.clipboard-api-unavailable"
 msgstr ""
-"La API del portapapeles no está disponible. Sirve Penpot mediante HTTPS "
+"La API del portapapeles no está disponible. Sirve Ostrae mediante HTTPS "
 "para activar el acceso al portapapeles."
 
 #: src/app/main/data/workspace/clipboard.cljs:554
@@ -1696,7 +1691,7 @@ msgstr ""
 msgid "errors.deprecated"
 msgstr ""
 "¡Lo sentimos! Este es un fichero antiguo que utiliza un tipo de recurso de "
-"Penpot obsoleto, y no puedes abrirlo."
+"Ostrae obsoleto, y no puedes abrirlo."
 
 #: src/app/main/errors.cljs:1031
 msgid "errors.deprecated.contact.after"
@@ -1704,7 +1699,7 @@ msgstr "para que podamos ayudarte."
 
 #: src/app/main/errors.cljs:1029
 msgid "errors.deprecated.contact.before"
-msgstr "Aunque Penpot ya no da soporte a este tipo de Recursos, puedes"
+msgstr "Aunque Ostrae ya no da soporte a este tipo de Recursos, puedes"
 
 #: src/app/main/errors.cljs:1030
 msgid "errors.deprecated.contact.text"
@@ -1754,7 +1749,7 @@ msgstr "El archivo es demasiado grande, prueba con otra escala"
 msgid "errors.feature-mismatch"
 msgstr ""
 "Parece que está abriendo un archivo que tiene la función '%s' habilitada, "
-"pero la versión actual de penpot no la admite o la tiene deshabilitada."
+"pero la versión actual de Ostrae no la admite o la tiene deshabilitada."
 
 #: src/app/main/errors.cljs:1009, src/app/main/errors.cljs:1023
 msgid "errors.feature-not-supported"
@@ -1981,15 +1976,15 @@ msgstr "El servidor está ocupado. Reintentando guardar tus cambios."
 #: src/app/main/errors.cljs:697
 msgid "errors.save-still-retrying"
 msgstr ""
-"Tus cambios aún no se han guardado porque Penpot no puede conectar con el "
-"servidor. Se conservan y Penpot seguirá intentando guardarlos. Mantén esta "
+"Tus cambios aún no se han guardado porque Ostrae no puede conectar con el "
+"servidor. Se conservan y Ostrae seguirá intentando guardarlos. Mantén esta "
 "pestaña abierta hasta que se guarden."
 
 #: src/app/main/errors.cljs:696
 msgid "errors.save-still-retrying-busy"
 msgstr ""
 "Tus cambios aún no se han guardado porque el servidor está ocupado. Se "
-"conservan y Penpot seguirá intentando guardarlos. Mantén esta pestaña "
+"conservan y Ostrae seguirá intentando guardarlos. Mantén esta pestaña "
 "abierta hasta que se guarden."
 
 #: src/app/main/errors.cljs:950
@@ -2297,7 +2292,7 @@ msgstr ""
 
 #: src/app/main/ui/settings/feedback.cljs:152
 msgid "feedback.discourse-title"
-msgstr "Comunidad de Penpot"
+msgstr "Comunidad de Ostrae"
 
 #: src/app/main/ui/settings/feedback.cljs:146
 msgid "feedback.other-ways-contact"
@@ -2307,7 +2302,7 @@ msgstr "Otras formas de contactarnos"
 msgid "feedback.penpot.link"
 msgstr ""
 "Si el comentario está relacionado con un archivo o un proyecto, añade aquí "
-"el enlace de Penpot:"
+"el enlace de Ostrae:"
 
 #: src/app/main/ui/settings/feedback.cljs:106
 msgid "feedback.subject"
@@ -2468,7 +2463,7 @@ msgstr "No se encontraron diferencias entre los atajos actuales y los importados
 msgid "import-shortcuts.skipped-entries"
 msgstr ""
 "Estas entradas no se pueden importar: no corresponden a ningún atajo de "
-"Penpot o usan una combinación reservada."
+"Ostrae o usan una combinación reservada."
 
 #: src/app/main/ui/components/color_input.cljs:31
 msgid "inspect.attributes.color"
@@ -2593,7 +2588,7 @@ msgstr "Seleccionar espacio de color"
 msgid "inspect.empty.help"
 msgstr ""
 "Si quieres saber más sobre la inspección puedes visitar el centro de ayuda "
-"de Penpot"
+"de Ostrae"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:239
 msgid "inspect.empty.more"
@@ -2720,7 +2715,7 @@ msgid "integrations.access-tokens.personal.description"
 msgstr ""
 "Los tokens de acceso personales funcionan como una alternativa a nuestro "
 "sistema de autenticación usuario/password y se pueden usar para permitir a "
-"otras aplicaciones acceso a la API interna de Penpot"
+"otras aplicaciones acceso a la API interna de Ostrae"
 
 #: src/app/main/ui/settings/integrations.cljs:68
 msgid "integrations.copy-to-clipboard"
@@ -2789,8 +2784,8 @@ msgstr "Clave MCP generada"
 #: src/app/main/ui/settings/integrations.cljs:193
 msgid "integrations.info.mcp-server"
 msgstr ""
-"El servidor MCP de Penpot permite a los clientes MCP interactuar "
-"directamente con los archivos de diseño de Penpot."
+"El servidor MCP de Ostrae permite a los clientes MCP interactuar "
+"directamente con los archivos de diseño de Ostrae."
 
 #: src/app/main/ui/settings/integrations.cljs:119
 msgid "integrations.mcp-key.will-expire"
@@ -2803,8 +2798,8 @@ msgstr "La clave MCP no tiene fecha de expiración"
 #: src/app/main/ui/settings/integrations.cljs:494
 msgid "integrations.mcp-server.description"
 msgstr ""
-"El servidor MCP de Penpot permite que los clientes MCP interactúen "
-"directamente con los archivos de diseño de Penpot."
+"El servidor MCP de Ostrae permite que los clientes MCP interactúen "
+"directamente con los archivos de diseño de Ostrae."
 
 #: src/app/main/ui/settings/integrations.cljs:577
 msgid "integrations.mcp-server.mcp-keys.help"
@@ -2814,7 +2809,7 @@ msgstr "Cómo configurar clientes MCP"
 msgid "integrations.mcp-server.mcp-keys.info"
 msgstr ""
 "Esta es la URL del servidor que necesitarás configurar en tu cliente MCP "
-"para conectarlo al servidor MCP de Penpot."
+"para conectarlo al servidor MCP de Ostrae."
 
 #: src/app/main/ui/settings/integrations.cljs:544
 msgid "integrations.mcp-server.mcp-keys.regenerate"
@@ -3003,7 +2998,7 @@ msgstr "Atajos de teclado"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:731
 msgid "labels.about-penpot"
-msgstr "Acerca de Penpot"
+msgstr "Acerca de Ostrae"
 
 #: src/app/main/data/common.cljs:92, src/app/main/data/team.cljs:193, src/app/main/data/team.cljs:650, src/app/main/ui/dashboard/import.cljs:776, src/app/main/ui/dashboard/import.cljs:782
 msgid "labels.accept"
@@ -3133,7 +3128,7 @@ msgstr "Continuar"
 
 #: src/app/main/ui/auth/login_modal.cljs:89
 msgid "labels.continue-with-penpot"
-msgstr "Puedes continuar con una cuenta de Penpot"
+msgstr "Puedes continuar con una cuenta de Ostrae"
 
 #: src/app/main/ui/components/copy_button.cljs:41
 msgid "labels.copy"
@@ -3149,7 +3144,7 @@ msgstr "Copiar enlace"
 
 #: src/app/main/ui/static.cljs:72, src/app/main/ui/static.cljs:357, src/app/main/ui/static.cljs:378
 msgid "labels.copyright-period"
-msgstr "© Kaleidos, 2019-presente"
+msgstr "© Ostrae, 2026-presente"
 
 #: src/app/main/ui/workspace/sidebar/assets/groups.cljs:187, src/app/main/ui/workspace/sidebar/options/menus/component.cljs:206
 msgid "labels.create"
@@ -3445,7 +3440,7 @@ msgstr "Echa un vistazo a nuestra"
 
 #: src/app/main/ui/static.cljs:365
 msgid "labels.nitrate-not-configured.main-message"
-msgstr "Penpot no puede iniciarse aún."
+msgstr "Ostrae no puede iniciarse aún."
 
 #: src/app/main/ui/static.cljs:375
 msgid "labels.nitrate-not-configured.technical-guide"
@@ -3454,7 +3449,7 @@ msgstr "technical guide"
 #: src/app/main/ui/static.cljs:355
 msgid "labels.nitrate-unavailable.main-message"
 msgstr ""
-"Penpot no está disponible temporalmente debido a un problema del sistema. "
+"Ostrae no está disponible temporalmente debido a un problema del sistema. "
 "Por favor, inténtalo de nuevo en unos momentos."
 
 #: src/app/main/ui/dashboard/comments.cljs:118, src/app/main/ui/workspace/comments.cljs:171
@@ -3533,11 +3528,11 @@ msgstr "Pendiente"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:529
 msgid "labels.penpot-changelog"
-msgstr "Registro de cambios de Penpot"
+msgstr "Registro de cambios de Ostrae"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:435
 msgid "labels.penpot-hub"
-msgstr "Penpot hub"
+msgstr "Ostrae hub"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:379
 msgid "labels.pinned-projects"
@@ -3916,7 +3911,7 @@ msgstr "Prototipos Interactivos"
 
 #: src/app/main/ui/ds/product/loader.cljs:33
 msgid "loader.tips.07.message"
-msgstr "Penpot usa SVG y CSS para un desarrollo sin problemas."
+msgstr "Ostrae usa SVG y CSS para un desarrollo sin problemas."
 
 #: src/app/main/ui/ds/product/loader.cljs:32
 msgid "loader.tips.07.title"
@@ -3943,7 +3938,7 @@ msgstr "Modo Claro y Oscuro"
 #: src/app/main/ui/ds/product/loader.cljs:39
 msgid "loader.tips.10.message"
 msgstr ""
-"Extiende Penpot con plugins creados por la comunidad para funcionalidad "
+"Extiende Ostrae con plugins creados por la comunidad para funcionalidad "
 "extra."
 
 #: src/app/main/ui/ds/product/loader.cljs:38
@@ -3954,7 +3949,7 @@ msgstr "Soporte de Plugins"
 msgid "mcp.oauth.access"
 msgstr ""
 "Este cliente puede leer y modificar diseños mediante conexiones MCP "
-"establecidas desde Penpot."
+"establecidas desde Ostrae."
 
 #: src/app/main/ui/mcp_authorize.cljs:133
 msgid "mcp.oauth.cancelled"
@@ -4709,7 +4704,7 @@ msgstr ""
 
 #: src/app/main/ui/nitrate/nitrate_form.cljs:87
 msgid "nitrate.form.enterprise-feature-3"
-msgstr "Total libertad open-source, con la gobernanza que tu organización necesita"
+msgstr ""
 
 #: src/app/main/ui/nitrate/nitrate_form.cljs:80, src/app/main/ui/settings/subscription.cljs:857, src/app/main/ui/settings/subscription.cljs:879
 msgid "nitrate.form.enterprise-intro"
@@ -4780,8 +4775,6 @@ msgstr "Error 404"
 #: src/app/main/ui/static.cljs:171
 msgid "not-found.login.free"
 msgstr ""
-"Penpot es la herramienta de diseño libre y de código abierto para la "
-"colaboración entre diseño y código"
 
 #: src/app/main/ui/auth/recovery_request.cljs:112
 msgid "not-found.login.sent-recovery"
@@ -4797,11 +4790,11 @@ msgstr "Regístrate gratis"
 
 #: src/app/main/ui/static.cljs:188
 msgid "not-found.login.start-using"
-msgstr "¡Y comienza a usar Penpot en segundos!"
+msgstr "¡Y comienza a usar Ostrae en segundos!"
 
 #: src/app/main/ui/static.cljs:74
 msgid "not-found.made-with-love"
-msgstr "Hecho con AMOR y Software Libre"
+msgstr ""
 
 #: src/app/main/ui/static.cljs:287
 msgid "not-found.no-permission.already-requested.file"
@@ -4849,7 +4842,7 @@ msgstr "Si el propietario lo aprueba, te invitará al equipo."
 
 #: src/app/main/ui/static.cljs:485, src/app/main/ui/static.cljs:498
 msgid "not-found.no-permission.penpot-file"
-msgstr "Archivo de Penpot"
+msgstr "Archivo de Ostrae"
 
 #: src/app/main/ui/static.cljs:282, src/app/main/ui/static.cljs:314
 msgid "not-found.no-permission.project"
@@ -4915,7 +4908,7 @@ msgstr ""
 
 #: src/app/main/ui/onboarding/team_choice.cljs:251
 msgid "onboarding-v2.welcome.title"
-msgstr "¡Te damos la bienvenida a Penpot!"
+msgstr "¡Te damos la bienvenida a Ostrae!"
 
 #: src/app/main/ui/onboarding/team_choice.cljs:242
 msgid "onboarding.choice.team-up.continue-without-a-team"
@@ -4981,12 +4974,12 @@ msgstr "Wireframing"
 
 #: src/app/main/ui/onboarding/questions.cljs:116
 msgid "onboarding.questions.step1.question1"
-msgstr "¿Para qué utilizarás Penpot?"
+msgstr "¿Para qué utilizarás Ostrae?"
 
 #: src/app/main/ui/onboarding/questions.cljs:112
 msgid "onboarding.questions.step1.subtitle"
 msgstr ""
-"Cuéntanos un poco sobre tí para ayudarnos a que Penpot se adapte mejor a "
+"Cuéntanos un poco sobre tí para ayudarnos a que Ostrae se adapte mejor a "
 "tí. Tus respuestas nos ayudarán a priorizar nuevas funcionalidades y a "
 "saber cómo podemos acompañarte mejor."
 
@@ -5053,7 +5046,7 @@ msgstr "Crea un equipo"
 #: src/app/main/ui/onboarding/team_choice.cljs:54
 msgid "onboarding.team-modal.create-team-desc"
 msgstr ""
-"Un equipo permite colaborar en Penpot trabajando en los mismos archivos y "
+"Un equipo permite colaborar en Ostrae trabajando en los mismos archivos y "
 "proyectos."
 
 #: src/app/main/ui/onboarding/team_choice.cljs:58
@@ -5329,7 +5322,7 @@ msgstr "Ya asignado a \"%s\". Al guardar, pasará a esta acción."
 
 #: src/app/main/ui/shortcuts.cljs:771
 msgid "shortcuts.edit-modal.reserved"
-msgstr "Penpot reserva esta combinación y no se puede asignar."
+msgstr "Ostrae reserva esta combinación y no se puede asignar."
 
 #: src/app/main/ui/shortcuts.cljs:761
 msgid "shortcuts.edit-modal.reset-pending"
@@ -5618,7 +5611,7 @@ msgstr "Rehacer"
 #: src/app/main/ui/settings/shortcuts.cljs:530
 msgid "shortcuts.reload-hint"
 msgstr ""
-"Después de editar un atajo, recarga cualquier pestaña de Penpot para "
+"Después de editar un atajo, recarga cualquier pestaña de Ostrae para "
 "aplicar los cambios."
 
 #: src/app/main/data/workspace/shortcuts.cljs:198
@@ -6053,9 +6046,7 @@ msgstr "El pago no se completó. Inténtalo de nuevo cuando quieras."
 
 #: src/app/main/ui/settings/subscription.cljs:438, src/app/main/ui/settings/subscription.cljs:458
 msgid "subscription.error.nitrate.checkout-failed"
-msgstr ""
-"No hemos podido iniciar el proceso de pago. Inténtalo de nuevo. Si el "
-"problema persiste, contáctanos: support@penpot.app."
+msgstr "No hemos podido iniciar el proceso de pago. Inténtalo de nuevo. Si el problema persiste, contáctanos: support@ostrae.ai."
 
 #: src/app/main/ui/settings/sidebar.cljs:122, src/app/main/ui/settings/subscription.cljs:564, src/app/main/ui/settings/subscription.cljs:625
 msgid "subscription.labels"
@@ -6150,9 +6141,6 @@ msgstr "Añadir datos de pago"
 #: src/app/main/ui/settings/subscription.cljs:343
 msgid "subscription.settings.management-dialog.step-2-description"
 msgstr ""
-"Añade ahora tus datos de pago para que tu suscripción siga funcionando sin "
-"problemas tras finalizar el periodo de prueba y seguir apoyando nuestro "
-"proyecto de código abierto. Por ahora no se te hará ningún cargo."
 
 #: src/app/main/ui/settings/subscription.cljs:351
 msgid "subscription.settings.management-dialog.step-2-skip-button"
@@ -6215,7 +6203,7 @@ msgstr ""
 
 #: src/app/main/ui/settings/subscription.cljs:737
 msgid "subscription.settings.member-since"
-msgstr "Miembro de penpot desde: %s."
+msgstr "Miembro de Ostrae desde: %s."
 
 #: src/app/main/ui/settings/subscription.cljs:759, src/app/main/ui/settings/subscription.cljs:774, src/app/main/ui/settings/subscription.cljs:790, src/app/main/ui/settings/subscription.cljs:810
 msgid "subscription.settings.more-information"
@@ -6227,7 +6215,7 @@ msgstr "miembro organización / mes"
 
 #: src/app/main/ui/settings/subscription.cljs:740
 msgid "subscription.settings.other-plans"
-msgstr "Otros planes de penpot"
+msgstr "Otros planes de Ostrae"
 
 #: src/app/main/ui/settings/subscription.cljs:783
 msgid "subscription.settings.price-organization-month"
@@ -6299,7 +6287,7 @@ msgstr "¡Disfruta de tu plan!"
 
 #: src/app/main/ui/settings/subscription.cljs:404
 msgid "subscription.settings.success.dialog.thanks"
-msgstr "¡Gracias por elegir el plan %s de Penpot!"
+msgstr "¡Gracias por elegir el plan %s de Ostrae!"
 
 #: src/app/main/ui/settings/subscription.cljs:401
 msgid "subscription.settings.success.dialog.title"
@@ -6362,79 +6350,79 @@ msgstr[1] "%s invitaciones seleccionadas"
 
 #: src/app/main/ui/dashboard/files.cljs:219
 msgid "title.dashboard.files"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:55
 msgid "title.dashboard.font-providers"
-msgstr "Proveedores de fuentes - %s - Penpot"
+msgstr "Proveedores de fuentes - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:54
 msgid "title.dashboard.fonts"
-msgstr "Fuentes - %s - Penpot"
+msgstr "Fuentes - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/projects.cljs:375
 msgid "title.dashboard.projects"
-msgstr "Proyectos - %s - Penpot"
+msgstr "Proyectos - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/search.cljs:51
 msgid "title.dashboard.search"
-msgstr "Buscar - %s - Penpot"
+msgstr "Buscar - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/libraries.cljs:62
 msgid "title.dashboard.shared-libraries"
-msgstr "Bibliotecas Compartidas - %s - Penpot"
+msgstr "Bibliotecas Compartidas - %s - Ostrae"
 
 #: src/app/main/ui/auth/verify_token.cljs:83, src/app/main/ui/auth.cljs:40
 msgid "title.default"
-msgstr "Penpot - Diseño Libre para Equipos"
+msgstr "Ostrae - Diseño Libre para Equipos"
 
 #: src/app/main/ui/settings/feedback.cljs:164
 msgid "title.settings.feedback"
-msgstr "Danos tu opinión - Penpot"
+msgstr "Danos tu opinión - Ostrae"
 
 #: src/app/main/ui/settings/integrations.cljs:642
 msgid "title.settings.integrations"
-msgstr "Integraciones - Penpot"
+msgstr "Integraciones - Ostrae"
 
 #: src/app/main/ui/settings/notifications.cljs:45
 msgid "title.settings.notifications"
-msgstr "Notificaciones - Penpot"
+msgstr "Notificaciones - Ostrae"
 
 #: src/app/main/ui/settings/options.cljs:129
 msgid "title.settings.options"
-msgstr "Configuración - Penpot"
+msgstr "Configuración - Ostrae"
 
 #: src/app/main/ui/settings/password.cljs:121
 msgid "title.settings.password"
-msgstr "Contraseña - Penpot"
+msgstr "Contraseña - Ostrae"
 
 #: src/app/main/ui/settings/profile.cljs:153
 msgid "title.settings.profile"
-msgstr "Perfil - Penpot"
+msgstr "Perfil - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1256
 msgid "title.team-invitations"
-msgstr "Invitaciones - %s - Penpot"
+msgstr "Invitaciones - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:636
 msgid "title.team-members"
-msgstr "Integrantes - %s - Penpot"
+msgstr "Integrantes - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1653
 msgid "title.team-settings"
-msgstr "Configuración - %s - Penpot"
+msgstr "Configuración - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1546
 msgid "title.team-webhooks"
-msgstr "Webhooks - %s - Penpot"
+msgstr "Webhooks - %s - Ostrae"
 
 #: src/app/main/ui/viewer.cljs:433
 msgid "title.viewer"
-msgstr "%s - Modo de visualización - Penpot"
+msgstr "%s - Modo de visualización - Ostrae"
 
 #: src/app/main/ui/workspace.cljs:241
 msgid "title.workspace"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/ds/controls/utilities/token_field.cljs:120, src/app/main/ui/workspace/sidebar/options/menus/token_typography_row.cljs:83, src/app/main/ui/workspace/sidebar/options/rows/color_row.cljs:172
 msgid "token-actions.detach-token"
@@ -6511,7 +6499,7 @@ msgstr "Guía de solución de problemas"
 #: src/app/main/ui/workspace/webgl_unavailable_modal.cljs:62
 msgid "webgl.modals.webgl-unavailable.message"
 msgstr ""
-"WebGL no está disponible en tu navegador, y es necesario para que Penpot "
+"WebGL no está disponible en tu navegador, y es necesario para que Ostrae "
 "funcione. Revisa la configuración de tu navegador y/o cierra pestañas con "
 "uso intensivo de gráficos."
 
@@ -7680,7 +7668,7 @@ msgstr "Prueba a utilizar la siguiente estructura:"
 #: src/app/main/ui/workspace/sidebar/options/menus/variants_help_modal.cljs:54
 msgid "workspace.options.component.variants-help-modal.intro"
 msgstr ""
-"Para conservar los cambios al alternar entre variantes, Penpot conecta las "
+"Para conservar los cambios al alternar entre variantes, Ostrae conecta las "
 "capas que:"
 
 #: src/app/main/ui/workspace/sidebar/options/menus/variants_help_modal.cljs:91
@@ -9899,7 +9887,7 @@ msgstr "El tipo '%s' no está soportado (%s):"
 msgid "workspace.tokens.unsupported-token-data-message"
 msgstr ""
 "La importación se ha realizado correctamente, pero algunos datos de los "
-"tokens fueron omitidos porque Penpot no los soporta. Expande los detalles "
+"tokens fueron omitidos porque Ostrae no los soporta. Expande los detalles "
 "para ver qué se omitió."
 
 #: src/app/main/data/workspace/tokens/import_export.cljs:83
@@ -10286,8 +10274,1295 @@ msgstr "Abrir menu de versiones"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr "Si quieres aumentar este límite, contáctanos en [support@penpot.app](%s)"
+msgstr "Si quieres aumentar este límite, contáctanos en [support@ostrae.ai](%s)"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:470
 msgid "workspace.versions.warning.text"
 msgstr "Los autoguardados duran %s días."
+
+msgid "workspace.sidebar.sitemap.add-video"
+msgstr "Añadir vídeo"
+
+msgid "workspace.video.audio.empty"
+msgstr "Sube archivos MP3, WAV, M4A u OGG, o usa un vídeo con sonido. Arrastra uno a una pista de audio"
+
+msgid "workspace.video.audio.title"
+msgstr "Audio"
+
+msgid "workspace.video.audio.upload"
+msgstr "Subir sonido"
+
+msgid "workspace.video.bin.all"
+msgstr "Todo"
+
+msgid "workspace.video.bin.cannot-open"
+msgstr "Este vídeo no se puede abrir en este navegador"
+
+msgid "workspace.video.bin.empty"
+msgstr "Suelta aquí tus vídeos o súbelos para empezar a editar"
+
+msgid "workspace.video.bin.generated"
+msgstr "Generado"
+
+msgid "workspace.video.bin.generated-empty"
+msgstr "Aquí aparecerán las voces y los clips procesados que generes"
+
+msgid "workspace.video.bin.not-a-video"
+msgstr "%s no es un vídeo (MP4, WebM, MOV), un sonido (MP3, WAV, M4A, OGG) ni una imagen (PNG, JPEG, WebP, GIF)"
+
+msgid "workspace.video.bin.remove"
+msgstr "Quitar de los medios"
+
+msgid "workspace.video.bin.title"
+msgstr "Medios"
+
+msgid "workspace.video.bin.too-large"
+msgstr "%s ocupa más de 500 MB"
+
+msgid "workspace.video.bin.upload"
+msgstr "Subir vídeo"
+
+msgid "workspace.video.bin.upload-failed"
+msgstr "No se ha podido subir %s"
+
+msgid "workspace.video.bin.upload-limit"
+msgstr "Hay demasiadas subidas sin terminar. Inténtalo más tarde"
+
+msgid "workspace.video.bin.uploading"
+msgstr "Subiendo %s"
+
+msgid "workspace.video.bin.videos"
+msgstr "Vídeos"
+
+msgid "workspace.video.captions.failed"
+msgstr "No se han podido crear los subtítulos."
+
+msgid "workspace.video.captions.make"
+msgstr "Crear subtítulos"
+
+msgid "workspace.video.captions.no-sound"
+msgstr "Este clip no tiene sonido que subtitular."
+
+msgid "workspace.video.captions.none"
+msgstr "No se ha encontrado voz en este clip."
+
+msgid "workspace.video.captions.title"
+msgstr "Subtítulos"
+
+msgid "workspace.video.captions.too-long"
+msgstr "Este clip es demasiado largo para subtitularlo."
+
+msgid "workspace.video.captions.track"
+msgstr "Subtítulos"
+
+msgid "workspace.video.captions.unavailable"
+msgstr "Los subtítulos no están disponibles en este servidor."
+
+msgid "workspace.video.captions.working"
+msgstr "Escuchando…"
+
+msgid "workspace.video.color.brush"
+msgstr "Retocar con el pincel"
+
+msgid "workspace.video.color.brush-add"
+msgstr "Recuperar"
+
+msgid "workspace.video.color.brush-apply"
+msgstr "Aplicar %s trazos"
+
+msgid "workspace.video.color.brush-hint"
+msgstr "Pinta sobre la vista previa: sobre lo que el recorte perdió para recuperarlo, o sobre lo que conservó para quitarlo."
+
+msgid "workspace.video.color.brush-remove"
+msgstr "Quitar"
+
+msgid "workspace.video.color.brush-slow"
+msgstr "El servidor vuelve a recortar el clip con todos los trazos, lo que tarda en clips largos."
+
+msgid "workspace.video.color.brush-undo"
+msgstr "Deshacer trazo"
+
+msgid "workspace.video.color.channel"
+msgstr "Canal de la curva"
+
+msgid "workspace.video.color.chroma"
+msgstr "Croma"
+
+msgid "workspace.video.color.chroma-on"
+msgstr "Quitar un color de fondo"
+
+msgid "workspace.video.color.contrast"
+msgstr "Contraste"
+
+msgid "workspace.video.color.curve-blue"
+msgstr "Azul"
+
+msgid "workspace.video.color.curve-green"
+msgstr "Verde"
+
+msgid "workspace.video.color.curve-master"
+msgstr "Todos los canales"
+
+msgid "workspace.video.color.curve-of"
+msgstr "Curva de %s. Haz clic para añadir un punto y doble clic en un punto para quitarlo"
+
+msgid "workspace.video.color.curve-red"
+msgstr "Rojo"
+
+msgid "workspace.video.color.curves"
+msgstr "Curvas"
+
+msgid "workspace.video.color.cut-out"
+msgstr "Quitar el fondo"
+
+msgid "workspace.video.color.cut-out-busy"
+msgstr "Aún tienes un recorte en curso. Inténtalo de nuevo cuando termine."
+
+msgid "workspace.video.color.cut-out-failed"
+msgstr "No se pudo quitar el fondo."
+
+msgid "workspace.video.color.cut-out-frames"
+msgstr "Leyendo fotogramas…"
+
+msgid "workspace.video.color.cut-out-no-picture"
+msgstr "El vídeo del clip aún no está abierto."
+
+msgid "workspace.video.color.cut-out-server"
+msgstr "Recortando…"
+
+msgid "workspace.video.color.cut-out-too-long"
+msgstr "El clip es demasiado largo. Recorta un minuto como máximo."
+
+msgid "workspace.video.color.cut-out-unavailable"
+msgstr "Quitar el fondo no está disponible en este servidor."
+
+msgid "workspace.video.color.cut-out-upload"
+msgstr "Subiendo…"
+
+msgid "workspace.video.color.cut-out-video"
+msgstr "Creando el vídeo…"
+
+msgid "workspace.video.color.exposure"
+msgstr "Exposición (pasos)"
+
+msgid "workspace.video.color.gain"
+msgstr "Luces"
+
+msgid "workspace.video.color.gamma"
+msgstr "Medios tonos"
+
+msgid "workspace.video.color.hue-curves"
+msgstr "Curvas de tono"
+
+msgid "workspace.video.color.hue-hue"
+msgstr "Tono por tono"
+
+msgid "workspace.video.color.hue-luma"
+msgstr "Brillo por tono"
+
+msgid "workspace.video.color.hue-sat"
+msgstr "Saturación por tono"
+
+msgid "workspace.video.color.key-color"
+msgstr "Color clave"
+
+msgid "workspace.video.color.lift"
+msgstr "Sombras"
+
+msgid "workspace.video.color.luma"
+msgstr "Brillo de %s"
+
+msgid "workspace.video.color.pick-key"
+msgstr "Tomar de la pantalla"
+
+msgid "workspace.video.color.point"
+msgstr "Punto de la curva en %s"
+
+msgid "workspace.video.color.reset"
+msgstr "Restablecer"
+
+msgid "workspace.video.color.reset-grade"
+msgstr "Restablecer color"
+
+msgid "workspace.video.color.saturation"
+msgstr "Saturación"
+
+msgid "workspace.video.color.softness"
+msgstr "Suavidad del borde"
+
+msgid "workspace.video.color.spill"
+msgstr "Quitar reflejo"
+
+msgid "workspace.video.color.temperature"
+msgstr "Temperatura, de frío a cálido"
+
+msgid "workspace.video.color.tint"
+msgstr "Matiz, de verde a magenta"
+
+msgid "workspace.video.color.title"
+msgstr "Color"
+
+msgid "workspace.video.color.tolerance"
+msgstr "Tolerancia"
+
+msgid "workspace.video.default-title"
+msgstr "Tu título"
+
+msgid "workspace.video.effect.blur"
+msgstr "Desenfoque"
+
+msgid "workspace.video.effect.glow"
+msgstr "Resplandor"
+
+msgid "workspace.video.effect.grain"
+msgstr "Grano de película"
+
+msgid "workspace.video.effect.rgb-split"
+msgstr "Separación RGB"
+
+msgid "workspace.video.effect.shake"
+msgstr "Temblor"
+
+msgid "workspace.video.effect.sharpen"
+msgstr "Enfoque"
+
+msgid "workspace.video.effect.vignette"
+msgstr "Viñeta"
+
+msgid "workspace.video.export.back"
+msgstr "Cambiar ajustes"
+
+msgid "workspace.video.export.button"
+msgstr "Exportar"
+
+msgid "workspace.video.export.done"
+msgstr "%s se está descargando: %s, hecho en %s."
+
+msgid "workspace.video.export.download-again"
+msgstr "Descargar de nuevo"
+
+msgid "workspace.video.export.failed"
+msgstr "La exportación se detuvo: %s"
+
+msgid "workspace.video.export.kind"
+msgstr "Exportar"
+
+msgid "workspace.video.export.kind-sound"
+msgstr "Solo sonido (M4A)"
+
+msgid "workspace.video.export.kind-video"
+msgstr "Vídeo (MP4)"
+
+msgid "workspace.video.export.nothing"
+msgstr "No hay nada que exportar en este tramo."
+
+msgid "workspace.video.export.progress"
+msgstr "%s hecho, quedan unos %s"
+
+msgid "workspace.video.export.quality"
+msgstr "Calidad"
+
+msgid "workspace.video.export.quality-high"
+msgstr "Alta, para volver a editar"
+
+msgid "workspace.video.export.quality-low"
+msgstr "Baja, para una revisión rápida"
+
+msgid "workspace.video.export.quality-medium"
+msgstr "Media, para compartir"
+
+msgid "workspace.video.export.rate"
+msgstr "%s fps"
+
+msgid "workspace.video.export.rate-label"
+msgstr "Fotogramas"
+
+msgid "workspace.video.export.rate-own"
+msgstr "%s fps (los del vídeo)"
+
+msgid "workspace.video.export.rendering"
+msgstr "Progreso de la exportación"
+
+msgid "workspace.video.export.server-note"
+msgstr "El servidor lo está renderizando. El archivo irá a la biblioteca de medios cuando termine."
+
+msgid "workspace.video.export.size"
+msgstr "Tamaño"
+
+msgid "workspace.video.export.size-own"
+msgstr "%s (el del vídeo)"
+
+msgid "workspace.video.export.start"
+msgstr "Exportar"
+
+msgid "workspace.video.export.starting"
+msgstr "Empezando…"
+
+msgid "workspace.video.export.stop"
+msgstr "Detener exportación"
+
+msgid "workspace.video.export.stretch"
+msgstr "Parte"
+
+msgid "workspace.video.export.stretch-all"
+msgstr "Todo el vídeo"
+
+msgid "workspace.video.export.stretch-clip"
+msgstr "El tramo del clip seleccionado"
+
+msgid "workspace.video.export.stretch-playhead"
+msgstr "Desde el cabezal hasta el final"
+
+msgid "workspace.video.export.summary"
+msgstr "%s de duración, unos %s."
+
+msgid "workspace.video.export.title"
+msgstr "Exportar vídeo"
+
+msgid "workspace.video.export.waiting"
+msgstr "Esperando a que se descarguen %s archivos de vídeo para exportar."
+
+msgid "workspace.video.export.where"
+msgstr "Renderizar"
+
+msgid "workspace.video.export.where-browser"
+msgstr "En este navegador"
+
+msgid "workspace.video.export.where-server"
+msgstr "En el servidor"
+
+msgid "workspace.video.filter.cool"
+msgstr "Frío"
+
+msgid "workspace.video.filter.dream"
+msgstr "Sueño"
+
+msgid "workspace.video.filter.fade"
+msgstr "Desvaído"
+
+msgid "workspace.video.filter.mono"
+msgstr "Monocromo"
+
+msgid "workspace.video.filter.noir"
+msgstr "Noir"
+
+msgid "workspace.video.filter.sepia"
+msgstr "Sepia"
+
+msgid "workspace.video.filter.vivid"
+msgstr "Vívido"
+
+msgid "workspace.video.filter.warm"
+msgstr "Cálido"
+
+msgid "workspace.video.fit"
+msgstr "Ajustar a la vista"
+
+msgid "workspace.video.format"
+msgstr "Formato"
+
+msgid "workspace.video.format-custom"
+msgstr "Personalizado"
+
+msgid "workspace.video.frame-back"
+msgstr "Un fotograma atrás"
+
+msgid "workspace.video.frame-forward"
+msgstr "Un fotograma adelante"
+
+msgid "workspace.video.fullscreen"
+msgstr "Pantalla completa"
+
+msgid "workspace.video.go-end"
+msgstr "Ir al final"
+
+msgid "workspace.video.go-start"
+msgstr "Ir al inicio"
+
+msgid "workspace.video.inspector.add-effect"
+msgstr "Añadir efecto"
+
+msgid "workspace.video.inspector.adjustment-hint"
+msgstr "Una capa de ajuste aplica su filtro, sus efectos y su color a todas las pistas de debajo. Configúralos en la pestaña Efectos"
+
+msgid "workspace.video.inspector.align-center"
+msgstr "Centrar"
+
+msgid "workspace.video.inspector.align-left"
+msgstr "Alinear a la izquierda"
+
+msgid "workspace.video.inspector.align-right"
+msgstr "Alinear a la derecha"
+
+msgid "workspace.video.inspector.background"
+msgstr "Fondo"
+
+msgid "workspace.video.inspector.background-color"
+msgstr "Color de fondo"
+
+msgid "workspace.video.inspector.clean-failed"
+msgstr "No se ha podido limpiar la voz."
+
+msgid "workspace.video.inspector.clean-unavailable"
+msgstr "La limpieza de voz no está disponible en este servidor."
+
+msgid "workspace.video.inspector.clean-voice"
+msgstr "Limpiar la voz"
+
+msgid "workspace.video.inspector.cleaning"
+msgstr "Limpiando…"
+
+msgid "workspace.video.inspector.color"
+msgstr "Color"
+
+msgid "workspace.video.inspector.compressor"
+msgstr "Compresor"
+
+msgid "workspace.video.inspector.crop"
+msgstr "Recorte"
+
+msgid "workspace.video.inspector.crop-bottom"
+msgstr "Recorte inferior (%)"
+
+msgid "workspace.video.inspector.crop-left"
+msgstr "Recorte izquierdo (%)"
+
+msgid "workspace.video.inspector.crop-right"
+msgstr "Recorte derecho (%)"
+
+msgid "workspace.video.inspector.crop-top"
+msgstr "Recorte superior (%)"
+
+msgid "workspace.video.inspector.crossfade"
+msgstr "Desde el clip anterior"
+
+msgid "workspace.video.inspector.drop-shadow"
+msgstr "Sombra"
+
+msgid "workspace.video.inspector.effect-amount"
+msgstr "Cantidad"
+
+msgid "workspace.video.inspector.effect-stack"
+msgstr "Efectos"
+
+msgid "workspace.video.inspector.effects"
+msgstr "Efectos"
+
+msgid "workspace.video.inspector.eq-high"
+msgstr "Agudos (dB)"
+
+msgid "workspace.video.inspector.eq-low"
+msgstr "Graves (dB)"
+
+msgid "workspace.video.inspector.eq-mid"
+msgstr "Medios (dB)"
+
+msgid "workspace.video.inspector.fade-in"
+msgstr "Fundido de entrada (segundos)"
+
+msgid "workspace.video.inspector.fade-out"
+msgstr "Fundido de salida (segundos)"
+
+msgid "workspace.video.inspector.fades"
+msgstr "Fundidos"
+
+msgid "workspace.video.inspector.feather"
+msgstr "Borde suave (%)"
+
+msgid "workspace.video.inspector.filter"
+msgstr "Filtro"
+
+msgid "workspace.video.inspector.font"
+msgstr "Fuente"
+
+msgid "workspace.video.inspector.format"
+msgstr "Formato"
+
+msgid "workspace.video.inspector.freeze-hint"
+msgstr "Una imagen fija de un fotograma. Recórtala para mantenerla más o menos tiempo."
+
+msgid "workspace.video.inspector.gate"
+msgstr "Puerta de ruido"
+
+msgid "workspace.video.inspector.hint"
+msgstr "Selecciona un clip en la línea de tiempo para editar sus valores."
+
+msgid "workspace.video.inspector.image"
+msgstr "Imagen"
+
+msgid "workspace.video.inspector.invert-mask"
+msgstr "Mostrar fuera de la máscara"
+
+msgid "workspace.video.inspector.italic"
+msgstr "Cursiva"
+
+msgid "workspace.video.inspector.keep-pitch"
+msgstr "Mantener el tono"
+
+msgid "workspace.video.inspector.length"
+msgstr "Dura %s s"
+
+msgid "workspace.video.inspector.letter-spacing"
+msgstr "Espaciado entre letras"
+
+msgid "workspace.video.inspector.line-height"
+msgstr "Interlineado"
+
+msgid "workspace.video.inspector.lut"
+msgstr "LUT"
+
+msgid "workspace.video.inspector.mask"
+msgstr "Máscara"
+
+msgid "workspace.video.inspector.mask-ellipse"
+msgstr "Elipse"
+
+msgid "workspace.video.inspector.mask-height"
+msgstr "Alto de la máscara (%)"
+
+msgid "workspace.video.inspector.mask-linear"
+msgstr "Línea"
+
+msgid "workspace.video.inspector.mask-mirror"
+msgstr "Banda"
+
+msgid "workspace.video.inspector.mask-none"
+msgstr "Sin máscara"
+
+msgid "workspace.video.inspector.mask-rect"
+msgstr "Rectángulo"
+
+msgid "workspace.video.inspector.mask-rotation"
+msgstr "Rotación de la máscara"
+
+msgid "workspace.video.inspector.mask-shape"
+msgstr "Forma de la máscara"
+
+msgid "workspace.video.inspector.mask-width"
+msgstr "Ancho de la máscara (%)"
+
+msgid "workspace.video.inspector.mask-x"
+msgstr "X de la máscara (%)"
+
+msgid "workspace.video.inspector.mask-y"
+msgstr "Y de la máscara (%)"
+
+msgid "workspace.video.inspector.move-down"
+msgstr "Bajar %s"
+
+msgid "workspace.video.inspector.move-up"
+msgstr "Subir %s"
+
+msgid "workspace.video.inspector.no-effects"
+msgstr "Aún no hay efectos."
+
+msgid "workspace.video.inspector.opacity"
+msgstr "Opacidad"
+
+msgid "workspace.video.inspector.pan"
+msgstr "Panorama, de izquierda a derecha"
+
+msgid "workspace.video.inspector.pitch"
+msgstr "Tono (semitonos)"
+
+msgid "workspace.video.inspector.properties"
+msgstr "Propiedades"
+
+msgid "workspace.video.inspector.ramp"
+msgstr "Rampa de velocidad"
+
+msgid "workspace.video.inspector.ramp-fast-middle"
+msgstr "Rápido en el centro"
+
+msgid "workspace.video.inspector.ramp-none"
+msgstr "Sin rampa"
+
+msgid "workspace.video.inspector.ramp-own"
+msgstr "Rampa propia"
+
+msgid "workspace.video.inspector.ramp-slow-down"
+msgstr "Frenar"
+
+msgid "workspace.video.inspector.ramp-slow-middle"
+msgstr "Lento en el centro"
+
+msgid "workspace.video.inspector.ramp-speed-up"
+msgstr "Acelerar"
+
+msgid "workspace.video.inspector.rate"
+msgstr "Fotogramas por segundo"
+
+msgid "workspace.video.inspector.remove-effect"
+msgstr "Quitar %s"
+
+msgid "workspace.video.inspector.reverse"
+msgstr "Reproducir al revés"
+
+msgid "workspace.video.inspector.rotation"
+msgstr "Rotación"
+
+msgid "workspace.video.inspector.scale"
+msgstr "Escala"
+
+msgid "workspace.video.inspector.sharpen"
+msgstr "Dar más nitidez"
+
+msgid "workspace.video.inspector.sharpen-failed"
+msgstr "No se pudo dar nitidez a la imagen."
+
+msgid "workspace.video.inspector.sharpen-hint"
+msgstr "Duplica el tamaño de la imagen para que siga nítida al ampliarla. Las imágenes de más de 768 píxeles se reducen antes."
+
+msgid "workspace.video.inspector.sharpen-unavailable"
+msgstr "Dar nitidez a imágenes no está disponible en este servidor."
+
+msgid "workspace.video.inspector.sharpening"
+msgstr "Dando nitidez…"
+
+msgid "workspace.video.inspector.size"
+msgstr "Tamaño de fuente"
+
+msgid "workspace.video.inspector.sound"
+msgstr "Sonido"
+
+msgid "workspace.video.inspector.speed"
+msgstr "Velocidad"
+
+msgid "workspace.video.inspector.steady"
+msgstr "Estabilizar"
+
+msgid "workspace.video.inspector.steady-cannot"
+msgstr "Quita las claves de posición y escala, y cualquier rampa de velocidad o inversión, para estabilizar este clip."
+
+msgid "workspace.video.inspector.steady-clip"
+msgstr "Quitar el temblor"
+
+msgid "workspace.video.inspector.steady-failed"
+msgstr "No se pudo estabilizar el clip."
+
+msgid "workspace.video.inspector.steady-hint"
+msgstr "Añade claves a la posición para que la imagen se quede quieta, y la amplía un poco para ocultar los bordes. No corrige el giro."
+
+msgid "workspace.video.inspector.steady-not-open"
+msgstr "El vídeo del clip aún no está abierto."
+
+msgid "workspace.video.inspector.steadying"
+msgstr "Leyendo el movimiento… %s"
+
+msgid "workspace.video.inspector.sticker"
+msgstr "Pegatina"
+
+msgid "workspace.video.inspector.strength"
+msgstr "Intensidad"
+
+msgid "workspace.video.inspector.text"
+msgstr "Texto"
+
+msgid "workspace.video.inspector.text-background"
+msgstr "Fondo del texto"
+
+msgid "workspace.video.inspector.text-motion"
+msgstr "Animación del texto"
+
+msgid "workspace.video.inspector.text-motion-side"
+msgstr "Animación del texto %s"
+
+msgid "workspace.video.inspector.timing"
+msgstr "Empieza en %s s, dura %s s"
+
+msgid "workspace.video.inspector.title-clip"
+msgstr "Título"
+
+msgid "workspace.video.inspector.transform"
+msgstr "Posición y aspecto"
+
+msgid "workspace.video.inspector.transition-cut"
+msgstr "Corte"
+
+msgid "workspace.video.inspector.transition-in"
+msgstr "Inicio"
+
+msgid "workspace.video.inspector.transition-length"
+msgstr "Duración en segundos"
+
+msgid "workspace.video.inspector.transition-out"
+msgstr "Final"
+
+msgid "workspace.video.inspector.transitions"
+msgstr "Transiciones"
+
+msgid "workspace.video.inspector.video"
+msgstr "Vídeo"
+
+msgid "workspace.video.inspector.voice"
+msgstr "Efecto de voz"
+
+msgid "workspace.video.inspector.voice-echo"
+msgstr "Eco"
+
+msgid "workspace.video.inspector.voice-hall"
+msgstr "Sala"
+
+msgid "workspace.video.inspector.voice-megaphone"
+msgstr "Megáfono"
+
+msgid "workspace.video.inspector.voice-none"
+msgstr "Sin efecto de voz"
+
+msgid "workspace.video.inspector.voice-radio"
+msgstr "Radio"
+
+msgid "workspace.video.inspector.voice-robot"
+msgstr "Robot"
+
+msgid "workspace.video.inspector.voice-underwater"
+msgstr "Bajo el agua"
+
+msgid "workspace.video.inspector.volume"
+msgstr "Volumen"
+
+msgid "workspace.video.inspector.weight"
+msgstr "Grosor de fuente"
+
+msgid "workspace.video.inspector.x"
+msgstr "Desplazamiento horizontal"
+
+msgid "workspace.video.inspector.y"
+msgstr "Desplazamiento vertical"
+
+msgid "workspace.video.keyframes"
+msgstr "Fotogramas clave"
+
+msgid "workspace.video.keyframes.add"
+msgstr "Añadir un fotograma clave en el cabezal"
+
+msgid "workspace.video.keyframes.add-of"
+msgstr "Añadir un fotograma clave a %s"
+
+msgid "workspace.video.keyframes.copy"
+msgstr "Copiar claves"
+
+msgid "workspace.video.keyframes.count"
+msgstr "%s fotogramas clave"
+
+msgid "workspace.video.keyframes.curve"
+msgstr "Curva: arrastra los dos tiradores"
+
+msgid "workspace.video.keyframes.ease"
+msgstr "Curva hasta el siguiente fotograma clave"
+
+msgid "workspace.video.keyframes.ease-custom"
+msgstr "Curva personalizada"
+
+msgid "workspace.video.keyframes.ease-ease"
+msgstr "Suave"
+
+msgid "workspace.video.keyframes.ease-hold"
+msgstr "Mantener"
+
+msgid "workspace.video.keyframes.ease-in"
+msgstr "Entrada suave"
+
+msgid "workspace.video.keyframes.ease-in-out"
+msgstr "Entrada y salida suaves"
+
+msgid "workspace.video.keyframes.ease-linear"
+msgstr "Lineal"
+
+msgid "workspace.video.keyframes.ease-out"
+msgstr "Salida suave"
+
+msgid "workspace.video.keyframes.go-to"
+msgstr "Ir a este fotograma clave"
+
+msgid "workspace.video.keyframes.hint"
+msgstr "Pulsa el rombo junto a un valor para animarlo desde el cabezal. Mueve el cabezal y cambia el valor para añadir otro fotograma clave."
+
+msgid "workspace.video.keyframes.next"
+msgstr "Fotograma clave siguiente"
+
+msgid "workspace.video.keyframes.paste"
+msgstr "Pegar claves"
+
+msgid "workspace.video.keyframes.previous"
+msgstr "Fotograma clave anterior"
+
+msgid "workspace.video.keyframes.remove"
+msgstr "Quitar el fotograma clave del cabezal"
+
+msgid "workspace.video.keyframes.remove-of"
+msgstr "Quitar el fotograma clave de %s"
+
+msgid "workspace.video.looks.add-adjustment"
+msgstr "Capa de ajuste"
+
+msgid "workspace.video.looks.add-effect"
+msgstr "Añadir %s al clip"
+
+msgid "workspace.video.looks.add-in"
+msgstr "Añadir %s al inicio del clip"
+
+msgid "workspace.video.looks.add-out"
+msgstr "Añadir %s al final del clip"
+
+msgid "workspace.video.looks.add-sticker"
+msgstr "Añadir pegatina %s"
+
+msgid "workspace.video.looks.adjustment"
+msgstr "Ajuste"
+
+msgid "workspace.video.looks.crossfade"
+msgstr "Fundido cruzado"
+
+msgid "workspace.video.looks.effects"
+msgstr "Efectos"
+
+msgid "workspace.video.looks.effects-hint"
+msgstr "Haz clic para añadir a %s, o suelta sobre cualquier clip."
+
+msgid "workspace.video.looks.filters"
+msgstr "Filtros"
+
+msgid "workspace.video.looks.filters-hint"
+msgstr "Haz clic para dar color a %s, o suelta sobre cualquier clip."
+
+msgid "workspace.video.looks.has-effects"
+msgstr "Tiene efectos o un filtro"
+
+msgid "workspace.video.looks.in"
+msgstr "Inicio"
+
+msgid "workspace.video.looks.lut-bad"
+msgstr "%s no es una LUT 3D que este editor pueda leer"
+
+msgid "workspace.video.looks.lut-import"
+msgstr "Importar una LUT .cube"
+
+msgid "workspace.video.looks.no-picture"
+msgstr "Los clips de audio no tienen imagen que cambiar."
+
+msgid "workspace.video.looks.none"
+msgstr "Ninguno"
+
+msgid "workspace.video.looks.out"
+msgstr "Final"
+
+msgid "workspace.video.looks.own-templates"
+msgstr "Tus plantillas"
+
+msgid "workspace.video.looks.pick-clip"
+msgstr "Selecciona un clip en la línea de tiempo, o suelta uno de estos sobre un clip."
+
+msgid "workspace.video.looks.pick-clip-inspector"
+msgstr "Selecciona un clip para cambiar sus transiciones, efectos y filtro."
+
+msgid "workspace.video.looks.remove-template"
+msgstr "Borrar la plantilla %s"
+
+msgid "workspace.video.looks.save-template"
+msgstr "Guardar como plantilla"
+
+msgid "workspace.video.looks.save-template-hint"
+msgstr "Primero selecciona un título, una pegatina, un clip de ajuste o un clip de vídeo"
+
+msgid "workspace.video.looks.fill-slots"
+msgstr "Elige el medio de cada hueco"
+
+msgid "workspace.video.looks.place-template"
+msgstr "Añadir"
+
+msgid "workspace.video.looks.slot-image"
+msgstr "Imagen %s"
+
+msgid "workspace.video.looks.slot-no-image"
+msgstr "No hay imágenes en Medios, así que se omite"
+
+msgid "workspace.video.looks.slot-no-video"
+msgstr "No hay vídeos en Medios, así que se omite"
+
+msgid "workspace.video.looks.slot-video"
+msgstr "Vídeo %s"
+
+msgid "workspace.video.looks.stickers"
+msgstr "Pegatinas"
+
+msgid "workspace.video.looks.stickers-hint"
+msgstr "Haz clic en una pegatina para añadirla en el cursor de reproducción."
+
+msgid "workspace.video.looks.template-clips"
+msgstr "%s clips"
+
+msgid "workspace.video.looks.template-name"
+msgstr "Nombre de la plantilla"
+
+msgid "workspace.video.looks.templates"
+msgstr "Plantillas"
+
+msgid "workspace.video.looks.templates-hint"
+msgstr "Haz clic para añadir en el cursor de reproducción. Puedes editar cada título."
+
+msgid "workspace.video.looks.transitions"
+msgstr "Transiciones"
+
+msgid "workspace.video.looks.transitions-hint"
+msgstr "Añade al inicio o al final de %s, o suelta sobre cualquier clip."
+
+msgid "workspace.video.lut.bleach"
+msgstr "Blanqueo omitido"
+
+msgid "workspace.video.lut.cross"
+msgstr "Proceso cruzado"
+
+msgid "workspace.video.lut.faded-film"
+msgstr "Película desvaída"
+
+msgid "workspace.video.lut.teal-orange"
+msgstr "Turquesa y naranja"
+
+msgid "workspace.video.motion.pop"
+msgstr "Saltar"
+
+msgid "workspace.video.motion.rise"
+msgstr "Subir"
+
+msgid "workspace.video.motion.spread"
+msgstr "Juntar"
+
+msgid "workspace.video.motion.typewriter"
+msgstr "Máquina de escribir"
+
+msgid "workspace.video.motion.words"
+msgstr "Palabra a palabra"
+
+msgid "workspace.video.overlay.brush"
+msgstr "Trazos del pincel"
+
+msgid "workspace.video.overlay.mask"
+msgstr "Máscara"
+
+msgid "workspace.video.overlay.mask-move"
+msgstr "Mover la máscara"
+
+msgid "workspace.video.overlay.mask-size"
+msgstr "Cambiar el tamaño de la máscara"
+
+msgid "workspace.video.overlay.rotate"
+msgstr "Rotar"
+
+msgid "workspace.video.panel"
+msgstr "Recursos del vídeo"
+
+msgid "workspace.video.pause"
+msgstr "Pausa"
+
+msgid "workspace.video.play"
+msgstr "Reproducir"
+
+msgid "workspace.video.preview"
+msgstr "Vista previa del vídeo"
+
+msgid "workspace.video.preview-meta"
+msgstr "%s × %s · %s fps"
+
+msgid "workspace.video.quality"
+msgstr "Calidad de la vista previa"
+
+msgid "workspace.video.quality.full"
+msgstr "Completa"
+
+msgid "workspace.video.quality.half"
+msgstr "Media"
+
+msgid "workspace.video.quality.quarter"
+msgstr "Un cuarto"
+
+msgid "workspace.video.shortcuts.add-title"
+msgstr "Añadir título"
+
+msgid "workspace.video.shortcuts.delete"
+msgstr "Eliminar clip"
+
+msgid "workspace.video.shortcuts.freeze-frame"
+msgstr "Congelar fotograma"
+
+msgid "workspace.video.shortcuts.play"
+msgstr "Reproducir o pausar"
+
+msgid "workspace.video.shortcuts.ripple-delete"
+msgstr "Eliminar clip y cerrar el hueco"
+
+msgid "workspace.video.shortcuts.split"
+msgstr "Dividir en el cabezal"
+
+msgid "workspace.video.snapping"
+msgstr "Ajuste magnético"
+
+msgid "workspace.video.sounds.add"
+msgstr "Añadir %s en el cabezal"
+
+msgid "workspace.video.sounds.chime"
+msgstr "Campanilla"
+
+msgid "workspace.video.sounds.click"
+msgstr "Clic"
+
+msgid "workspace.video.sounds.ding"
+msgstr "Ding"
+
+msgid "workspace.video.sounds.drift"
+msgstr "Deriva"
+
+msgid "workspace.video.sounds.drive"
+msgstr "Impulso"
+
+msgid "workspace.video.sounds.effects"
+msgstr "Efectos"
+
+msgid "workspace.video.sounds.failed"
+msgstr "No se pudo añadir %s"
+
+msgid "workspace.video.sounds.impact"
+msgstr "Impacto"
+
+msgid "workspace.video.sounds.licence"
+msgstr "Ostrae crea estos sonidos. Úsalos en lo que quieras, gratis."
+
+msgid "workspace.video.sounds.music"
+msgstr "Música"
+
+msgid "workspace.video.sounds.none"
+msgstr "Ningún sonido coincide."
+
+msgid "workspace.video.sounds.play"
+msgstr "Reproducir %s"
+
+msgid "workspace.video.sounds.pop"
+msgstr "Pop"
+
+msgid "workspace.video.sounds.pulse"
+msgstr "Pulso"
+
+msgid "workspace.video.sounds.riser"
+msgstr "Subida"
+
+msgid "workspace.video.sounds.search"
+msgstr "Buscar sonidos"
+
+msgid "workspace.video.sounds.stop"
+msgstr "Detener %s"
+
+msgid "workspace.video.sounds.title"
+msgstr "Biblioteca de sonidos"
+
+msgid "workspace.video.sounds.warm-pad"
+msgstr "Fondo cálido"
+
+msgid "workspace.video.sounds.whoosh"
+msgstr "Silbido"
+
+msgid "workspace.video.speech.failed"
+msgstr "No se ha podido crear la voz."
+
+msgid "workspace.video.speech.make"
+msgstr "Hablar"
+
+msgid "workspace.video.speech.placeholder"
+msgstr "Escribe lo que debe decir la voz"
+
+msgid "workspace.video.speech.title"
+msgstr "Voz a partir de texto"
+
+msgid "workspace.video.speech.unavailable"
+msgstr "La voz no está disponible en este servidor."
+
+msgid "workspace.video.speech.voice"
+msgstr "Voz"
+
+msgid "workspace.video.speech.voice-bella"
+msgstr "Bella (EE. UU.)"
+
+msgid "workspace.video.speech.voice-emma"
+msgstr "Emma (R. U.)"
+
+msgid "workspace.video.speech.voice-fenrir"
+msgstr "Fenrir (EE. UU.)"
+
+msgid "workspace.video.speech.voice-george"
+msgstr "George (R. U.)"
+
+msgid "workspace.video.speech.voice-heart"
+msgstr "Heart (EE. UU.)"
+
+msgid "workspace.video.speech.voice-michael"
+msgstr "Michael (EE. UU.)"
+
+msgid "workspace.video.speech.working"
+msgstr "Hablando…"
+
+msgid "workspace.video.sticker.arrow"
+msgstr "Flecha"
+
+msgid "workspace.video.sticker.bar"
+msgstr "Barra"
+
+msgid "workspace.video.sticker.bubble"
+msgstr "Bocadillo"
+
+msgid "workspace.video.sticker.burst"
+msgstr "Estallido"
+
+msgid "workspace.video.sticker.check"
+msgstr "Visto"
+
+msgid "workspace.video.sticker.cross"
+msgstr "Cruz"
+
+msgid "workspace.video.sticker.heart"
+msgstr "Corazón"
+
+msgid "workspace.video.sticker.ring"
+msgstr "Anillo"
+
+msgid "workspace.video.sticker.sparkle"
+msgstr "Destello"
+
+msgid "workspace.video.sticker.star"
+msgstr "Estrella"
+
+msgid "workspace.video.sticker.tag"
+msgstr "Etiqueta"
+
+msgid "workspace.video.sticker.underline"
+msgstr "Subrayado"
+
+msgid "workspace.video.template.countdown"
+msgstr "Cuenta atrás"
+
+msgid "workspace.video.template.intro"
+msgstr "Título de entrada"
+
+msgid "workspace.video.template.lower-third"
+msgstr "Rótulo inferior"
+
+msgid "workspace.video.template.lower-third-bar"
+msgstr "Rótulo, barra"
+
+msgid "workspace.video.template.lower-third-line"
+msgstr "Rótulo, línea"
+
+msgid "workspace.video.template.lower-third-tag"
+msgstr "Rótulo, etiqueta"
+
+msgid "workspace.video.template.outro"
+msgstr "Cierre"
+
+msgid "workspace.video.template.quote"
+msgstr "Cita"
+
+msgid "workspace.video.text.caption"
+msgstr "Subtítulo de pie"
+
+msgid "workspace.video.text.headline"
+msgstr "Titular"
+
+msgid "workspace.video.text.lower-third"
+msgstr "Rótulo inferior"
+
+msgid "workspace.video.text.subtitle"
+msgstr "Subtítulo"
+
+msgid "workspace.video.text.tab"
+msgstr "Texto"
+
+msgid "workspace.video.text.title"
+msgstr "Título"
+
+msgid "workspace.video.timecode"
+msgstr "Tiempo actual"
+
+msgid "workspace.video.timeline"
+msgstr "Línea de tiempo"
+
+msgid "workspace.video.timeline.cut-length"
+msgstr "Arrastra para cambiar la duración de la transición"
+
+msgid "workspace.video.timeline.cut-transition"
+msgstr "%s en el corte"
+
+msgid "workspace.video.timelines"
+msgstr "Vídeos de este archivo"
+
+msgid "workspace.video.tool.hand"
+msgstr "Herramienta mano"
+
+msgid "workspace.video.tool.select"
+msgstr "Herramienta de selección"
+
+msgid "workspace.video.track.add"
+msgstr "Añadir pista"
+
+msgid "workspace.video.track.add-audio"
+msgstr "Pista de audio"
+
+msgid "workspace.video.track.add-text"
+msgstr "Pista de texto"
+
+msgid "workspace.video.track.add-video"
+msgstr "Pista de vídeo"
+
+msgid "workspace.video.track.audio"
+msgstr "Audio"
+
+msgid "workspace.video.track.audio-1"
+msgstr "Audio 1"
+
+msgid "workspace.video.track.hide"
+msgstr "Ocultar %s"
+
+msgid "workspace.video.track.lock"
+msgstr "Bloquear %s"
+
+msgid "workspace.video.track.mute"
+msgstr "Silenciar %s"
+
+msgid "workspace.video.track.remove"
+msgstr "Eliminar %s"
+
+msgid "workspace.video.track.show"
+msgstr "Mostrar %s"
+
+msgid "workspace.video.track.text"
+msgstr "Texto"
+
+msgid "workspace.video.track.unlock"
+msgstr "Desbloquear %s"
+
+msgid "workspace.video.track.unmute"
+msgstr "Activar sonido de %s"
+
+msgid "workspace.video.track.video"
+msgstr "Vídeo"
+
+msgid "workspace.video.transition.dip-black"
+msgstr "Fundido a negro"
+
+msgid "workspace.video.transition.dip-white"
+msgstr "Fundido a blanco"
+
+msgid "workspace.video.transition.dissolve"
+msgstr "Fundido cruzado"
+
+msgid "workspace.video.transition.slide"
+msgstr "Deslizar"
+
+msgid "workspace.video.transition.wipe"
+msgstr "Barrido"
+
+msgid "workspace.video.transition.zoom"
+msgstr "Zoom"
+
+msgid "workspace.video.zoom-in"
+msgstr "Acercar"
+
+msgid "workspace.video.zoom-out"
+msgstr "Alejar"

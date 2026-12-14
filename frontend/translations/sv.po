@@ -51,7 +51,7 @@ msgstr "Logga in här."
 
 #: src/app/main/ui/auth/login.cljs:298
 msgid "auth.login-tagline"
-msgstr "Penpot är det fria open-source designverktyget för design and kod samarbete"
+msgstr ""
 
 #: src/app/main/ui/auth/login.cljs:255
 msgid "auth.login-with-github-submit"
@@ -180,7 +180,7 @@ msgstr "Publicera"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "Alla Penpot-användare"
+msgstr "Alla Ostrae-användare"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"
@@ -257,7 +257,7 @@ msgstr "Teamhantering"
 #: src/app/main/ui/dashboard/projects.cljs:97
 msgid "dasboard.team-hero.text"
 msgstr ""
-"Penpot är avsett för team. Bjud in medlemmar att arbeta tillsammans på "
+"Ostrae är avsett för team. Bjud in medlemmar att arbeta tillsammans på "
 "projekt och filer"
 
 #: src/app/main/ui/dashboard/projects.cljs:95
@@ -314,7 +314,7 @@ msgstr ""
 
 #: src/app/main/ui/dashboard/check_updates.cljs:309
 msgid "dashboard.check-updates.available-title"
-msgstr "EN NY VERSION AV PENPOT FINNS TILLGÄNGLIG"
+msgstr "EN NY VERSION AV OSTRAE FINNS TILLGÄNGLIG"
 
 #: src/app/main/ui/dashboard/check_updates.cljs:341
 msgid "dashboard.check-updates.highlights-title"
@@ -338,7 +338,7 @@ msgstr "Kontrollera nätverks- eller instanskonfigurationen och försök igen."
 
 #: src/app/main/ui/dashboard/check_updates.cljs:226
 msgid "dashboard.check-updates.unable-message"
-msgstr "Denna installation kunde inte nå Penpots tjänst för releaser."
+msgstr "Denna installation kunde inte nå Ostraes tjänst för releaser."
 
 #: src/app/main/ui/dashboard/check_updates.cljs:215
 msgid "dashboard.check-updates.unable-title"
@@ -350,7 +350,7 @@ msgstr "Du kör den senaste stabila versionen:"
 
 #: src/app/main/ui/dashboard/check_updates.cljs:254
 msgid "dashboard.check-updates.uptodate-title"
-msgstr "PENPOT ÄR UPPDATARAD"
+msgstr "OSTRAE ÄR UPPDATARAD"
 
 #: src/app/main/ui/dashboard/check_updates.cljs:371
 msgid "dashboard.check-updates.view-changelog"
@@ -382,7 +382,7 @@ msgstr "Nåla fast denna version"
 
 #: src/app/main/ui/components/context_menu_a11y.cljs:304
 msgid "dashboard.default-team-name"
-msgstr "Ditt Penpot"
+msgstr "Ditt Ostrae"
 
 #: src/app/main/ui/dashboard/deleted.cljs:274
 msgid "dashboard.delete-all-forever-confirmation.description"
@@ -433,7 +433,7 @@ msgstr "%s kommer att raderas"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:329, src/app/main/ui/workspace/main_menu.cljs:738
 msgid "dashboard.download-binary-file"
-msgstr "Ladda ner Penpot-fil (.penpot)"
+msgstr "Ladda ner Ostrae-fil (.ostrae)"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:302, src/app/main/ui/dashboard/project_menu.cljs:94
 msgid "dashboard.duplicate"
@@ -462,10 +462,7 @@ msgstr "Inga filer än."
 #: src/app/main/ui/dashboard/placeholder.cljs:117
 #, markdown
 msgid "dashboard.empty-placeholder-libraries"
-msgstr ""
-"Bibliotek som läggs till i projektet kommer att visas här. Försök att dela "
-"dina filer eller lägg till från våra [Bibliotek & mallar] "
-"(https://penpot.app/libraries-templates)."
+msgstr "Bibliotek som läggs till i projektet kommer att visas här. Försök att dela dina filer."
 
 #: src/app/main/ui/dashboard/placeholder.cljs:113
 msgid "dashboard.empty-placeholder-libraries-subtitle-viewer-role"
@@ -497,7 +494,7 @@ msgstr "Importera en fil"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:52
 msgid "dashboard.empty-project.import-penpot"
-msgstr "Importera en .penpot-fil"
+msgstr "Importera en .ostrae-fil"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:44
 msgid "dashboard.empty-project.start"
@@ -525,7 +522,7 @@ msgstr "Det uppstod ett fel när projekt %s och dess filer skulle återställas.
 
 #: src/app/main/ui/dashboard/file_menu.cljs:279
 msgid "dashboard.export-binary-multi"
-msgstr "Ladda ner % Penpot-filer (.penpot)"
+msgstr "Ladda ner % Ostrae-filer (.ostrae)"
 
 #: src/app/main/ui/workspace/main_menu.cljs:746
 msgid "dashboard.export-frames"
@@ -551,7 +548,7 @@ msgstr ""
 
 #: src/app/main/ui/exports/assets.cljs:175
 msgid "dashboard.export-shapes.how-to-link"
-msgstr "Info hur man ställer in export i Penpot."
+msgstr "Info hur man ställer in export i Ostrae."
 
 #: src/app/main/ui/exports/assets.cljs:170
 msgid "dashboard.export-shapes.no-elements"
@@ -622,7 +619,7 @@ msgstr ""
 msgid "dashboard.fonts.hero-text2"
 msgstr ""
 "Du bör endast ladda upp typsnitt som du äger eller har licens att använda i "
-"Penpot. Läs mer i avsnittet om innehållsrättigheter i [Penpots "
+"Ostrae. Läs mer i avsnittet om innehållsrättigheter i [Ostraes "
 "användarvillkor](%s). Du kanske också vill läsa om [licensiering av "
 "typsnitt](https://www.typography.com/faq)."
 
@@ -651,7 +648,7 @@ msgstr "Senast ändrad %s"
 
 #: src/app/main/ui/dashboard/project_menu.cljs:110
 msgid "dashboard.import"
-msgstr "Importera Penpot-filer"
+msgstr "Importera Ostrae-filer"
 
 #: src/app/main/data/imports.cljs:272, src/app/main/data/imports.cljs:275, src/app/main/ui/dashboard/import.cljs:343
 msgid "dashboard.import.analyze-error"
@@ -1116,11 +1113,11 @@ msgstr "Välj tema"
 
 #: src/app/main/ui/settings/options.cljs:82
 msgid "dashboard.select-ui-theme.dark"
-msgstr "Penpot Mörk (standard)"
+msgstr "Ostrae Mörk (standard)"
 
 #: src/app/main/ui/settings/options.cljs:83
 msgid "dashboard.select-ui-theme.light"
-msgstr "Penpot Ljus"
+msgstr "Ostrae Ljus"
 
 #: src/app/main/ui/settings/options.cljs:84
 msgid "dashboard.select-ui-theme.system"
@@ -1384,7 +1381,7 @@ msgstr "Webhook skapades."
 msgid "dashboard.webhooks.description"
 msgstr ""
 "Webhooks är ett enkelt sätt att låta andra webbplatser och appar bli "
-"meddelade när vissa händelser inträffar i Penpot. Vi skickar en "
+"meddelade när vissa händelser inträffar i Ostrae. Vi skickar en "
 "POST-begäran till var och en av de webbadresser du anger."
 
 #: src/app/main/ui/dashboard/team.cljs:1562
@@ -1494,7 +1491,7 @@ msgstr "Kan inte lägga till bibliotek: detta skulle skapa ett cirkulärt beroen
 #: src/app/main/ui/components/mcp_menu.cljs:34, src/app/main/ui/settings/integrations.cljs:93, src/app/util/clipboard.cljs:274
 msgid "errors.clipboard-api-unavailable"
 msgstr ""
-"Urklipps-API:et är inte tillgängligt. Hosta Penpot via HTTPS för att "
+"Urklipps-API:et är inte tillgängligt. Hosta Ostrae via HTTPS för att "
 "aktivera åtkomst till urklipp"
 
 #: src/app/main/data/workspace/clipboard.cljs:554
@@ -1519,7 +1516,7 @@ msgstr "Kan inte nå servern. Kontrollera din anslutning och försök igen."
 msgid "errors.deprecated"
 msgstr ""
 "Tyvärr! Det här är en gammal fil som använder en föråldrad typ av "
-"Penpot-tillgångar och du kan inte öppna den."
+"Ostrae-tillgångar och du kan inte öppna den."
 
 #: src/app/main/errors.cljs:1016
 msgid "errors.deprecated.contact.after"
@@ -1527,7 +1524,7 @@ msgstr "så att vi kan hjälpa dig."
 
 #: src/app/main/errors.cljs:1014
 msgid "errors.deprecated.contact.before"
-msgstr "Även om Penpot inte längre stödjer denna typ av tillgångar, kan du"
+msgstr "Även om Ostrae inte längre stödjer denna typ av tillgångar, kan du"
 
 #: src/app/main/errors.cljs:1015
 msgid "errors.deprecated.contact.text"
@@ -1571,7 +1568,7 @@ msgstr ""
 msgid "errors.feature-mismatch"
 msgstr ""
 "Det verkar som om du öppnar en fil som har funktionen ”%s” aktiverad, men "
-"den aktuella Penpot-versionen stöder den inte eller har den inaktiverad."
+"den aktuella Ostrae-versionen stöder den inte eller har den inaktiverad."
 
 #: src/app/main/errors.cljs:994, src/app/main/errors.cljs:1008
 msgid "errors.feature-not-supported"
@@ -2033,7 +2030,7 @@ msgstr ""
 
 #: src/app/main/ui/settings/feedback.cljs:152
 msgid "feedback.discourse-title"
-msgstr "Penpot community"
+msgstr "Ostrae community"
 
 #: src/app/main/ui/settings/feedback.cljs:146
 msgid "feedback.other-ways-contact"
@@ -2043,7 +2040,7 @@ msgstr "Andra sätt att kontakta oss"
 msgid "feedback.penpot.link"
 msgstr ""
 "Om feedbacken är relaterad till en fil eller ett projekt, lägg till "
-"Penpot-länken här:"
+"Ostrae-länken här:"
 
 #: src/app/main/ui/settings/feedback.cljs:106
 msgid "feedback.subject"
@@ -2260,7 +2257,7 @@ msgstr "Välj färgrymd"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:235
 msgid "inspect.empty.help"
-msgstr "Om du vill veta mer om designinspektion kan du besöka Penpots hjälpcenter"
+msgstr "Om du vill veta mer om designinspektion kan du besöka Ostraes hjälpcenter"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:239
 msgid "inspect.empty.more"
@@ -2389,7 +2386,7 @@ msgid "integrations.access-tokens.personal.description"
 msgstr ""
 "Personliga åtkomsttokens fungerar som ett alternativ till vårt system för "
 "inloggning/lösenordsautentisering och kan användas för att ge en "
-"applikation åtkomst till det interna Penpot API:et"
+"applikation åtkomst till det interna Ostrae API:et"
 
 #: src/app/main/ui/settings/integrations.cljs:68
 msgid "integrations.copy-to-clipboard"
@@ -2458,8 +2455,8 @@ msgstr "MCP-nyckel genererad"
 #: src/app/main/ui/settings/integrations.cljs:193
 msgid "integrations.info.mcp-server"
 msgstr ""
-"Penpots MCP-server gör det möjligt för MCP-klienter att interagera direkt "
-"med Penpot-designfiler."
+"Ostraes MCP-server gör det möjligt för MCP-klienter att interagera direkt "
+"med Ostrae-designfiler."
 
 #: src/app/main/ui/settings/integrations.cljs:119
 msgid "integrations.mcp-key.will-expire"
@@ -2472,8 +2469,8 @@ msgstr "MCP-nyckeln har inget utgångsdatum"
 #: src/app/main/ui/settings/integrations.cljs:494
 msgid "integrations.mcp-server.description"
 msgstr ""
-"Penpots MCP-server gör det möjligt för MCP-klienter att interagera direkt "
-"med Penpot-designfiler."
+"Ostraes MCP-server gör det möjligt för MCP-klienter att interagera direkt "
+"med Ostrae-designfiler."
 
 #: src/app/main/ui/settings/integrations.cljs:577
 msgid "integrations.mcp-server.mcp-keys.help"
@@ -2483,7 +2480,7 @@ msgstr "Så här konfigurerar du MCP-klienter"
 msgid "integrations.mcp-server.mcp-keys.info"
 msgstr ""
 "Detta är server-URL:en du behöver för att konfigurera din MCP-klient för "
-"att ansluta den till Penpot MCP-servern."
+"att ansluta den till Kin MCP-servern."
 
 #: src/app/main/ui/settings/integrations.cljs:544
 msgid "integrations.mcp-server.mcp-keys.regenerate"
@@ -2603,7 +2600,7 @@ msgstr "Genvägar"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:731
 msgid "labels.about-penpot"
-msgstr "Om Penpot"
+msgstr "Om Ostrae"
 
 #: src/app/main/data/common.cljs:92, src/app/main/data/team.cljs:193, src/app/main/data/team.cljs:650, src/app/main/ui/dashboard/import.cljs:776, src/app/main/ui/dashboard/import.cljs:782
 msgid "labels.accept"
@@ -2733,7 +2730,7 @@ msgstr "Fortsätt"
 
 #: src/app/main/ui/auth/login_modal.cljs:89
 msgid "labels.continue-with-penpot"
-msgstr "Du kan fortsätta med ett Penpot-konto"
+msgstr "Du kan fortsätta med ett Ostrae-konto"
 
 #: src/app/main/ui/components/copy_button.cljs:41
 msgid "labels.copy"
@@ -2749,7 +2746,7 @@ msgstr "Kopiera länk"
 
 #: src/app/main/ui/static.cljs:72, src/app/main/ui/static.cljs:357, src/app/main/ui/static.cljs:378
 msgid "labels.copyright-period"
-msgstr "Kaleidos © 2019-nutid"
+msgstr "Ostrae © 2026-nutid"
 
 #: src/app/main/ui/workspace/sidebar/assets/groups.cljs:187, src/app/main/ui/workspace/sidebar/options/menus/component.cljs:206
 msgid "labels.create"
@@ -3039,7 +3036,7 @@ msgstr "Kolla in vår"
 
 #: src/app/main/ui/static.cljs:365
 msgid "labels.nitrate-not-configured.main-message"
-msgstr "Penpot kan inte starta än."
+msgstr "Ostrae kan inte starta än."
 
 #: src/app/main/ui/static.cljs:375
 msgid "labels.nitrate-not-configured.technical-guide"
@@ -3048,7 +3045,7 @@ msgstr "teknisk guide"
 #: src/app/main/ui/static.cljs:355
 msgid "labels.nitrate-unavailable.main-message"
 msgstr ""
-"Penpot är tillfälligt otillgänglig på grund av ett systemfel. Försök igen "
+"Ostrae är tillfälligt otillgänglig på grund av ett systemfel. Försök igen "
 "om en liten stund."
 
 #: src/app/main/ui/dashboard/comments.cljs:118, src/app/main/ui/workspace/comments.cljs:171
@@ -3127,11 +3124,11 @@ msgstr "Pågående"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:529
 msgid "labels.penpot-changelog"
-msgstr "Penpots ändringslogg"
+msgstr "Ostraes ändringslogg"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:435
 msgid "labels.penpot-hub"
-msgstr "Penpot hubb"
+msgstr "Ostrae hubb"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:379
 msgid "labels.pinned-projects"
@@ -3508,7 +3505,7 @@ msgstr "Interaktiva prototyper"
 
 #: src/app/main/ui/ds/product/loader.cljs:33
 msgid "loader.tips.07.message"
-msgstr "Penpot använder SVG och CSS för sömlös utveckling."
+msgstr "Ostrae använder SVG och CSS för sömlös utveckling."
 
 #: src/app/main/ui/ds/product/loader.cljs:32
 msgid "loader.tips.07.title"
@@ -3534,7 +3531,7 @@ msgstr "Mörkt & ljust läge"
 
 #: src/app/main/ui/ds/product/loader.cljs:39
 msgid "loader.tips.10.message"
-msgstr "Utöka Penpot med community-byggda plugins för extra funktionalitet."
+msgstr "Utöka Ostrae med community-byggda plugins för extra funktionalitet."
 
 #: src/app/main/ui/ds/product/loader.cljs:38
 msgid "loader.tips.10.title"
@@ -4285,7 +4282,7 @@ msgstr ""
 
 #: src/app/main/ui/nitrate/nitrate_form.cljs:87
 msgid "nitrate.form.enterprise-feature-3"
-msgstr "Full frihet med öppen källkod, med den styrning din organisation behöver"
+msgstr ""
 
 #: src/app/main/ui/nitrate/nitrate_form.cljs:80, src/app/main/ui/settings/subscription.cljs:857, src/app/main/ui/settings/subscription.cljs:879
 msgid "nitrate.form.enterprise-intro"
@@ -4354,8 +4351,6 @@ msgstr "404 fel"
 #: src/app/main/ui/static.cljs:171
 msgid "not-found.login.free"
 msgstr ""
-"Penpot är ett designverktyg med fri och öppen källkod för samarbete mellan "
-"design och kod"
 
 #: src/app/main/ui/auth/recovery_request.cljs:112
 msgid "not-found.login.sent-recovery"
@@ -4371,11 +4366,11 @@ msgstr "Registrera dig kostnadsfritt"
 
 #: src/app/main/ui/static.cljs:188
 msgid "not-found.login.start-using"
-msgstr "Börja använda Penpot på några sekunder!"
+msgstr "Börja använda Ostrae på några sekunder!"
 
 #: src/app/main/ui/static.cljs:74
 msgid "not-found.made-with-love"
-msgstr "Tillverkad med KÄRLEK och Open Source"
+msgstr ""
 
 #: src/app/main/ui/static.cljs:287
 msgid "not-found.no-permission.already-requested.file"
@@ -4415,7 +4410,7 @@ msgstr "Du har inte tillgång till den här filen."
 
 #: src/app/main/ui/static.cljs:61, src/app/main/ui/static.cljs:283, src/app/main/ui/static.cljs:289, src/app/main/ui/static.cljs:295, src/app/main/ui/static.cljs:301, src/app/main/ui/static.cljs:310, src/app/main/ui/static.cljs:319, src/app/main/ui/static.cljs:565
 msgid "not-found.no-permission.go-dashboard"
-msgstr "Gå till din Penpot"
+msgstr "Gå till din Ostrae"
 
 #: src/app/main/ui/static.cljs:307, src/app/main/ui/static.cljs:316
 msgid "not-found.no-permission.if-approves"
@@ -4423,7 +4418,7 @@ msgstr "Om ägaren tillåter det kommer du att bli inbjuden till teamet."
 
 #: src/app/main/ui/static.cljs:485, src/app/main/ui/static.cljs:498
 msgid "not-found.no-permission.penpot-file"
-msgstr "Penpot-fil"
+msgstr "Ostrae-fil"
 
 #: src/app/main/ui/static.cljs:282, src/app/main/ui/static.cljs:314
 msgid "not-found.no-permission.project"
@@ -4485,7 +4480,7 @@ msgstr "Skicka mig produktuppdateringar (nya funktioner, releaser, fixar...)."
 
 #: src/app/main/ui/onboarding/team_choice.cljs:251
 msgid "onboarding-v2.welcome.title"
-msgstr "Välkommen till Penpot!"
+msgstr "Välkommen till Ostrae!"
 
 #: src/app/main/ui/onboarding/team_choice.cljs:242
 msgid "onboarding.choice.team-up.continue-without-a-team"
@@ -4553,12 +4548,12 @@ msgstr "Wireframing"
 
 #: src/app/main/ui/onboarding/questions.cljs:116
 msgid "onboarding.questions.step1.question1"
-msgstr "Vad ska du använda Penpot till?"
+msgstr "Vad ska du använda Ostrae till?"
 
 #: src/app/main/ui/onboarding/questions.cljs:112
 msgid "onboarding.questions.step1.subtitle"
 msgstr ""
-"Låt oss veta lite om dig för att hjälpa oss att få Penpot att fungera för "
+"Låt oss veta lite om dig för att hjälpa oss att få Ostrae att fungera för "
 "dig. Dina svar hjälper oss att prioritera nya funktioner och peka dig i "
 "rätt riktning för att komma igång."
 
@@ -4625,7 +4620,7 @@ msgstr "Skapa ett team"
 #: src/app/main/ui/onboarding/team_choice.cljs:54
 msgid "onboarding.team-modal.create-team-desc"
 msgstr ""
-"Ett team låter dig samarbeta med andra Penpot-användare som arbetar i samma "
+"Ett team låter dig samarbeta med andra Ostrae-användare som arbetar i samma "
 "filer och projekt."
 
 #: src/app/main/ui/onboarding/team_choice.cljs:58
@@ -5177,7 +5172,7 @@ msgstr "Gör om"
 #: src/app/main/ui/settings/shortcuts.cljs:530
 msgid "shortcuts.reload-hint"
 msgstr ""
-"När du har redigerat kortkommandon, ladda om alla andra öppna Penpot-flikar "
+"När du har redigerat kortkommandon, ladda om alla andra öppna Ostrae-flikar "
 "för att tillämpa ändringarna."
 
 #: src/app/main/data/workspace/shortcuts.cljs:198
@@ -5601,9 +5596,7 @@ msgstr "Betalningen slutfördes inte. Försök igen när du är redo."
 
 #: src/app/main/ui/settings/subscription.cljs:438, src/app/main/ui/settings/subscription.cljs:458
 msgid "subscription.error.nitrate.checkout-failed"
-msgstr ""
-"Vi kunde inte starta utcheckningen. Försök igen. Om problemet kvarstår, "
-"kontakta oss: support@penpot.app."
+msgstr "Vi kunde inte starta utcheckningen. Försök igen. Om problemet kvarstår, kontakta oss: support@ostrae.ai."
 
 #: src/app/main/ui/settings/sidebar.cljs:122, src/app/main/ui/settings/subscription.cljs:564, src/app/main/ui/settings/subscription.cljs:625
 msgid "subscription.labels"
@@ -5696,9 +5689,6 @@ msgstr "Lägg till betalningsuppgifter"
 #: src/app/main/ui/settings/subscription.cljs:343
 msgid "subscription.settings.management-dialog.step-2-description"
 msgstr ""
-"Lägg till betalningsuppgifter så att din prenumeration ska fortsätta "
-"fungera efter provperioden och för att stödja vårt projekt med öppen "
-"källkod. Du kommer inte att debiteras ännu."
 
 #: src/app/main/ui/settings/subscription.cljs:351
 msgid "subscription.settings.management-dialog.step-2-skip-button"
@@ -5756,7 +5746,7 @@ msgstr ""
 
 #: src/app/main/ui/settings/subscription.cljs:737
 msgid "subscription.settings.member-since"
-msgstr "Penpot-medlem sedan: %s"
+msgstr "Ostrae-medlem sedan: %s"
 
 #: src/app/main/ui/settings/subscription.cljs:759, src/app/main/ui/settings/subscription.cljs:774, src/app/main/ui/settings/subscription.cljs:790, src/app/main/ui/settings/subscription.cljs:810
 msgid "subscription.settings.more-information"
@@ -5768,7 +5758,7 @@ msgstr "org-medlem per månad"
 
 #: src/app/main/ui/settings/subscription.cljs:740
 msgid "subscription.settings.other-plans"
-msgstr "Övriga Penpot-abonnemang"
+msgstr "Övriga Ostrae-abonnemang"
 
 #: src/app/main/ui/settings/subscription.cljs:783
 msgid "subscription.settings.price-organization-month"
@@ -5838,7 +5828,7 @@ msgstr "Lycka till med ditt abonnemang!"
 
 #: src/app/main/ui/settings/subscription.cljs:404
 msgid "subscription.settings.success.dialog.thanks"
-msgstr "Tack för att du valt Penpot %s-abonnemanget!"
+msgstr "Tack för att du valt Ostrae %s-abonnemanget!"
 
 #: src/app/main/ui/settings/subscription.cljs:401
 msgid "subscription.settings.success.dialog.title"
@@ -5895,79 +5885,79 @@ msgstr[1] "%s inbjudningar valda"
 
 #: src/app/main/ui/dashboard/files.cljs:219
 msgid "title.dashboard.files"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:55
 msgid "title.dashboard.font-providers"
-msgstr "Typsnittsleverantörer - %s - Penpot"
+msgstr "Typsnittsleverantörer - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:54
 msgid "title.dashboard.fonts"
-msgstr "Typsnitt - %s - Penpot"
+msgstr "Typsnitt - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/projects.cljs:375
 msgid "title.dashboard.projects"
-msgstr "Projekt - %s - Penpot"
+msgstr "Projekt - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/search.cljs:51
 msgid "title.dashboard.search"
-msgstr "Sök -%s - Penpot"
+msgstr "Sök -%s - Ostrae"
 
 #: src/app/main/ui/dashboard/libraries.cljs:62
 msgid "title.dashboard.shared-libraries"
-msgstr "Delade bibliotek -%s - Penpot"
+msgstr "Delade bibliotek -%s - Ostrae"
 
 #: src/app/main/ui/auth/verify_token.cljs:83, src/app/main/ui/auth.cljs:40
 msgid "title.default"
-msgstr "Penpot - Designfrihet för team"
+msgstr "Ostrae - Designfrihet för team"
 
 #: src/app/main/ui/settings/feedback.cljs:164
 msgid "title.settings.feedback"
-msgstr "Ge feedback - Penpot"
+msgstr "Ge feedback - Ostrae"
 
 #: src/app/main/ui/settings/integrations.cljs:642
 msgid "title.settings.integrations"
-msgstr "Integrationer - Penpot"
+msgstr "Integrationer - Ostrae"
 
 #: src/app/main/ui/settings/notifications.cljs:45
 msgid "title.settings.notifications"
-msgstr "Notifieringar - Penpot"
+msgstr "Notifieringar - Ostrae"
 
 #: src/app/main/ui/settings/options.cljs:129
 msgid "title.settings.options"
-msgstr "Inställningar - Penpot"
+msgstr "Inställningar - Ostrae"
 
 #: src/app/main/ui/settings/password.cljs:121
 msgid "title.settings.password"
-msgstr "Lösenord - Penpot"
+msgstr "Lösenord - Ostrae"
 
 #: src/app/main/ui/settings/profile.cljs:153
 msgid "title.settings.profile"
-msgstr "Profil - Penpot"
+msgstr "Profil - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1256
 msgid "title.team-invitations"
-msgstr "Inbjudningar - %s - Penpot"
+msgstr "Inbjudningar - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:636
 msgid "title.team-members"
-msgstr "Medlemmar - %s - Penpot"
+msgstr "Medlemmar - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1653
 msgid "title.team-settings"
-msgstr "Inställningar - %s - Penpot"
+msgstr "Inställningar - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1546
 msgid "title.team-webhooks"
-msgstr "Webhooks - %s - Penpot"
+msgstr "Webhooks - %s - Ostrae"
 
 #: src/app/main/ui/viewer.cljs:433
 msgid "title.viewer"
-msgstr "%s - Visningsläge - Penpot"
+msgstr "%s - Visningsläge - Ostrae"
 
 #: src/app/main/ui/workspace.cljs:240
 msgid "title.workspace"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/ds/controls/utilities/token_field.cljs:120, src/app/main/ui/workspace/sidebar/options/menus/token_typography_row.cljs:83, src/app/main/ui/workspace/sidebar/options/rows/color_row.cljs:172
 msgid "token-actions.detach-token"
@@ -6032,7 +6022,7 @@ msgstr "Felsökningsguide"
 #: src/app/main/ui/workspace/webgl_unavailable_modal.cljs:62
 msgid "webgl.modals.webgl-unavailable.message"
 msgstr ""
-"WebGL är inte tillgängligt i din webbläsare, vilket krävs för att Penpot "
+"WebGL är inte tillgängligt i din webbläsare, vilket krävs för att Ostrae "
 "ska fungera. Kontrollera dina webbläsarinställningar och/eller stäng "
 "grafiktunga flikar."
 
@@ -7072,7 +7062,7 @@ msgstr "Försök att använda följande struktur:"
 #: src/app/main/ui/workspace/sidebar/options/menus/variants_help_modal.cljs:54
 msgid "workspace.options.component.variants-help-modal.intro"
 msgstr ""
-"För att behålla ändringar när man växlar mellan varianter kopplar Penpot "
+"För att behålla ändringar när man växlar mellan varianter kopplar Ostrae "
 "samman lager som:"
 
 #: src/app/main/ui/workspace/sidebar/options/menus/variants_help_modal.cljs:91
@@ -9492,9 +9482,7 @@ msgstr "Öppna versionsmenyn"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr ""
-"Om du vill höja denna gräns kan du skriva till oss på "
-"[support@penpot.app](%s)"
+msgstr "Om du vill höja denna gräns kan du skriva till oss på [support@ostrae.ai](%s)"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"

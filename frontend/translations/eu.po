@@ -131,7 +131,7 @@ msgstr "Argitaratu"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "Penpoten erabiltzaile guztiak"
+msgstr "Ostraeen erabiltzaile guztiak"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"
@@ -206,7 +206,7 @@ msgstr "Taldearen kudeaketa"
 #: src/app/main/ui/dashboard/projects.cljs:97
 msgid "dasboard.team-hero.text"
 msgstr ""
-"Penpot taldeentzat sortuta dago. Gonbidatu beste pertsona batzuk proiektu "
+"Ostrae taldeentzat sortuta dago. Gonbidatu beste pertsona batzuk proiektu "
 "eta fitxategietan batera lan egiteko"
 
 #: src/app/main/ui/dashboard/projects.cljs:95
@@ -231,7 +231,7 @@ msgstr "Sortu talde berria"
 
 #: src/app/main/ui/components/context_menu_a11y.cljs:304
 msgid "dashboard.default-team-name"
-msgstr "Zure Penpot"
+msgstr "Zure Ostrae"
 
 #: src/app/main/ui/dashboard/organization_team_switch_menus.cljs:227, src/app/main/ui/dashboard/team_form.cljs:157
 msgid "dashboard.delete-team"
@@ -239,7 +239,7 @@ msgstr "Ezabatu taldea"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:329, src/app/main/ui/workspace/main_menu.cljs:738
 msgid "dashboard.download-binary-file"
-msgstr "Deskargatu Penpot fitxategia (.penpot)"
+msgstr "Deskargatu Ostrae fitxategia (.ostrae)"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:302, src/app/main/ui/dashboard/project_menu.cljs:94
 msgid "dashboard.duplicate"
@@ -251,7 +251,7 @@ msgstr "%s fitxategi bizkoiztu"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:279
 msgid "dashboard.export-binary-multi"
-msgstr "Deskargatu %s Penpot fitxategi (.penpot)"
+msgstr "Deskargatu %s Ostrae fitxategi (.ostrae)"
 
 #: src/app/main/ui/workspace/main_menu.cljs:746
 msgid "dashboard.export-frames"
@@ -277,7 +277,7 @@ msgstr ""
 
 #: src/app/main/ui/exports/assets.cljs:175
 msgid "dashboard.export-shapes.how-to-link"
-msgstr "Penpoten esportazioak konfiguratzeari buruzko informazioa."
+msgstr "Ostraeen esportazioak konfiguratzeari buruzko informazioa."
 
 #: src/app/main/ui/exports/assets.cljs:170
 msgid "dashboard.export-shapes.no-elements"
@@ -319,9 +319,9 @@ msgstr ""
 #, markdown
 msgid "dashboard.fonts.hero-text2"
 msgstr ""
-"Zureak diren edo Penpoten erabiltzeko lizentzia duzun letra-tipoak bakarrik "
+"Zureak diren edo Ostraeen erabiltzeko lizentzia duzun letra-tipoak bakarrik "
 "kargatu ditzakezu. Informazio gehiago lortzeko irakurri Edukiaren "
-"eskubideen atala: [Penpoten erabilpen baldintzak](%s). Letra-tipoen "
+"eskubideen atala: [Ostraeen erabilpen baldintzak](%s). Letra-tipoen "
 "lizentzien inguruan irakurtzea ere interesgarria izan daiteke: "
 "[letra-tipoen lizentziak](https://www.typography.com/faq)."
 
@@ -341,7 +341,7 @@ msgstr ""
 
 #: src/app/main/ui/dashboard/project_menu.cljs:110
 msgid "dashboard.import"
-msgstr "Inportatu Penpot fitxategiak"
+msgstr "Inportatu Ostrae fitxategiak"
 
 #: src/app/main/data/imports.cljs:272, src/app/main/data/imports.cljs:275, src/app/main/ui/dashboard/import.cljs:343
 msgid "dashboard.import.analyze-error"
@@ -570,7 +570,7 @@ msgstr "Webhooka ondo sortu da."
 #: src/app/main/ui/dashboard/team.cljs:1428
 msgid "dashboard.webhooks.description"
 msgstr ""
-"Webhookak beste webgune batzuei Penpoten zerbait gertatu dela jakinarazteko "
+"Webhookak beste webgune batzuei Ostraeen zerbait gertatu dela jakinarazteko "
 "modu bat dira. Adierazitako URLtara POST eskaera bat bidaliko dugu."
 
 #: src/app/main/ui/dashboard/team.cljs:1562
@@ -663,7 +663,7 @@ msgstr ""
 msgid "errors.feature-mismatch"
 msgstr ""
 "Badirudi '%s' ezaugarria aktibo duen fitxategi bat irekitzen ari zarela "
-"baina zure penpot frontendak ezin du hori egin edo ezaugarri hori "
+"baina zure Ostrae frontendak ezin du hori egin edo ezaugarri hori "
 "desaktibatuta du."
 
 #: src/app/main/errors.cljs:994, src/app/main/errors.cljs:1008
@@ -816,7 +816,7 @@ msgstr "Ongi etorri! Laguntza behar baduzu, bilatu, idatzi edo galdetu lasai."
 
 #: src/app/main/ui/settings/feedback.cljs:152
 msgid "feedback.discourse-title"
-msgstr "Penpot komunitatea"
+msgstr "Ostrae komunitatea"
 
 #: src/app/main/ui/settings/feedback.cljs:106
 msgid "feedback.subject"
@@ -923,7 +923,7 @@ msgstr "Letra larriz"
 #: src/app/main/ui/inspect/right_sidebar.cljs:235
 msgid "inspect.empty.help"
 msgstr ""
-"Diseinua ikuskatzeari buruz gehiago jakin nahi baduzu zoaz Penpoten "
+"Diseinua ikuskatzeari buruz gehiago jakin nahi baduzu zoaz Ostraeen "
 "laguntza zentrora"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:233
@@ -1052,7 +1052,7 @@ msgstr "Jarraitu"
 
 #: src/app/main/ui/auth/login_modal.cljs:89
 msgid "labels.continue-with-penpot"
-msgstr "Penpot kontu batekin jarraitu dezakezu"
+msgstr "Ostrae kontu batekin jarraitu dezakezu"
 
 #: src/app/main/ui/dashboard/team.cljs:760
 msgid "labels.copy-invitation-link"
@@ -1758,7 +1758,7 @@ msgstr ""
 
 #: src/app/main/ui/onboarding/team_choice.cljs:251
 msgid "onboarding-v2.welcome.title"
-msgstr "Ongi etorri Penpotera!"
+msgstr "Ongi etorri Ostraeera!"
 
 #: src/app/main/ui/onboarding/team_choice.cljs:201
 msgid "onboarding.choice.team-up.create-team-desc"
@@ -1779,7 +1779,7 @@ msgstr "Sortu talde bat"
 #: src/app/main/ui/onboarding/team_choice.cljs:54
 msgid "onboarding.team-modal.create-team-desc"
 msgstr ""
-"Talde batek Penpoten fitxategi eta proiektuetan elkarrekin lan egiteko "
+"Talde batek Ostraeen fitxategi eta proiektuetan elkarrekin lan egiteko "
 "aukera ematen du."
 
 #: src/app/main/ui/onboarding/team_choice.cljs:58
@@ -2382,71 +2382,71 @@ msgstr "Zooma aukeraketara"
 
 #: src/app/main/ui/dashboard/files.cljs:219
 msgid "title.dashboard.files"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:55
 msgid "title.dashboard.font-providers"
-msgstr "Letra-tipoen hornitzaileak - %s - Penpot"
+msgstr "Letra-tipoen hornitzaileak - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:54
 msgid "title.dashboard.fonts"
-msgstr "Letra-tipoak - %s - Penpot"
+msgstr "Letra-tipoak - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/projects.cljs:375
 msgid "title.dashboard.projects"
-msgstr "Proiektuak - %s - Penpot"
+msgstr "Proiektuak - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/search.cljs:51
 msgid "title.dashboard.search"
-msgstr "Bilatu - %s - Penpot"
+msgstr "Bilatu - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/libraries.cljs:62
 msgid "title.dashboard.shared-libraries"
-msgstr "Partekatutako liburutegiak - %s - Penpot"
+msgstr "Partekatutako liburutegiak - %s - Ostrae"
 
 #: src/app/main/ui/auth/verify_token.cljs:83, src/app/main/ui/auth.cljs:40
 msgid "title.default"
-msgstr "Penpot - Taldeentzako diseinu librea"
+msgstr "Ostrae - Taldeentzako diseinu librea"
 
 #: src/app/main/ui/settings/feedback.cljs:164
 msgid "title.settings.feedback"
-msgstr "Eman zure iritzia - Penpot"
+msgstr "Eman zure iritzia - Ostrae"
 
 #: src/app/main/ui/settings/options.cljs:129
 msgid "title.settings.options"
-msgstr "Ezarpenak - Penpot"
+msgstr "Ezarpenak - Ostrae"
 
 #: src/app/main/ui/settings/password.cljs:121
 msgid "title.settings.password"
-msgstr "Pasahitza - Penpot"
+msgstr "Pasahitza - Ostrae"
 
 #: src/app/main/ui/settings/profile.cljs:153
 msgid "title.settings.profile"
-msgstr "Profila - Penpot"
+msgstr "Profila - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1256
 msgid "title.team-invitations"
-msgstr "Gonbidapenak - %s - Penpot"
+msgstr "Gonbidapenak - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:636
 msgid "title.team-members"
-msgstr "Kideak - %s - Penpot"
+msgstr "Kideak - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1653
 msgid "title.team-settings"
-msgstr "Ezarpenak - %s - Penpot"
+msgstr "Ezarpenak - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1546
 msgid "title.team-webhooks"
-msgstr "Webhookak - %s - Penpot"
+msgstr "Webhookak - %s - Ostrae"
 
 #: src/app/main/ui/viewer.cljs:433
 msgid "title.viewer"
-msgstr "%s - Ikusteko modua - Penpot"
+msgstr "%s - Ikusteko modua - Ostrae"
 
 #: src/app/main/ui/workspace.cljs:240
 msgid "title.workspace"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/viewer.cljs:583
 msgid "viewer.empty-state"

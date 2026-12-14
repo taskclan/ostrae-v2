@@ -15,6 +15,7 @@
    [app.common.types.plugins :as ctpg]
    [app.common.types.shape :as cts]
    [app.common.types.token :as cto]
+   [app.common.types.video :as ctvd]
    [app.common.uuid :as uuid]
    [cuerdas.core :as str]))
 
@@ -67,6 +68,8 @@
    ;; unset so existing files render identically to before.
    [:pixel-grid-color {:optional true} ctc/schema:hex-color]
    [:pixel-grid-opacity {:optional true} ::sm/safe-number]
+   ;; Present only on a video page: its timeline. See app.common.types.video.
+   [:timeline {:optional true} ctvd/schema:timeline]
 
    [:comment-thread-positions {:optional true}
     [:map-of ::sm/uuid schema:comment-thread-position]]])

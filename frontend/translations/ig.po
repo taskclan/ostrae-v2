@@ -213,7 +213,7 @@ msgstr "kacha otu"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:329, src/app/main/ui/workspace/main_menu.cljs:738
 msgid "dashboard.download-binary-file"
-msgstr "Butuo ederede ite mkpịsị (.penpot)"
+msgstr "Butuo ederede ite mkpịsị (.ostrae)"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:302, src/app/main/ui/dashboard/project_menu.cljs:94
 msgid "dashboard.duplicate"
@@ -225,7 +225,7 @@ msgstr "Mee o yiri  %s ederede"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:279
 msgid "dashboard.export-binary-multi"
-msgstr "Butuo %s ederede ite mkpịsị (.penpot)"
+msgstr "Butuo %s ederede ite mkpịsị (.ostrae)"
 
 #: src/app/main/ui/workspace/main_menu.cljs:746
 msgid "dashboard.export-frames"

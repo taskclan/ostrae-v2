@@ -131,7 +131,7 @@ msgstr "Publicar"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "Todas as persoas usuarias de Penpot"
+msgstr "Todas as persoas usuarias de Ostrae"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"
@@ -208,7 +208,7 @@ msgstr "Xestión do equipo"
 #: src/app/main/ui/dashboard/projects.cljs:97
 msgid "dasboard.team-hero.text"
 msgstr ""
-"Penpot está deseñado para equipos. Convida a persoas coas que trallar en "
+"Ostrae está deseñado para equipos. Convida a persoas coas que trallar en "
 "proxectos e ficheiros"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:324, src/app/main/ui/workspace/main_menu.cljs:701
@@ -229,7 +229,7 @@ msgstr "Crear novo equipo"
 
 #: src/app/main/ui/components/context_menu_a11y.cljs:304
 msgid "dashboard.default-team-name"
-msgstr "O teu Penpot"
+msgstr "O teu Ostrae"
 
 #: src/app/main/ui/dashboard/organization_team_switch_menus.cljs:227, src/app/main/ui/dashboard/team_form.cljs:157
 msgid "dashboard.delete-team"
@@ -237,7 +237,7 @@ msgstr "Eliminar equipo"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:329, src/app/main/ui/workspace/main_menu.cljs:738
 msgid "dashboard.download-binary-file"
-msgstr "Descargar ficheiro Penpot (.penpot)"
+msgstr "Descargar ficheiro Ostrae (.ostrae)"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:302, src/app/main/ui/dashboard/project_menu.cljs:94
 msgid "dashboard.duplicate"
@@ -249,7 +249,7 @@ msgstr "Duplicar % ficheiros"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:279
 msgid "dashboard.export-binary-multi"
-msgstr "Descargar %s ficheiros Penpot (.penpot)"
+msgstr "Descargar %s ficheiros Ostrae (.ostrae)"
 
 #: src/app/main/ui/workspace/main_menu.cljs:746
 msgid "dashboard.export-frames"
@@ -275,7 +275,7 @@ msgstr ""
 
 #: src/app/main/ui/exports/assets.cljs:175
 msgid "dashboard.export-shapes.how-to-link"
-msgstr "Información sobre como configurar as exportacións en Penpot."
+msgstr "Información sobre como configurar as exportacións en Ostrae."
 
 #: src/app/main/ui/exports/assets.cljs:170
 msgid "dashboard.export-shapes.no-elements"
@@ -318,8 +318,8 @@ msgstr ""
 msgid "dashboard.fonts.hero-text2"
 msgstr ""
 "Só debes cargar fontes da túa propiedade ou das que teñas licenza para usar "
-"en Penpot. Atopa máis información na sección de dereitos de contido nas "
-"[Condicións do servizo de Penpot](%s). Podes ler máis sobre [licenzas de "
+"en Ostrae. Atopa máis información na sección de dereitos de contido nas "
+"[Condicións do servizo de Ostrae](%s). Podes ler máis sobre [licenzas de "
 "fontes](https://www.typography.com/faq)."
 
 #: src/app/main/ui/dashboard/fonts.cljs:245
@@ -328,7 +328,7 @@ msgstr "Cargar todas"
 
 #: src/app/main/ui/dashboard/project_menu.cljs:110
 msgid "dashboard.import"
-msgstr "Importar archivos de Penpot"
+msgstr "Importar archivos de Ostrae"
 
 #: src/app/main/data/imports.cljs:272, src/app/main/data/imports.cljs:275, src/app/main/ui/dashboard/import.cljs:343
 msgid "dashboard.import.analyze-error"

@@ -52,7 +52,7 @@ msgstr "ورود از اینجا."
 
 #: src/app/main/ui/auth/login.cljs:298
 msgid "auth.login-tagline"
-msgstr "Penpot ابزار طراحی رایگان و متن‌بازی برای همکاری در طراحی و کدنویسی است"
+msgstr ""
 
 #: src/app/main/ui/auth/login.cljs:255
 msgid "auth.login-with-github-submit"
@@ -181,7 +181,7 @@ msgstr "انتشار"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "همه کاربران پنپات"
+msgstr "همه کاربران Ostrae"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"
@@ -258,7 +258,7 @@ msgstr "مدیریت تیم"
 #: src/app/main/ui/dashboard/projects.cljs:97
 msgid "dasboard.team-hero.text"
 msgstr ""
-"Penpot برای تیم‌ها در نظر گرفته شده است. از اعضا دعوت کنید تا روی پروژه‌ها "
+"Ostrae برای تیم‌ها در نظر گرفته شده است. از اعضا دعوت کنید تا روی پروژه‌ها "
 "و فایل‌ها با هم کار کنند"
 
 #: src/app/main/ui/dashboard/projects.cljs:95
@@ -315,7 +315,7 @@ msgstr ""
 
 #: src/app/main/ui/dashboard/check_updates.cljs:309
 msgid "dashboard.check-updates.available-title"
-msgstr "نسخهٔ جدیدی از PENPOT در دسترس است"
+msgstr "نسخهٔ جدیدی از OSTRAE در دسترس است"
 
 #: src/app/main/ui/dashboard/check_updates.cljs:341
 msgid "dashboard.check-updates.highlights-title"
@@ -339,7 +339,7 @@ msgstr "شبکه یا پیکربندی نمونه را بررسی کنید و د
 
 #: src/app/main/ui/dashboard/check_updates.cljs:226
 msgid "dashboard.check-updates.unable-message"
-msgstr "این نصب نتوانست به سرویس انتشار نسخه‌های Penpot دسترسی پیدا کند."
+msgstr "این نصب نتوانست به سرویس انتشار نسخه‌های Ostrae دسترسی پیدا کند."
 
 #: src/app/main/ui/dashboard/check_updates.cljs:215
 msgid "dashboard.check-updates.unable-title"
@@ -351,7 +351,7 @@ msgstr "شما در حال استفاده از جدیدترین نسخهٔ پا�
 
 #: src/app/main/ui/dashboard/check_updates.cljs:254
 msgid "dashboard.check-updates.uptodate-title"
-msgstr "PENPOT به‌روز است"
+msgstr "OSTRAE به‌روز است"
 
 #: src/app/main/ui/dashboard/check_updates.cljs:371
 msgid "dashboard.check-updates.view-changelog"
@@ -383,7 +383,7 @@ msgstr "سنجاق کردن این نسخه"
 
 #: src/app/main/ui/components/context_menu_a11y.cljs:304
 msgid "dashboard.default-team-name"
-msgstr "Penpot شما"
+msgstr "Ostrae شما"
 
 #: src/app/main/ui/dashboard/deleted.cljs:274
 msgid "dashboard.delete-all-forever-confirmation.description"
@@ -433,7 +433,7 @@ msgstr "در %s حذف خواهد شد"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:329, src/app/main/ui/workspace/main_menu.cljs:738
 msgid "dashboard.download-binary-file"
-msgstr "دانلود فایل پنپات (.penpot)"
+msgstr "دانلود فایل Ostrae (.ostrae)"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:302, src/app/main/ui/dashboard/project_menu.cljs:94
 msgid "dashboard.duplicate"
@@ -462,10 +462,7 @@ msgstr "هنوز فایلی وجود ندارد."
 #: src/app/main/ui/dashboard/placeholder.cljs:117
 #, markdown
 msgid "dashboard.empty-placeholder-libraries"
-msgstr ""
-"کتابخانه‌هایی که به پروژه افزوده شوند، اینجا نمایش داده خواهند شد. "
-"فایل‌هایتان را به اشتراک بگذارید یا از [کتابخانه‌ها و قالب‌های "
-"ما](https://penpot.app/libraries-templates) اضافه کنید."
+msgstr "کتابخانه‌هایی که به پروژه افزوده شوند، اینجا نمایش داده خواهند شد. فایل‌هایتان را به اشتراک بگذارید."
 
 #: src/app/main/ui/dashboard/placeholder.cljs:113
 msgid "dashboard.empty-placeholder-libraries-subtitle-viewer-role"
@@ -497,7 +494,7 @@ msgstr "درون‌ریزی فایل"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:52
 msgid "dashboard.empty-project.import-penpot"
-msgstr "درون‌ریزی فایل .penpot"
+msgstr "درون‌ریزی فایل .ostrae"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:44
 msgid "dashboard.empty-project.start"
@@ -525,7 +522,7 @@ msgstr "هنگام بازیابی پروژهٔ %s و فایل‌های آن خط
 
 #: src/app/main/ui/dashboard/file_menu.cljs:279
 msgid "dashboard.export-binary-multi"
-msgstr "دانلود %s عدد فایل های پنپات (.penpot)"
+msgstr "دانلود %s عدد فایل های Ostrae (.ostrae)"
 
 #: src/app/main/ui/workspace/main_menu.cljs:746
 msgid "dashboard.export-frames"
@@ -551,7 +548,7 @@ msgstr ""
 
 #: src/app/main/ui/exports/assets.cljs:175
 msgid "dashboard.export-shapes.how-to-link"
-msgstr "اطلاعات نحوه تنظیم اکسپورت در پنپات."
+msgstr "اطلاعات نحوه تنظیم اکسپورت در Ostrae."
 
 #: src/app/main/ui/exports/assets.cljs:170
 msgid "dashboard.export-shapes.no-elements"
@@ -622,7 +619,7 @@ msgstr ""
 msgid "dashboard.fonts.hero-text2"
 msgstr ""
 "شما فقط باید فونت‌هایی را که مالک آنها هستید یا مجوز استفاده از آنها را در "
-"Penpot دارید آپلود کنید. در بخش حقوق محتوا [شرایط خدمات Penpot] (%s) "
+"Ostrae دارید آپلود کنید. در بخش حقوق محتوا [شرایط خدمات Ostrae] (%s) "
 "اطلاعات بیشتری کسب کنید. همچنین ممکن است بخواهید درباره [مجوز فونت] "
 "(https://www.typography.com/faq) مطالعه کنید."
 
@@ -650,7 +647,7 @@ msgstr "آخرین ویرایش: %s"
 
 #: src/app/main/ui/dashboard/project_menu.cljs:110
 msgid "dashboard.import"
-msgstr "ایمپورت کردن فایل‌های پن‌پات"
+msgstr "ایمپورت کردن فایل‌های Ostrae"
 
 #: src/app/main/data/imports.cljs:272, src/app/main/data/imports.cljs:275, src/app/main/ui/dashboard/import.cljs:343
 msgid "dashboard.import.analyze-error"
@@ -1116,11 +1113,11 @@ msgstr "انتخاب تم"
 
 #: src/app/main/ui/settings/options.cljs:82
 msgid "dashboard.select-ui-theme.dark"
-msgstr "Penpot تیره (پیش‌فرض)"
+msgstr "Ostrae تیره (پیش‌فرض)"
 
 #: src/app/main/ui/settings/options.cljs:83
 msgid "dashboard.select-ui-theme.light"
-msgstr "Penpot روشن"
+msgstr "Ostrae روشن"
 
 #: src/app/main/ui/settings/options.cljs:84
 msgid "dashboard.select-ui-theme.system"
@@ -1382,7 +1379,7 @@ msgstr "وب‌هوک با موفقیت ایجاد شد."
 msgid "dashboard.webhooks.description"
 msgstr ""
 "وب‌هوک‌ها راهی ساده برای اطلاع‌رسانی به وب‌سایت‌ها و برنامه‌های دیگر هنگام "
-"رخداد رویدادهای خاص در Penpot هستند. یک درخواست POST به هر نشانی‌ای که "
+"رخداد رویدادهای خاص در Ostrae هستند. یک درخواست POST به هر نشانی‌ای که "
 "ارائه می‌کنید ارسال می‌کنیم."
 
 #: src/app/main/ui/dashboard/team.cljs:1562
@@ -1484,7 +1481,7 @@ msgstr "امکان افزودن کتابخانه وجود ندارد: این ک�
 #: src/app/main/ui/components/mcp_menu.cljs:34, src/app/main/ui/settings/integrations.cljs:93, src/app/util/clipboard.cljs:274
 msgid "errors.clipboard-api-unavailable"
 msgstr ""
-"API کلیپ‌بورد در دسترس نیست. برای فعال کردن دسترسی به کلیپ‌بورد، Penpot را "
+"API کلیپ‌بورد در دسترس نیست. برای فعال کردن دسترسی به کلیپ‌بورد، Ostrae را "
 "روی HTTPS ارائه کنید"
 
 #: src/app/main/data/workspace/clipboard.cljs:554
@@ -1504,7 +1501,7 @@ msgstr "خطایی در دیدگاه رخ داد"
 #: src/app/main/errors.cljs:1013
 msgid "errors.deprecated"
 msgstr ""
-"متأسفیم! این فایل قدیمی از نوع منسوخ‌شده‌ای از دارایی‌های Penpot استفاده "
+"متأسفیم! این فایل قدیمی از نوع منسوخ‌شده‌ای از دارایی‌های Ostrae استفاده "
 "می‌کند و نمی‌توانید آن را باز کنید."
 
 #: src/app/main/errors.cljs:1016
@@ -1513,7 +1510,7 @@ msgstr "تا بتوانیم کمک‌تان کنیم."
 
 #: src/app/main/errors.cljs:1014
 msgid "errors.deprecated.contact.before"
-msgstr "با اینکه Penpot دیگر از این نوع دارایی پشتیبانی نمی‌کند، می‌توانید"
+msgstr "با اینکه Ostrae دیگر از این نوع دارایی پشتیبانی نمی‌کند، می‌توانید"
 
 #: src/app/main/errors.cljs:1015
 msgid "errors.deprecated.contact.text"
@@ -1555,7 +1552,7 @@ msgstr "ایمیل «%s» به‌عنوان هرزنامه گزارش شده ی�
 msgid "errors.feature-mismatch"
 msgstr ""
 "به نظر می‌رسد فایلی را باز می‌کنید که قابلیت «%s» در آن فعال است، اما نسخهٔ "
-"فعلی Penpot از آن پشتیبانی نمی‌کند یا آن را غیرفعال کرده است."
+"فعلی Ostrae از آن پشتیبانی نمی‌کند یا آن را غیرفعال کرده است."
 
 #: src/app/main/errors.cljs:994, src/app/main/errors.cljs:1008
 msgid "errors.feature-not-supported"
@@ -2009,7 +2006,7 @@ msgstr ""
 
 #: src/app/main/ui/settings/feedback.cljs:152
 msgid "feedback.discourse-title"
-msgstr "انجمن Penpot"
+msgstr "انجمن Ostrae"
 
 #: src/app/main/ui/settings/feedback.cljs:146
 msgid "feedback.other-ways-contact"
@@ -2018,7 +2015,7 @@ msgstr "روش‌های دیگر تماس با ما"
 #: src/app/main/ui/settings/feedback.cljs:127
 msgid "feedback.penpot.link"
 msgstr ""
-"اگر بازخورد مربوط به فایل یا پروژه‌ای است، پیوند Penpot آن را اینجا اضافه "
+"اگر بازخورد مربوط به فایل یا پروژه‌ای است، پیوند Ostrae آن را اینجا اضافه "
 "کنید:"
 
 #: src/app/main/ui/settings/feedback.cljs:106
@@ -2225,7 +2222,7 @@ msgstr "فضای رنگ را انتخاب کنید"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:235
 msgid "inspect.empty.help"
-msgstr "برای اطلاعات بیشتر دربارهٔ بازرس طراحی، به مرکز راهنمای Penpot سر بزنید"
+msgstr "برای اطلاعات بیشتر دربارهٔ بازرس طراحی، به مرکز راهنمای Ostrae سر بزنید"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:239
 msgid "inspect.empty.more"
@@ -2348,7 +2345,7 @@ msgid "integrations.access-tokens.personal.description"
 msgstr ""
 "توکن‌های دسترسی شخصی مانند جایگزینی برای سامانهٔ احراز هویت ورود/گذرواژهٔ "
 "ما عمل می‌کنند و می‌توان از آن‌ها برای اجازه دادن به یک برنامه جهت دسترسی "
-"به API داخلی Penpot استفاده کرد"
+"به API داخلی Ostrae استفاده کرد"
 
 #: src/app/main/ui/settings/integrations.cljs:68
 msgid "integrations.copy-to-clipboard"
@@ -2417,8 +2414,8 @@ msgstr "کلید MCP ایجاد شد"
 #: src/app/main/ui/settings/integrations.cljs:193
 msgid "integrations.info.mcp-server"
 msgstr ""
-"سرور MCP Penpot به کلاینت‌های MCP امکان می‌دهد مستقیماً با فایل‌های طراحی "
-"Penpot تعامل داشته باشند."
+"سرور MCP Ostrae به کلاینت‌های MCP امکان می‌دهد مستقیماً با فایل‌های طراحی "
+"Ostrae تعامل داشته باشند."
 
 #: src/app/main/ui/settings/integrations.cljs:119
 msgid "integrations.mcp-key.will-expire"
@@ -2431,8 +2428,8 @@ msgstr "کلید MCP تاریخ انقضا ندارد"
 #: src/app/main/ui/settings/integrations.cljs:494
 msgid "integrations.mcp-server.description"
 msgstr ""
-"سرور MCP Penpot به کلاینت‌های MCP امکان می‌دهد مستقیماً با فایل‌های طراحی "
-"Penpot تعامل داشته باشند."
+"سرور MCP Ostrae به کلاینت‌های MCP امکان می‌دهد مستقیماً با فایل‌های طراحی "
+"Ostrae تعامل داشته باشند."
 
 #: src/app/main/ui/settings/integrations.cljs:577
 msgid "integrations.mcp-server.mcp-keys.help"
@@ -2441,7 +2438,7 @@ msgstr "نحوهٔ پیکربندی کلاینت‌های MCP"
 #: src/app/main/ui/settings/integrations.cljs:564
 msgid "integrations.mcp-server.mcp-keys.info"
 msgstr ""
-"این نشانی سروری است که برای اتصال به سرور MCP Penpot باید در کلاینت MCP خود "
+"این نشانی سروری است که برای اتصال به سرور MCP Ostrae باید در کلاینت MCP خود "
 "پیکربندی کنید."
 
 #: src/app/main/ui/settings/integrations.cljs:544
@@ -2562,7 +2559,7 @@ msgstr "میانبرها"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:731
 msgid "labels.about-penpot"
-msgstr "دربارهٔ Penpot"
+msgstr "دربارهٔ Ostrae"
 
 #: src/app/main/data/common.cljs:92, src/app/main/data/team.cljs:193, src/app/main/data/team.cljs:650, src/app/main/ui/dashboard/import.cljs:776, src/app/main/ui/dashboard/import.cljs:782
 msgid "labels.accept"
@@ -2692,7 +2689,7 @@ msgstr "ادامه"
 
 #: src/app/main/ui/auth/login_modal.cljs:89
 msgid "labels.continue-with-penpot"
-msgstr "شما می‌توانید با یک حساب Penpot ادامه دهید"
+msgstr "شما می‌توانید با یک حساب Ostrae ادامه دهید"
 
 #: src/app/main/ui/components/copy_button.cljs:41
 msgid "labels.copy"
@@ -2708,7 +2705,7 @@ msgstr "کپی پیوند"
 
 #: src/app/main/ui/static.cljs:72, src/app/main/ui/static.cljs:357, src/app/main/ui/static.cljs:378
 msgid "labels.copyright-period"
-msgstr "Kaleidos © ۲۰۱۹ تا کنون"
+msgstr "Ostrae © ۲۰۲۶ تا کنون"
 
 #: src/app/main/ui/workspace/sidebar/assets/groups.cljs:187, src/app/main/ui/workspace/sidebar/options/menus/component.cljs:206
 msgid "labels.create"
@@ -3000,7 +2997,7 @@ msgstr "نگاهی به"
 
 #: src/app/main/ui/static.cljs:365
 msgid "labels.nitrate-not-configured.main-message"
-msgstr "Penpot هنوز نمی‌تواند شروع به کار کند."
+msgstr "Ostrae هنوز نمی‌تواند شروع به کار کند."
 
 #: src/app/main/ui/static.cljs:375
 msgid "labels.nitrate-not-configured.technical-guide"
@@ -3009,7 +3006,7 @@ msgstr "راهنمای فنی ما بیندازید"
 #: src/app/main/ui/static.cljs:355
 msgid "labels.nitrate-unavailable.main-message"
 msgstr ""
-"Penpot به‌دلیل مشکل سیستمی موقتاً در دسترس نیست. لطفاً کمی بعد دوباره "
+"Ostrae به‌دلیل مشکل سیستمی موقتاً در دسترس نیست. لطفاً کمی بعد دوباره "
 "امتحان کنید."
 
 #: src/app/main/ui/dashboard/comments.cljs:118, src/app/main/ui/workspace/comments.cljs:171
@@ -3088,11 +3085,11 @@ msgstr "در انتظار"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:529
 msgid "labels.penpot-changelog"
-msgstr "تغییرات Penpot"
+msgstr "تغییرات Ostrae"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:435
 msgid "labels.penpot-hub"
-msgstr "هاب Penpot"
+msgstr "هاب Ostrae"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:379
 msgid "labels.pinned-projects"
@@ -3460,7 +3457,7 @@ msgstr "نمونه‌های اولیهٔ تعاملی"
 
 #: src/app/main/ui/ds/product/loader.cljs:33
 msgid "loader.tips.07.message"
-msgstr "Penpot از SVG و CSS برای توسعهٔ بی‌دردسر استفاده می‌کند."
+msgstr "Ostrae از SVG و CSS برای توسعهٔ بی‌دردسر استفاده می‌کند."
 
 #: src/app/main/ui/ds/product/loader.cljs:32
 msgid "loader.tips.07.title"
@@ -3487,7 +3484,7 @@ msgstr "حالت تیره و روشن"
 #: src/app/main/ui/ds/product/loader.cljs:39
 msgid "loader.tips.10.message"
 msgstr ""
-"با افزونه‌های ساخته‌شده توسط جامعه، قابلیت‌های Penpot را برای امکانات بیشتر "
+"با افزونه‌های ساخته‌شده توسط جامعه، قابلیت‌های Ostrae را برای امکانات بیشتر "
 "گسترش دهید."
 
 #: src/app/main/ui/ds/product/loader.cljs:38
@@ -4230,7 +4227,7 @@ msgstr ""
 
 #: src/app/main/ui/nitrate/nitrate_form.cljs:87
 msgid "nitrate.form.enterprise-feature-3"
-msgstr "آزادی کامل متن‌باز، همراه با حاکمیتی که سازمان شما نیاز دارد"
+msgstr ""
 
 #: src/app/main/ui/nitrate/nitrate_form.cljs:80, src/app/main/ui/settings/subscription.cljs:857, src/app/main/ui/settings/subscription.cljs:879
 msgid "nitrate.form.enterprise-intro"
@@ -4298,7 +4295,7 @@ msgstr "خطای ۴۰۴"
 
 #: src/app/main/ui/static.cljs:171
 msgid "not-found.login.free"
-msgstr "Penpot ابزار طراحی رایگان و متن‌باز برای همکاری بین طراحی و کدنویسی است"
+msgstr ""
 
 #: src/app/main/ui/auth/recovery_request.cljs:112
 msgid "not-found.login.sent-recovery"
@@ -4314,11 +4311,11 @@ msgstr "ثبت‌نام رایگان"
 
 #: src/app/main/ui/static.cljs:188
 msgid "not-found.login.start-using"
-msgstr "و در چند ثانیه استفاده از Penpot را شروع کنید!"
+msgstr "و در چند ثانیه استفاده از Ostrae را شروع کنید!"
 
 #: src/app/main/ui/static.cljs:74
 msgid "not-found.made-with-love"
-msgstr "ساخته‌شده با عشق و متن‌باز"
+msgstr ""
 
 #: src/app/main/ui/static.cljs:287
 msgid "not-found.no-permission.already-requested.file"
@@ -4358,7 +4355,7 @@ msgstr "به این فایل دسترسی ندارید."
 
 #: src/app/main/ui/static.cljs:61, src/app/main/ui/static.cljs:283, src/app/main/ui/static.cljs:289, src/app/main/ui/static.cljs:295, src/app/main/ui/static.cljs:301, src/app/main/ui/static.cljs:310, src/app/main/ui/static.cljs:319, src/app/main/ui/static.cljs:565
 msgid "not-found.no-permission.go-dashboard"
-msgstr "رفتن به Penpot شما"
+msgstr "رفتن به Ostrae شما"
 
 #: src/app/main/ui/static.cljs:307, src/app/main/ui/static.cljs:316
 msgid "not-found.no-permission.if-approves"
@@ -4366,7 +4363,7 @@ msgstr "اگر مالک اجازه دهد، به تیم دعوت خواهید ش
 
 #: src/app/main/ui/static.cljs:485, src/app/main/ui/static.cljs:498
 msgid "not-found.no-permission.penpot-file"
-msgstr "فایل Penpot"
+msgstr "فایل Ostrae"
 
 #: src/app/main/ui/static.cljs:282, src/app/main/ui/static.cljs:314
 msgid "not-found.no-permission.project"
@@ -4430,7 +4427,7 @@ msgstr ""
 
 #: src/app/main/ui/onboarding/team_choice.cljs:251
 msgid "onboarding-v2.welcome.title"
-msgstr "به Penpot خوش آمدید!"
+msgstr "به Ostrae خوش آمدید!"
 
 #: src/app/main/ui/onboarding/team_choice.cljs:242
 msgid "onboarding.choice.team-up.continue-without-a-team"
@@ -4496,12 +4493,12 @@ msgstr "وایرفریم‌سازی"
 
 #: src/app/main/ui/onboarding/questions.cljs:116
 msgid "onboarding.questions.step1.question1"
-msgstr "از Penpot برای چه کاری استفاده خواهید کرد؟"
+msgstr "از Ostrae برای چه کاری استفاده خواهید کرد؟"
 
 #: src/app/main/ui/onboarding/questions.cljs:112
 msgid "onboarding.questions.step1.subtitle"
 msgstr ""
-"کمی دربارهٔ خودتان به ما بگویید تا کمک کنیم Penpot برای شما بهتر کار کند. "
+"کمی دربارهٔ خودتان به ما بگویید تا کمک کنیم Ostrae برای شما بهتر کار کند. "
 "پاسخ‌های شما به ما کمک می‌کند ویژگی‌های جدید را اولویت‌بندی کنیم و برای "
 "شروع، شما را در مسیر درست قرار دهیم."
 
@@ -4568,7 +4565,7 @@ msgstr "ایجاد تیم"
 #: src/app/main/ui/onboarding/team_choice.cljs:54
 msgid "onboarding.team-modal.create-team-desc"
 msgstr ""
-"تیم به شما اجازه می‌دهد با سایر کاربران Penpot که روی همان فایل‌ها و "
+"تیم به شما اجازه می‌دهد با سایر کاربران Ostrae که روی همان فایل‌ها و "
 "پروژه‌ها کار می‌کنند همکاری کنید."
 
 #: src/app/main/ui/onboarding/team_choice.cljs:58
@@ -5118,7 +5115,7 @@ msgstr "انجام دوباره"
 #: src/app/main/ui/settings/shortcuts.cljs:530
 msgid "shortcuts.reload-hint"
 msgstr ""
-"پس از ویرایش میانبرها، برای اعمال تغییرات هر زبانهٔ باز دیگر Penpot را "
+"پس از ویرایش میانبرها، برای اعمال تغییرات هر زبانهٔ باز دیگر Ostrae را "
 "دوباره بارگیری کنید."
 
 #: src/app/main/data/workspace/shortcuts.cljs:198
@@ -5545,9 +5542,7 @@ msgstr "پرداخت تکمیل نشد. هر زمان آماده بودید دو
 
 #: src/app/main/ui/settings/subscription.cljs:438, src/app/main/ui/settings/subscription.cljs:458
 msgid "subscription.error.nitrate.checkout-failed"
-msgstr ""
-"پرداخت تکمیل نشد. لطفاً دوباره امتحان کنید. اگر مشکل ادامه داشت، با ما تماس "
-"بگیرید: support@penpot.app."
+msgstr "پرداخت تکمیل نشد. لطفاً دوباره امتحان کنید. اگر مشکل ادامه داشت، با ما تماس بگیرید: support@ostrae.ai."
 
 #: src/app/main/ui/settings/sidebar.cljs:122, src/app/main/ui/settings/subscription.cljs:564, src/app/main/ui/settings/subscription.cljs:625
 msgid "subscription.labels"
@@ -5638,9 +5633,6 @@ msgstr "افزودن جزئیات پرداخت"
 #: src/app/main/ui/settings/subscription.cljs:343
 msgid "subscription.settings.management-dialog.step-2-description"
 msgstr ""
-"اکنون جزئیات پرداخت خود را اضافه کنید تا پس از دورهٔ آزمایشی اشتراکتان بدون "
-"مشکل ادامه یابد و همچنان از پروژهٔ متن‌باز ما پشتیبانی کنید. هنوز هزینه‌ای "
-"از شما دریافت نمی‌شود."
 
 #: src/app/main/ui/settings/subscription.cljs:351
 msgid "subscription.settings.management-dialog.step-2-skip-button"
@@ -5699,7 +5691,7 @@ msgstr ""
 
 #: src/app/main/ui/settings/subscription.cljs:737
 msgid "subscription.settings.member-since"
-msgstr "عضویت در Penpot از: %s"
+msgstr "عضویت در Ostrae از: %s"
 
 #: src/app/main/ui/settings/subscription.cljs:759, src/app/main/ui/settings/subscription.cljs:774, src/app/main/ui/settings/subscription.cljs:790, src/app/main/ui/settings/subscription.cljs:810
 msgid "subscription.settings.more-information"
@@ -5711,7 +5703,7 @@ msgstr "عضو سازمان / ماه"
 
 #: src/app/main/ui/settings/subscription.cljs:740
 msgid "subscription.settings.other-plans"
-msgstr "طرح‌های دیگر Penpot"
+msgstr "طرح‌های دیگر Ostrae"
 
 #: src/app/main/ui/settings/subscription.cljs:783
 msgid "subscription.settings.price-organization-month"
@@ -5781,7 +5773,7 @@ msgstr "از طرحتان لذت ببرید!"
 
 #: src/app/main/ui/settings/subscription.cljs:404
 msgid "subscription.settings.success.dialog.thanks"
-msgstr "از انتخاب طرح %s Penpot سپاسگزاریم!"
+msgstr "از انتخاب طرح %s Ostrae سپاسگزاریم!"
 
 #: src/app/main/ui/settings/subscription.cljs:401
 msgid "subscription.settings.success.dialog.title"
@@ -5838,79 +5830,79 @@ msgstr[1] "%s دعوت انتخاب‌شده"
 
 #: src/app/main/ui/dashboard/files.cljs:219
 msgid "title.dashboard.files"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:55
 msgid "title.dashboard.font-providers"
-msgstr "ارائه‌دهندگان فونت - %s - Penpot"
+msgstr "ارائه‌دهندگان فونت - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:54
 msgid "title.dashboard.fonts"
-msgstr "فونت‌ها - %s - Penpot"
+msgstr "فونت‌ها - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/projects.cljs:375
 msgid "title.dashboard.projects"
-msgstr "پروژه‌ها - %s - Penpot"
+msgstr "پروژه‌ها - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/search.cljs:51
 msgid "title.dashboard.search"
-msgstr "جستجو - %s - Penpot"
+msgstr "جستجو - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/libraries.cljs:62
 msgid "title.dashboard.shared-libraries"
-msgstr "کتابخانه‌های مشترک - %s - پن‌پات"
+msgstr "کتابخانه‌های مشترک - %s - Ostrae"
 
 #: src/app/main/ui/auth/verify_token.cljs:83, src/app/main/ui/auth.cljs:40
 msgid "title.default"
-msgstr "Penpot - طراحی آزاد برای تیم‌ها"
+msgstr "Ostrae - طراحی آزاد برای تیم‌ها"
 
 #: src/app/main/ui/settings/feedback.cljs:164
 msgid "title.settings.feedback"
-msgstr "بازخورد بدهید - Penpot"
+msgstr "بازخورد بدهید - Ostrae"
 
 #: src/app/main/ui/settings/integrations.cljs:642
 msgid "title.settings.integrations"
-msgstr "یکپارچه‌سازی‌ها - Penpot"
+msgstr "یکپارچه‌سازی‌ها - Ostrae"
 
 #: src/app/main/ui/settings/notifications.cljs:45
 msgid "title.settings.notifications"
-msgstr "اعلان‌ها - Penpot"
+msgstr "اعلان‌ها - Ostrae"
 
 #: src/app/main/ui/settings/options.cljs:129
 msgid "title.settings.options"
-msgstr "تنظیمات - Penpot"
+msgstr "تنظیمات - Ostrae"
 
 #: src/app/main/ui/settings/password.cljs:121
 msgid "title.settings.password"
-msgstr "رمزعبور - Penpot"
+msgstr "رمزعبور - Ostrae"
 
 #: src/app/main/ui/settings/profile.cljs:153
 msgid "title.settings.profile"
-msgstr "پروفایل - پن‌پات"
+msgstr "پروفایل - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1256
 msgid "title.team-invitations"
-msgstr "دعوت‌نامه‌ها - %s - Penpot"
+msgstr "دعوت‌نامه‌ها - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:636
 msgid "title.team-members"
-msgstr "اعضا - %s - پن‌پات"
+msgstr "اعضا - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1653
 msgid "title.team-settings"
-msgstr "تنظیمات - %s - پن‌پات"
+msgstr "تنظیمات - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1546
 msgid "title.team-webhooks"
-msgstr "وب‌هوک‌ها - %s - Penpot"
+msgstr "وب‌هوک‌ها - %s - Ostrae"
 
 #: src/app/main/ui/viewer.cljs:433
 msgid "title.viewer"
-msgstr "%s - حالت مشاهده - پن‌پات"
+msgstr "%s - حالت مشاهده - Ostrae"
 
 #: src/app/main/ui/workspace.cljs:240
 msgid "title.workspace"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/ds/controls/utilities/token_field.cljs:120, src/app/main/ui/workspace/sidebar/options/menus/token_typography_row.cljs:83, src/app/main/ui/workspace/sidebar/options/rows/color_row.cljs:172
 msgid "token-actions.detach-token"
@@ -5975,7 +5967,7 @@ msgstr "راهنمای رفع اشکال"
 #: src/app/main/ui/workspace/webgl_unavailable_modal.cljs:62
 msgid "webgl.modals.webgl-unavailable.message"
 msgstr ""
-"WebGL در مرورگر شما در دسترس نیست، در حالی که برای کارکرد Penpot لازم است. "
+"WebGL در مرورگر شما در دسترس نیست، در حالی که برای کارکرد Ostrae لازم است. "
 "لطفاً تنظیمات مرورگر را بررسی کنید و/یا زبانه‌های سنگین گرافیکی را ببندید."
 
 #: src/app/main/ui/workspace/webgl_unavailable_modal.cljs:58
@@ -6955,7 +6947,7 @@ msgstr "ساختار زیر را امتحان کنید:"
 #: src/app/main/ui/workspace/sidebar/options/menus/variants_help_modal.cljs:54
 msgid "workspace.options.component.variants-help-modal.intro"
 msgstr ""
-"برای حفظ تغییرات هنگام جابه‌جایی بین گونه‌ها، Penpot لایه‌هایی را که موارد "
+"برای حفظ تغییرات هنگام جابه‌جایی بین گونه‌ها، Ostrae لایه‌هایی را که موارد "
 "زیر را دارند به هم متصل می‌کند:"
 
 #: src/app/main/ui/workspace/sidebar/options/menus/variants_help_modal.cljs:91
@@ -9319,9 +9311,7 @@ msgstr "باز کردن منوی نسخه"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr ""
-"اگر می‌خواهید این حد را افزایش دهید، به نشانی [support@penpot.app](%s) برای "
-"ما بنویسید"
+msgstr "اگر می‌خواهید این حد را افزایش دهید، به نشانی [support@ostrae.ai](%s) برای ما بنویسید"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"

@@ -37,20 +37,24 @@
 
 (def presets
   {:assets
-   {:del #{:sitemap :layers :document-history}
+   {:del #{:sitemap :layers :document-history :ai}
     :add #{:assets}}
 
    :document-history
-   {:del #{:assets :layers :sitemap}
+   {:del #{:assets :layers :sitemap :ai}
     :add #{:document-history}}
 
    :layers
-   {:del #{:document-history :assets}
+   {:del #{:document-history :assets :ai}
     :add #{:sitemap :layers}}
 
    :tokens
-   {:del #{:sitemap :layers :document-history :assets}
-    :add #{:tokens}}})
+   {:del #{:sitemap :layers :document-history :assets :ai}
+    :add #{:tokens}}
+
+   :ai
+   {:del #{:sitemap :layers :document-history :assets :tokens}
+    :add #{:ai}}})
 
 (def valid-options-mode
   #{:design :prototype :inspect :debug})

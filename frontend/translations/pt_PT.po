@@ -48,8 +48,6 @@ msgstr "Inicia a sessão aqui."
 #: src/app/main/ui/auth/login.cljs:298
 msgid "auth.login-tagline"
 msgstr ""
-"O Penpot é a ferramenta de desenho gratuita e de código aberto para "
-"colaboração entre Design e Código"
 
 #: src/app/main/ui/auth/login.cljs:255
 msgid "auth.login-with-github-submit"
@@ -158,7 +156,7 @@ msgstr "Publicar"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "Todos os utilizadores Penpot"
+msgstr "Todos os utilizadores Ostrae"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"
@@ -235,7 +233,7 @@ msgstr "Gestão da equipa"
 #: src/app/main/ui/dashboard/projects.cljs:97
 msgid "dasboard.team-hero.text"
 msgstr ""
-"O Penpot é destinado a equipas. Convida colegas para colaborarem em "
+"O Ostrae é destinado a equipas. Convida colegas para colaborarem em "
 "projetos e ficheiros"
 
 #: src/app/main/ui/dashboard/projects.cljs:95
@@ -268,7 +266,7 @@ msgstr "Afixar esta versão"
 
 #: src/app/main/ui/components/context_menu_a11y.cljs:304
 msgid "dashboard.default-team-name"
-msgstr "O teu Penpot"
+msgstr "O teu Ostrae"
 
 #: src/app/main/ui/dashboard/organization_team_switch_menus.cljs:227, src/app/main/ui/dashboard/team_form.cljs:157
 msgid "dashboard.delete-team"
@@ -276,7 +274,7 @@ msgstr "Eliminar equipa"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:329, src/app/main/ui/workspace/main_menu.cljs:738
 msgid "dashboard.download-binary-file"
-msgstr "Descarregar ficheiro Penpot (.penpot)"
+msgstr "Descarregar ficheiro Ostrae (.ostrae)"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:302, src/app/main/ui/dashboard/project_menu.cljs:94
 msgid "dashboard.duplicate"
@@ -305,10 +303,7 @@ msgstr "Ainda não existem ficheiros."
 #: src/app/main/ui/dashboard/placeholder.cljs:117
 #, markdown
 msgid "dashboard.empty-placeholder-libraries"
-msgstr ""
-"As bibliotecas adicionadas ao projeto irão aparecer aqui. Tenta partilhar "
-"os teus ficheiros ou adiciona algumas das nossas [Bibliotecas e "
-"templates](https://penpot.app/libraries-templates)."
+msgstr "As bibliotecas adicionadas ao projeto irão aparecer aqui. Tenta partilhar os teus ficheiros."
 
 #: src/app/main/ui/dashboard/placeholder.cljs:113
 msgid "dashboard.empty-placeholder-libraries-subtitle-viewer-role"
@@ -336,7 +331,7 @@ msgstr "Importar um ficheiro"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:52
 msgid "dashboard.empty-project.import-penpot"
-msgstr "Importar um ficheiro .penpot"
+msgstr "Importar um ficheiro .ostrae"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:44
 msgid "dashboard.empty-project.start"
@@ -344,7 +339,7 @@ msgstr "Começa a criar coisas incríveis"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:279
 msgid "dashboard.export-binary-multi"
-msgstr "Descarrega %s ficheiros Penpot (.penpot)"
+msgstr "Descarrega %s ficheiros Ostrae (.ostrae)"
 
 #: src/app/main/ui/workspace/main_menu.cljs:746
 msgid "dashboard.export-frames"
@@ -370,7 +365,7 @@ msgstr ""
 
 #: src/app/main/ui/exports/assets.cljs:175
 msgid "dashboard.export-shapes.how-to-link"
-msgstr "Informações sobre como definir exportações no Penpot."
+msgstr "Informações sobre como definir exportações no Ostrae."
 
 #: src/app/main/ui/exports/assets.cljs:170
 msgid "dashboard.export-shapes.no-elements"
@@ -413,8 +408,8 @@ msgstr ""
 msgid "dashboard.fonts.hero-text2"
 msgstr ""
 "Deves carregar tipos de letra que possuas or tenhas licença para utilizar "
-"no Penpot. Sabe mais na secção de Direitos de Conteúdos dos [Termos de "
-"serviço do Penpot](%s). Podes também ler mais sobre [licenciamento de "
+"no Ostrae. Sabe mais na secção de Direitos de Conteúdos dos [Termos de "
+"serviço do Ostrae](%s). Podes também ler mais sobre [licenciamento de "
 "fontes](https://www.typography.com/faq)."
 
 #: src/app/main/ui/dashboard/fonts.cljs:245
@@ -433,7 +428,7 @@ msgstr ""
 
 #: src/app/main/ui/dashboard/project_menu.cljs:110
 msgid "dashboard.import"
-msgstr "Importar ficheiros Penpot"
+msgstr "Importar ficheiros Ostrae"
 
 #: src/app/main/data/imports.cljs:272, src/app/main/data/imports.cljs:275, src/app/main/ui/dashboard/import.cljs:343
 msgid "dashboard.import.analyze-error"
@@ -785,7 +780,7 @@ msgstr "Webhook criado com sucesso."
 msgid "dashboard.webhooks.description"
 msgstr ""
 "Os webhooks são uma forma simples de permitir a outros sites e aplicações "
-"serem notificados quando acontecem certas ações no Penpot. Enviaremos um "
+"serem notificados quando acontecem certas ações no Ostrae. Enviaremos um "
 "pedido POST para cada um dos URLs que forneceres."
 
 #: src/app/main/ui/dashboard/team.cljs:1562
@@ -896,7 +891,7 @@ msgstr "O e-mail «%s» foi denunciado como spam ou devolvido permanentemente."
 msgid "errors.feature-mismatch"
 msgstr ""
 "Parece que estás a abrir um ficheiro que tem a funcionalidade '%s' ativada, "
-"mas a versão do teu Penpot não a suporta, ou está desativada."
+"mas a versão do teu Ostrae não a suporta, ou está desativada."
 
 #: src/app/main/errors.cljs:994, src/app/main/errors.cljs:1008
 msgid "errors.feature-not-supported"
@@ -1083,7 +1078,7 @@ msgstr ""
 
 #: src/app/main/ui/settings/feedback.cljs:152
 msgid "feedback.discourse-title"
-msgstr "Comunidade Penpot"
+msgstr "Comunidade Ostrae"
 
 #: src/app/main/ui/settings/feedback.cljs:106
 msgid "feedback.subject"
@@ -1194,7 +1189,7 @@ msgstr "Maiúsculas"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:235
 msgid "inspect.empty.help"
-msgstr "Se quiseres saber mais sobre a inspeção, visita o centro de ajuda do Penpot"
+msgstr "Se quiseres saber mais sobre a inspeção, visita o centro de ajuda do Ostrae"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:233
 msgid "inspect.empty.select"
@@ -1354,7 +1349,7 @@ msgstr "Continuar"
 
 #: src/app/main/ui/auth/login_modal.cljs:89
 msgid "labels.continue-with-penpot"
-msgstr "Podes continuar com uma conta Penpot"
+msgstr "Podes continuar com uma conta Ostrae"
 
 #: src/app/main/ui/inspect/attributes/common.cljs:101
 msgid "labels.copy-color"
@@ -1874,7 +1869,7 @@ msgstr "Protótipos Interativos"
 
 #: src/app/main/ui/ds/product/loader.cljs:33
 msgid "loader.tips.07.message"
-msgstr "O Penpot usa SVG e CSS para um desenvolvimento fluido."
+msgstr "O Ostrae usa SVG e CSS para um desenvolvimento fluido."
 
 #: src/app/main/ui/ds/product/loader.cljs:32
 msgid "loader.tips.07.title"
@@ -2357,8 +2352,6 @@ msgstr "Erro 404"
 #: src/app/main/ui/static.cljs:171
 msgid "not-found.login.free"
 msgstr ""
-"O Penpot é a ferramenta de design gratuita e de código aberto para a "
-"colaboração entre designers e programadores"
 
 #: src/app/main/ui/auth/recovery_request.cljs:112
 msgid "not-found.login.sent-recovery"
@@ -2374,11 +2367,11 @@ msgstr "Inscreve-te gratuitamente"
 
 #: src/app/main/ui/static.cljs:188
 msgid "not-found.login.start-using"
-msgstr "E começa a usar o Penpot em poucos segundos!"
+msgstr "E começa a usar o Ostrae em poucos segundos!"
 
 #: src/app/main/ui/static.cljs:74
 msgid "not-found.made-with-love"
-msgstr "Feito com AMOR e código aberto"
+msgstr ""
 
 #: src/app/main/ui/static.cljs:287
 msgid "not-found.no-permission.already-requested.file"
@@ -2408,11 +2401,11 @@ msgstr "Não tens acesso a este ficheiro."
 
 #: src/app/main/ui/static.cljs:61, src/app/main/ui/static.cljs:283, src/app/main/ui/static.cljs:289, src/app/main/ui/static.cljs:295, src/app/main/ui/static.cljs:301, src/app/main/ui/static.cljs:310, src/app/main/ui/static.cljs:319, src/app/main/ui/static.cljs:565
 msgid "not-found.no-permission.go-dashboard"
-msgstr "Ir para o teu Penpot"
+msgstr "Ir para o teu Ostrae"
 
 #: src/app/main/ui/static.cljs:485, src/app/main/ui/static.cljs:498
 msgid "not-found.no-permission.penpot-file"
-msgstr "Ficheiro do Penpot"
+msgstr "Ficheiro do Ostrae"
 
 #: src/app/main/ui/static.cljs:484, src/app/main/ui/static.cljs:496
 msgid "not-found.no-permission.project-name"
@@ -2458,7 +2451,7 @@ msgstr ""
 
 #: src/app/main/ui/onboarding/team_choice.cljs:251
 msgid "onboarding-v2.welcome.title"
-msgstr "Bem-vindo ao Penpot!"
+msgstr "Bem-vindo ao Ostrae!"
 
 #: src/app/main/ui/onboarding/team_choice.cljs:242
 msgid "onboarding.choice.team-up.continue-without-a-team"
@@ -2510,12 +2503,12 @@ msgstr "Wireframing"
 
 #: src/app/main/ui/onboarding/questions.cljs:116
 msgid "onboarding.questions.step1.question1"
-msgstr "Para que fim vais usar o Penpot?"
+msgstr "Para que fim vais usar o Ostrae?"
 
 #: src/app/main/ui/onboarding/questions.cljs:112
 msgid "onboarding.questions.step1.subtitle"
 msgstr ""
-"Conta-nos um pouco sobre ti para que possamos fazer com que o Penpot se "
+"Conta-nos um pouco sobre ti para que possamos fazer com que o Ostrae se "
 "adapte a ti. As tuas respostas ajudar-nos-ão a priorizar novas "
 "funcionalidades e indicar-te o melhor caminho para começar."
 
@@ -2558,7 +2551,7 @@ msgstr "Cria uma equipa"
 #: src/app/main/ui/onboarding/team_choice.cljs:54
 msgid "onboarding.team-modal.create-team-desc"
 msgstr ""
-"Uma equipa permite que colabores com outros utilizadores do Penpot "
+"Uma equipa permite que colabores com outros utilizadores do Ostrae "
 "trabalhando nos mesmos ficheiros e projetos."
 
 #: src/app/main/ui/onboarding/team_choice.cljs:58
@@ -3217,75 +3210,75 @@ msgstr "Zoom para selecionados"
 
 #: src/app/main/ui/dashboard/files.cljs:219
 msgid "title.dashboard.files"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:55
 msgid "title.dashboard.font-providers"
-msgstr "Provedores de fonte - %s - Penpot"
+msgstr "Provedores de fonte - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:54
 msgid "title.dashboard.fonts"
-msgstr "Fontes - %s - Penpot"
+msgstr "Fontes - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/projects.cljs:375
 msgid "title.dashboard.projects"
-msgstr "Projetos - %s - Penpot"
+msgstr "Projetos - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/search.cljs:51
 msgid "title.dashboard.search"
-msgstr "Pesquisa - %s - Penpot"
+msgstr "Pesquisa - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/libraries.cljs:62
 msgid "title.dashboard.shared-libraries"
-msgstr "Bibliotecas partilhadas - %s - Penpot"
+msgstr "Bibliotecas partilhadas - %s - Ostrae"
 
 #: src/app/main/ui/auth/verify_token.cljs:83, src/app/main/ui/auth.cljs:40
 msgid "title.default"
-msgstr "Penpot - Liberdade de Design para Equipas"
+msgstr "Ostrae - Liberdade de Design para Equipas"
 
 #: src/app/main/ui/settings/feedback.cljs:164
 msgid "title.settings.feedback"
-msgstr "Dá feedback - Penpot"
+msgstr "Dá feedback - Ostrae"
 
 #: src/app/main/ui/settings/notifications.cljs:45
 msgid "title.settings.notifications"
-msgstr "Notificações - Penpot"
+msgstr "Notificações - Ostrae"
 
 #: src/app/main/ui/settings/options.cljs:129
 msgid "title.settings.options"
-msgstr "Definições - Penpot"
+msgstr "Definições - Ostrae"
 
 #: src/app/main/ui/settings/password.cljs:121
 msgid "title.settings.password"
-msgstr "Palavra-passe - Penpot"
+msgstr "Palavra-passe - Ostrae"
 
 #: src/app/main/ui/settings/profile.cljs:153
 msgid "title.settings.profile"
-msgstr "Perfil - Penpot"
+msgstr "Perfil - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1256
 msgid "title.team-invitations"
-msgstr "Convites - %s - Penpot"
+msgstr "Convites - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:636
 msgid "title.team-members"
-msgstr "Membros - %s - Penpot"
+msgstr "Membros - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1653
 msgid "title.team-settings"
-msgstr "Definições - %s - Penpot"
+msgstr "Definições - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1546
 msgid "title.team-webhooks"
-msgstr "Webhooks - %s - Penpot"
+msgstr "Webhooks - %s - Ostrae"
 
 #: src/app/main/ui/viewer.cljs:433
 msgid "title.viewer"
-msgstr "%s - Modo visualizador - Penpot"
+msgstr "%s - Modo visualizador - Ostrae"
 
 #: src/app/main/ui/workspace.cljs:240
 msgid "title.workspace"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/viewer.cljs:583
 msgid "viewer.empty-state"

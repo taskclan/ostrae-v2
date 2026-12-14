@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 230" width="460" height="230" fill="none" role="img" aria-label="Team collaborating on an Ostrae design file">
+  <defs>
+    <radialGradient id="team-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(230 118) scale(230 130)">
+      <stop offset="0%" stop-color="#7c23c9" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#7c23c9" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="team-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#17141c" fill-opacity="0.12"/>
+    </pattern>
+    <filter id="team-shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#17141c" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="460" height="230" rx="16" fill="#f4f3f0"/>
+  <rect width="460" height="230" rx="16" fill="url(#team-dots)"/>
+  <ellipse cx="230" cy="118" rx="230" ry="130" fill="url(#team-glow)"/>
+
+  <!-- Shared design artboard -->
+  <g filter="url(#team-shadow)">
+    <rect x="130" y="40" width="200" height="130" rx="10" fill="#ffffff" stroke="#e5ddf2" stroke-width="1.5"/>
+    <rect x="186" y="49" width="88" height="7" rx="3.5" fill="#e5ddf2"/>
+    <!-- Purple card -->
+    <rect x="146" y="66" width="70" height="50" rx="8" fill="#7c23c9"/>
+    <circle cx="181" cy="91" r="10" fill="#d7f55b"/>
+    <!-- Light content card -->
+    <rect x="226" y="66" width="88" height="50" rx="8" fill="#e5ddf2"/>
+    <rect x="236" y="78" width="56" height="6" rx="3" fill="#17141c" fill-opacity="0.7"/>
+    <rect x="236" y="90" width="40" height="5" rx="2.5" fill="#8b829c"/>
+    <rect x="236" y="102" width="30" height="12" rx="6" fill="#c06cf0"/>
+    <!-- Vector path with handles -->
+    <path d="M146 146 C168 118, 206 160, 226 128" stroke="#7c23c9" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="146" y1="146" x2="158" y2="124" stroke="#c06cf0" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <line x1="226" y1="128" x2="214" y2="152" stroke="#c06cf0" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle cx="158" cy="124" r="3.5" fill="#ffffff" stroke="#7c23c9" stroke-width="1.8"/>
+    <rect x="222" y="148" width="8" height="8" rx="2" fill="#ffffff" stroke="#7c23c9" stroke-width="1.8"/>
+    <!-- Selection frame -->
+    <rect x="222" y="62" width="96" height="58" stroke="#7c23c9" stroke-width="1.5"/>
+    <rect x="216" y="56" width="7" height="7" rx="1.5" fill="#ffffff" stroke="#7c23c9" stroke-width="1.5"/>
+    <rect x="311" y="56" width="7" height="7" rx="1.5" fill="#ffffff" stroke="#7c23c9" stroke-width="1.5"/>
+    <rect x="216" y="117" width="7" height="7" rx="1.5" fill="#ffffff" stroke="#7c23c9" stroke-width="1.5"/>
+    <rect x="311" y="117" width="7" height="7" rx="1.5" fill="#ffffff" stroke="#7c23c9" stroke-width="1.5"/>
+  </g>
+
+  <!-- Collaborators -->
+  <!-- Left collaborator -->
+  <path d="M22 230 C22 190 40 170 64 170 C88 170 106 190 106 230 Z" fill="#7c23c9"/>
+  <circle cx="64" cy="146" r="19" fill="#17141c"/>
+  <path d="M56 146 Q64 152 72 146" stroke="#d7f55b" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Right collaborator -->
+  <path d="M354 230 C354 190 372 170 396 170 C420 170 438 190 438 230 Z" fill="#c06cf0"/>
+  <circle cx="396" cy="146" r="19" fill="#17141c"/>
+  <path d="M388 146 Q396 152 404 146" stroke="#d7f55b" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Dashed links from collaborators to the artboard -->
+  <path d="M106 196 C116 190, 120 178, 130 170" stroke="#7c23c9" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M354 196 C344 190, 340 178, 330 170" stroke="#c06cf0" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- Multiplayer cursors -->
+  <g filter="url(#team-shadow)" transform="translate(96 84)">
+    <path d="M2 2 L10 26 L14.5 16.5 L24 12 Z" fill="#7c23c9" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="18" y="18" width="58" height="22" rx="11" fill="#7c23c9"/>
+    <rect x="30" y="26" width="34" height="5" rx="2.5" fill="#ffffff"/>
+  </g>
+  <g filter="url(#team-shadow)" transform="translate(274 98)">
+    <path d="M2 2 L10 26 L14.5 16.5 L24 12 Z" fill="#d7f55b" stroke="#17141c" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="18" y="18" width="58" height="22" rx="11" fill="#17141c"/>
+    <rect x="30" y="26" width="34" height="5" rx="2.5" fill="#f4f3f0"/>
+  </g>
+
+  <!-- Accents -->
+  <path d="M424 36 L427 45 L436 48 L427 51 L424 60 L421 51 L412 48 L421 45 Z" fill="#7c23c9" fill-opacity="0.75"/>
+  <circle cx="40" cy="58" r="5" fill="#d7f55b" stroke="#17141c" stroke-width="1.5"/>
+  <circle cx="420" cy="196" r="4" fill="#c06cf0" fill-opacity="0.7"/>
+  <rect x="92" y="206" width="12" height="12" rx="3" fill="#7c23c9" fill-opacity="0.2"/>
+  <rect x="112" y="206" width="12" height="12" rx="3" fill="#d7f55b" stroke="#17141c" stroke-width="1.2"/>
+</svg>

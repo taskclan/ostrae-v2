@@ -96,8 +96,11 @@
                      %
                      heads))))
 
-(defn copy-selected
-  []
+(defn get-copied-shapes-data
+  "Observable with the `:copied-shapes` data for `selected` as copying
+  encodes it: the shapes with their children, images inlined as data
+  URIs. Templates store the same data, so using one is a paste."
+  [state selected]
   (letfn [(sort-selected [state data]
             (let [selected (dsh/lookup-selected state)
                   objects  (dsh/lookup-page-objects state)
@@ -182,9 +185,42 @@
                             ;; FIXME
                             (dsh/lookup-page state)
                             selected
-                            data))
+                            data))]
 
-          (on-copy-error [error]
+    (let [objects  (dsh/lookup-page-objects state)
+          features (-> (get state :features)
+                       (set/difference cfeat/frontend-only-features))
+
+          file-id  (:current-file-id state)
+          frame-id (cfh/common-parent-frame objects selected)
+          file     (dsh/lookup-file state file-id)
+          version  (get file :version)
+
+          geometry (dwtxt/copied-text-geometry state objects selected)
+
+          initial  (cond-> {:type :copied-shapes
+                            :features features
+                            :version version
+                            :file-id file-id
+                            :team-id (:current-team-id state)
+                            :selected selected
+                            :objects {}
+                            :images #{}}
+                     (some? geometry)
+                     (assoc :text-geometry geometry))
+
+          shapes   (->> (cfh/selected-with-children objects selected)
+                        (keep (d/getf objects)))]
+
+      (->> (rx/from shapes)
+           (rx/merge-map (partial prepare-object objects frame-id))
+           (rx/reduce (partial collect-data state) initial)
+           (rx/map (partial sort-selected state))
+           (rx/map (partial advance-copies-from-state state selected))))))
+
+(defn copy-selected
+  []
+  (letfn [(on-copy-error [error]
             (js/console.error "clipboard blocked:" error)
             (rx/empty))]
 
@@ -200,30 +236,7 @@
 
             (let [objects  (dsh/lookup-page-objects state)
                   selected (->> (dsh/lookup-selected state)
-                                (cfh/clean-loops objects))
-                  features (-> (get state :features)
-                               (set/difference cfeat/frontend-only-features))
-
-                  file-id  (:current-file-id state)
-                  frame-id (cfh/common-parent-frame objects selected)
-                  file     (dsh/lookup-file state file-id)
-                  version  (get file :version)
-
-                  geometry (dwtxt/copied-text-geometry state objects selected)
-
-                  initial  (cond-> {:type :copied-shapes
-                                    :features features
-                                    :version version
-                                    :file-id file-id
-                                    :team-id (:current-team-id state)
-                                    :selected selected
-                                    :objects {}
-                                    :images #{}}
-                             (some? geometry)
-                             (assoc :text-geometry geometry))
-
-                  shapes   (->> (cfh/selected-with-children objects selected)
-                                (keep (d/getf objects)))]
+                                (cfh/clean-loops objects))]
 
               ;; The clipboard API doesn't handle well asynchronous calls because it expects to use
               ;; the clipboard in an user interaction. If you do an async call the callback is outside
@@ -235,11 +248,7 @@
                 (let [resolve-data-promise
                       (p/create
                        (fn [resolve reject]
-                         (->> (rx/from shapes)
-                              (rx/merge-map (partial prepare-object objects frame-id))
-                              (rx/reduce (partial collect-data state) initial)
-                              (rx/map (partial sort-selected state))
-                              (rx/map (partial advance-copies-from-state state selected))
+                         (->> (get-copied-shapes-data state selected)
                               (rx/map #(t/encode-str % {:type :json-verbose}))
                               (rx/map #(wapi/create-blob % "text/plain"))
                               (rx/subs! resolve reject))))]
@@ -250,11 +259,7 @@
                 ;; FIXME: this is to support Firefox versions below 116 that don't support
                 ;; `ClipboardItem` after the version 116 is less common we could remove this.
                 ;; https://caniuse.com/?search=ClipboardItem
-                (->> (rx/from shapes)
-                     (rx/merge-map (partial prepare-object objects frame-id))
-                     (rx/reduce (partial collect-data state) initial)
-                     (rx/map (partial sort-selected state))
-                     (rx/map (partial advance-copies-from-state state selected))
+                (->> (get-copied-shapes-data state selected)
                      (rx/map #(t/encode-str % {:type :json-verbose}))
                      (rx/map clipboard/to-clipboard)
                      (rx/catch on-copy-error)
@@ -654,6 +659,12 @@
                      (rx/map paste-shapes)))
               nil)
             (rx/empty)))))))
+
+(defn paste-copied-shapes
+  "Paste `:copied-shapes` data (as `get-copied-shapes-data` builds it)
+  into the open page, as if it came from the clipboard."
+  [pdata]
+  (paste-transit-shapes pdata))
 
 (defn- paste-transit-props
   [pdata]

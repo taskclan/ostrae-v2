@@ -16,6 +16,7 @@
 (def ^:svg-id brand-github "brand-github")
 (def ^:svg-id brand-gitlab "brand-gitlab")
 (def ^:svg-id brand-google "brand-google")
+(def ^:svg-id brand-taskclan "brand-taskclan")
 (def ^:svg-id loader "loader")
 (def ^:svg-id logo-error-screen "logo-error-screen")
 (def ^:svg-id logo-nitrate-unavailable "logo-nitrate-unavailable")

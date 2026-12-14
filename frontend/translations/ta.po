@@ -133,7 +133,7 @@ msgstr "வெளியிடுங்கள்"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "அனைத்து Penpot பயனர்களும்"
+msgstr "அனைத்து Ostrae பயனர்களும்"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"

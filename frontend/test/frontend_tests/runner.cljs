@@ -56,6 +56,7 @@
    [frontend-tests.data.workspace-pages-test]
    [frontend-tests.data.workspace-path-edition-test]
    [frontend-tests.data.workspace-position-data-test]
+   [frontend-tests.data.workspace-reflow-signals-test]
    [frontend-tests.data.workspace-reflow-test]
    [frontend-tests.data.workspace-remove-layout-wasm-test]
    [frontend-tests.data.workspace-shape-layout-test]
@@ -69,6 +70,7 @@
    [frontend-tests.data.workspace-variant-rename-test]
    [frontend-tests.data.workspace-variants-test]
    [frontend-tests.data.workspace-versions-test]
+   [frontend-tests.data.workspace-video-test]
    [frontend-tests.data.workspace-wasm-text-test]
    [frontend-tests.debug-logging-test]
    [frontend-tests.errors-governor-test]
@@ -134,6 +136,7 @@
    [frontend-tests.render-wasm.call-test]
    [frontend-tests.render-wasm.fonts-test]
    [frontend-tests.render-wasm.modifiers-test]
+   [frontend-tests.render-wasm.pending-faces-test]
    [frontend-tests.render-wasm.process-objects-test]
    [frontend-tests.render-wasm.serialization-test]
    [frontend-tests.render-wasm.set-objects-async-test]
@@ -200,6 +203,7 @@
    [frontend-tests.ui.inspect-stroke-tokens-test]
    [frontend-tests.ui.inspect-text-list-test]
    [frontend-tests.ui.jobs-progress-test]
+   [frontend-tests.ui.kin-panel-events-test]
    [frontend-tests.ui.layout-container-multiple-test]
    [frontend-tests.ui.layout-item-sizing-test]
    [frontend-tests.ui.mcp-authorize-test]
@@ -207,6 +211,7 @@
    [frontend-tests.ui.measures-menu-props-test]
    [frontend-tests.ui.options-path-editing-test]
    [frontend-tests.ui.organization-team-switch-test]
+   [frontend-tests.ui.pending-template-test]
    [frontend-tests.ui.routes-test]
    [frontend-tests.ui.scale-sidebar-test]
    [frontend-tests.ui.settings-password-schema-test]
@@ -220,9 +225,12 @@
    [frontend-tests.ui.subscription-dashboard-test]
    [frontend-tests.ui.subscription-test]
    [frontend-tests.ui.team-container-test]
+   [frontend-tests.ui.template-gallery-test]
    [frontend-tests.ui.text-attrs-multiple-test]
    [frontend-tests.ui.text-styles-test]
    [frontend-tests.ui.truncated-text-test]
+   [frontend-tests.ui.video-overlay-test]
+   [frontend-tests.ui.video-sound-library-test]
    [frontend-tests.ui.viewport-texts-html-test]
    [frontend-tests.ui.viewport-top-bar-test]
    [frontend-tests.ui.workspace-libraries-test]
@@ -319,6 +327,7 @@
    'frontend-tests.data.workspace-pages-test
    'frontend-tests.data.workspace-path-edition-test
    'frontend-tests.data.workspace-position-data-test
+   'frontend-tests.data.workspace-reflow-signals-test
    'frontend-tests.data.workspace-reflow-test
    'frontend-tests.data.workspace-remove-layout-wasm-test
    'frontend-tests.data.workspace-shape-layout-test
@@ -332,6 +341,7 @@
    'frontend-tests.data.workspace-variant-rename-test
    'frontend-tests.data.workspace-variants-test
    'frontend-tests.data.workspace-versions-test
+   'frontend-tests.data.workspace-video-test
    'frontend-tests.data.workspace-wasm-text-test
    'frontend-tests.debug-logging-test
    'frontend-tests.errors-governor-test
@@ -396,6 +406,7 @@
    'frontend-tests.render-wasm.modifiers-test
    'frontend-tests.render-wasm.fonts-test
    'frontend-tests.render-wasm.process-objects-test
+   'frontend-tests.render-wasm.pending-faces-test
    'frontend-tests.render-wasm.serialization-test
    'frontend-tests.render-wasm.set-objects-async-test
    'frontend-tests.render-wasm.shape-proxy-test
@@ -439,6 +450,9 @@
    'frontend-tests.tokens.logic.tokens-status-test
    'frontend-tests.tokens.workspace-tokens-remap-test
    'frontend-tests.ui.check-updates-test
+   'frontend-tests.ui.kin-panel-events-test
+   'frontend-tests.ui.pending-template-test
+   'frontend-tests.ui.template-gallery-test
    'frontend-tests.ui.color-selection-test
    'frontend-tests.ui.color-token-position-test
    'frontend-tests.ui.colorpicker-token-set-order-test
@@ -487,6 +501,8 @@
    'frontend-tests.ui.text-attrs-multiple-test
    'frontend-tests.ui.text-styles-test
    'frontend-tests.ui.truncated-text-test
+   'frontend-tests.ui.video-overlay-test
+   'frontend-tests.ui.video-sound-library-test
    'frontend-tests.ui.viewport-texts-html-test
    'frontend-tests.ui.viewport-top-bar-test
    'frontend-tests.ui.workspace-libraries-test

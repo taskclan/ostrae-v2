@@ -4,62 +4,38 @@
 //
 // Copyright (c) KALEIDOS SUBSIDIARY SL
 
-// refactor/ stays for the modal placeholders (%modal-*), which move with
-// the modals refactor.
-@use "refactor/common-refactor.scss" as deprecated;
 @use "ds/typography.scss" as *;
 @use "ds/_borders.scss" as *;
 @use "ds/spacing.scss" as *;
 @use "ds/_sizes.scss" as *;
 @use "ds/_utils.scss" as *;
 
-.dashboard-section {
+.subscription-section {
   display: flex;
   inline-size: 100%;
   justify-content: center;
-  align-items: center;
 }
 
-.dashboard-content {
+.subscription-content {
   display: flex;
   flex-direction: column;
-  max-inline-size: $sz-500;
-  margin-block-end: var(--sp-xxxl);
-  inline-size: px2rem(580);
-  margin: px2rem(92) auto px2rem(120);
-  justify-content: center;
-}
-
-.membership-container {
-  margin-block-start: var(--sp-l);
-}
-
-.membership {
-  align-items: center;
-  display: flex;
-  margin-block-start: var(--sp-s);
-}
-
-.membership-date {
-  @include use-typography("body-small");
-
-  color: var(--color-foreground-secondary);
-  margin-inline-start: var(--sp-s);
-}
-
-.penpot-member {
-  color: var(--color-foreground-secondary);
-}
-
-.subscription-member {
-  color: var(--color-badge-premium);
+  gap: var(--sp-xxxl);
+  inline-size: 100%;
+  max-inline-size: px2rem(760);
+  margin: px2rem(72) auto px2rem(120);
+  padding-inline: var(--sp-xl);
 }
 
 .title-section {
   @include use-typography("title-large");
 
   color: var(--color-foreground-primary);
-  margin-block-end: var(--sp-xxl);
+}
+
+.plan-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-m);
 }
 
 .plan-section-title {
@@ -68,359 +44,203 @@
   color: var(--color-foreground-primary);
 }
 
-.plan-card {
-  border: $b-1 solid var(--color-background-quaternary);
-  border-radius: var(--sp-s);
-  margin-block-start: var(--sp-l);
-  padding: var(--sp-l);
+.plan-section-text {
+  @include use-typography("body-medium");
+
+  color: var(--color-foreground-secondary);
 }
 
-.plan-card-highlight {
-  background-color: var(--color-background-tertiary);
-  border: $b-1 solid var(--color-accent-select);
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(px2rem(220), 1fr));
+  gap: var(--sp-m);
+}
+
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-m);
+  padding: var(--sp-xl);
+  border: $b-1 solid var(--color-background-quaternary);
+  border-radius: $br-12;
+  background-color: var(--color-background-primary);
 }
 
 .plan-card-current {
-  border: $b-1 solid var(--color-foreground-secondary);
+  border-color: var(--color-accent-primary);
+  background-color: var(--color-background-secondary);
 }
 
 .plan-card-header {
   display: flex;
-  justify-content: space-between;
-  margin-block-end: var(--sp-m);
+  flex-direction: column;
+  gap: var(--sp-xs);
 }
 
-.plan-card-title-container {
+.plan-card-title-row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--sp-s);
 }
 
-.plan-title-icon {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: var(--color-foreground-primary);
-  block-size: var(--sp-xl);
-  inline-size: var(--sp-xl);
-  border-radius: $br-6;
-  border: $b-2 solid var(--color-foreground-primary);
-}
-
-.plan-card-title,
-.plan-price-value,
-.price-value {
+.plan-card-title {
   @include use-typography("title-medium");
 
   color: var(--color-foreground-primary);
 }
 
-.plan-editors {
-  @include use-typography("body-medium");
+.plan-badge {
+  @include use-typography("body-small");
 
-  align-self: end;
+  padding: var(--sp-xxs) var(--sp-s);
+  border-radius: $br-8;
+  color: var(--color-accent-primary);
+  background-color: var(--color-background-tertiary);
+}
+
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-xxs);
+}
+
+.plan-price-value {
+  @include use-typography("title-large");
+
   color: var(--color-foreground-primary);
-  margin-block-end: 2px;
 }
 
 .plan-price-period {
   @include use-typography("body-small");
 
-  color: var(--color-foreground-primary);
+  color: var(--color-foreground-secondary);
 }
 
-.plan-cancel {
-  align-items: center;
-  background-color: var(--color-background-secondary);
-  border-radius: var(--sp-xs);
-  display: flex;
-  padding-inline: var(--sp-s);
-}
-
-.plan-cancel-date {
-  @include use-typography("body-medium");
-
-  color: var(--color-foreground-primary);
-}
-
-.benefits-list {
-  list-style-position: outside;
-  list-style-type: disc;
-  margin-block: 0;
-  margin-inline: var(--sp-l);
-}
-
-.benefits-title,
-.benefit {
+.plan-blurb {
   @include use-typography("body-medium");
 
   color: var(--color-foreground-secondary);
 }
 
-.benefit-label {
-  font-weight: 600;
-}
-
-.other-subscriptions {
-  margin-block-start: px2rem(52);
-}
-
-.cta-button {
-  @include use-typography("body-medium");
-
-  border: none;
-  background: none;
-  cursor: pointer;
-  align-items: center;
-  color: var(--color-accent-primary);
-  display: flex;
-  margin-block-start: var(--sp-m);
-  text-align: start;
-}
-
-.cta-icon {
-  block-size: var(--sp-l);
-  inline-size: var(--sp-l);
-  margin-inline-start: var(--sp-xs);
-}
-
-.bottom-link {
-  margin-block-start: var(--sp-xs);
-}
-
-.bottom-button {
-  margin-block-start: var(--sp-xl);
-}
-
-.inline-error {
-  @include use-typography("body-small");
-
-  color: var(--color-foreground-error);
-  margin-block: var(--sp-s) 0;
-}
-
-.modal-overlay {
-  @extend %modal-overlay-base;
-}
-
-.modal-dialog {
-  @extend %modal-container-base;
-
-  max-block-size: initial;
-  min-inline-size: px2rem(548);
-}
-
-.modal-dialog.subscription-success {
-  min-inline-size: px2rem(648);
-}
-
-// Tooltip wrapper of the close buttons: it places them in the corner.
-.close-btn {
-  position: absolute;
-  inset-block-start: var(--sp-s);
-  inset-inline-end: var(--sp-xs);
-}
-
-.modal-title {
-  @include use-typography("title-large");
-
-  margin-block-end: var(--sp-xxxl);
-  color: var(--color-foreground-primary);
-  display: flex;
-  gap: var(--sp-m);
-}
-
-.subscription-title {
-  margin-block-end: var(--sp-l);
-}
-
-.modal-text-medium {
-  @include use-typography("body-medium");
-}
-
-.modal-text-cap {
-  margin-inline-end: var(--sp-s);
-}
-
-.text-strikethrough {
-  text-decoration: line-through;
-}
-
-.modal-text-medium strong,
-.text-strikethrough strong,
-.modal-text-cap strong {
-  font-weight: 700;
-}
-
-.modal-content,
-.modal-end {
-  color: var(--color-foreground-secondary);
+.plan-limits {
   display: flex;
   flex-direction: column;
+  gap: var(--sp-xs);
 }
 
-.modal-success-content {
+.plan-limit {
+  @include use-typography("body-small");
+
   display: flex;
-  gap: $sz-40;
+  align-items: center;
+  gap: var(--sp-xs);
+  color: var(--color-foreground-primary);
 }
 
-.modal-footer {
-  margin-block-start: $sz-40;
+.plan-limit-icon {
+  flex-shrink: 0;
+  color: var(--color-accent-primary);
 }
 
-.action-buttons {
-  @extend %modal-action-btns;
-}
-
-.success-action-buttons {
-  margin-block-start: var(--sp-l);
-}
-
-.primary-button {
-  @extend %modal-accept-btn;
-
-  min-block-size: $sz-32;
-  block-size: auto;
-}
-
-.cancel-button {
-  @extend %modal-cancel-btn;
-
-  min-block-size: $sz-32;
-  white-space: break-spaces;
-  block-size: auto;
-}
-
-.modal-start {
+.plan-card-actions {
   display: flex;
-  justify-content: center;
-  max-inline-size: $sz-224;
+  flex-direction: column;
+  gap: var(--sp-s);
+  margin-block-start: auto;
+}
 
-  @media (width <= 992px) {
-    display: none;
+.membership {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-s);
+}
+
+.membership-icon {
+  color: var(--color-foreground-secondary);
+}
+
+.membership-date {
+  @include use-typography("body-small");
+
+  color: var(--color-foreground-secondary);
+}
+
+.organization-list {
+  display: flex;
+  flex-direction: column;
+  border: $b-1 solid var(--color-background-quaternary);
+  border-radius: $br-12;
+}
+
+.organization-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-m);
+  padding: var(--sp-l) var(--sp-xl);
+
+  & + & {
+    border-block-start: $b-1 solid var(--color-background-quaternary);
   }
 }
 
-.modal-start-logo {
-  inline-size: 100%;
-  block-size: auto;
-}
-
-.editors-text {
-  @include use-typography("body-medium");
-
-  margin: 0;
-}
-
-.editors-list-warning {
-  margin-inline-start: var(--sp-xl);
-  margin-block: var(--sp-s);
-}
-
-.editors-list {
-  @include use-typography("body-medium");
-
-  list-style-position: inside;
-  list-style-type: none;
-  margin-inline-start: var(--sp-xl);
-  max-block-size: px2rem(216);
-  overflow-y: auto;
-}
-
-.input-field {
-  --input-icon-padding: var(--sp-s);
-
-  inline-size: px2rem(80);
-}
-
-.error-message {
-  @include use-typography("body-small");
-
-  color: var(--color-foreground-error);
-  margin-block-start: var(--sp-s);
-}
-
-.editors-wrapper {
-  align-items: center;
-  display: flex;
-  gap: var(--sp-xl);
-  margin-block-start: var(--sp-l);
-}
-
-.editors-cost {
+.organization-info {
   display: flex;
   flex-direction: column;
+  gap: var(--sp-xxs);
+  min-inline-size: 0;
 }
 
-.unlimited-capped-warning {
+.organization-name {
+  @include use-typography("body-large");
+
+  color: var(--color-foreground-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.organization-plan,
+.organization-note {
   @include use-typography("body-small");
 
-  background-color: var(--color-background-tertiary);
-  border-radius: var(--sp-s);
-  margin-block-start: $sz-40;
-  padding-block: var(--sp-s);
-  padding-inline: var(--sp-m);
+  color: var(--color-foreground-secondary);
 }
 
-.show-editors-button {
-  padding-inline: 0;
+.organization-note {
+  flex-shrink: 0;
 }
 
-.modal-contact-content {
-  gap: var(--sp-xl);
-}
-
-.downgrade-warning {
+.organization-empty {
   @include use-typography("body-medium");
 
-  background-color: var(--color-background-tertiary);
-  border-radius: var(--sp-s);
-  padding-block: var(--sp-s);
-  padding-inline: var(--sp-m);
-  margin-block: var(--sp-m) var(--sp-xxxl);
-}
-
-.downgrade-list {
-  list-style-position: outside;
-  list-style-type: disc;
-  margin-block: var(--sp-l) 0;
-  padding-inline-start: var(--sp-l);
-}
-
-.downgrade-item {
-  @include use-typography("body-medium");
-
-  margin-block-end: var(--sp-l);
-}
-
-.cta-link {
-  @include use-typography("body-medium");
-
-  align-items: center;
-  color: var(--color-accent-primary);
   display: flex;
-  margin-block-end: var(--sp-xxxl);
-  text-align: left;
-  text-decoration: underline;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-m);
+  padding: var(--sp-l) var(--sp-xl);
+  border: $b-1 dashed var(--color-background-quaternary);
+  border-radius: $br-12;
+  color: var(--color-foreground-secondary);
 }
 
-.button-full-width {
+.button-icon {
+  margin-inline-start: var(--sp-xs);
+}
+
+.loading {
+  display: flex;
   justify-content: center;
-  inline-size: 100%;
+  padding-block: var(--sp-xxxl);
 }
 
-.price-text,
-.nitrate-subscription {
-  margin-block-end: px2rem(30);
-}
+.load-error {
+  @include use-typography("body-medium");
 
-.price-text {
-  align-items: center;
   display: flex;
-  gap: var(--sp-s);
-  margin-block: var(--sp-xl);
-}
-
-.price-value {
-  font-weight: 500;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-m);
+  color: var(--color-foreground-secondary);
 }

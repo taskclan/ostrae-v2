@@ -49,8 +49,6 @@ msgstr "Intră în cont aici."
 #: src/app/main/ui/auth/login.cljs:298
 msgid "auth.login-tagline"
 msgstr ""
-"Penpot este unealta gratuită cu cod sursă liber pentru colaborare în design "
-"și cod"
 
 #: src/app/main/ui/auth/login.cljs:255
 msgid "auth.login-with-github-submit"
@@ -175,7 +173,7 @@ msgstr "Publică"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "Toți utilizatorii Penpot"
+msgstr "Toți utilizatorii Ostrae"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"
@@ -253,7 +251,7 @@ msgstr "Managementul echipei"
 #: src/app/main/ui/dashboard/projects.cljs:97
 msgid "dasboard.team-hero.text"
 msgstr ""
-"Penpot este destinat echipelor. Invită membrii să lucrați împreună la "
+"Ostrae este destinat echipelor. Invită membrii să lucrați împreună la "
 "proiecte și fișiere"
 
 #: src/app/main/ui/dashboard/projects.cljs:95
@@ -286,7 +284,7 @@ msgstr "Fixează această versiune"
 
 #: src/app/main/ui/components/context_menu_a11y.cljs:304
 msgid "dashboard.default-team-name"
-msgstr "Contul Penpot"
+msgstr "Contul Ostrae"
 
 #: src/app/main/ui/dashboard/organization_team_switch_menus.cljs:227, src/app/main/ui/dashboard/team_form.cljs:157
 msgid "dashboard.delete-team"
@@ -294,7 +292,7 @@ msgstr "Șterge echipa"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:329, src/app/main/ui/workspace/main_menu.cljs:738
 msgid "dashboard.download-binary-file"
-msgstr "Descarcă fișierul Penpot (.penpot)"
+msgstr "Descarcă fișierul Ostrae (.ostrae)"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:302, src/app/main/ui/dashboard/project_menu.cljs:94
 msgid "dashboard.duplicate"
@@ -323,10 +321,7 @@ msgstr "Nu ai încă fișiere."
 #: src/app/main/ui/dashboard/placeholder.cljs:117
 #, markdown
 msgid "dashboard.empty-placeholder-libraries"
-msgstr ""
-"Bibliotecile adăugate la proiect vor apărea aici. Încearcă să partajezi "
-"fișierele sau adaugă din [Biblioteci și "
-"șabloane](https://penpot.app/libraries-templates)."
+msgstr "Bibliotecile adăugate la proiect vor apărea aici. Încearcă să partajezi fișierele."
 
 #: src/app/main/ui/dashboard/placeholder.cljs:113
 msgid "dashboard.empty-placeholder-libraries-subtitle-viewer-role"
@@ -358,7 +353,7 @@ msgstr "Importă un fișier"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:52
 msgid "dashboard.empty-project.import-penpot"
-msgstr "Importă un fișier .penpot"
+msgstr "Importă un fișier .ostrae"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:44
 msgid "dashboard.empty-project.start"
@@ -366,7 +361,7 @@ msgstr "Începe să creezi lucruri uimitoare"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:279
 msgid "dashboard.export-binary-multi"
-msgstr "Descarcă %s fișiere Penpot (.penpot)"
+msgstr "Descarcă %s fișiere Ostrae (.ostrae)"
 
 #: src/app/main/ui/workspace/main_menu.cljs:746
 msgid "dashboard.export-frames"
@@ -392,7 +387,7 @@ msgstr ""
 
 #: src/app/main/ui/exports/assets.cljs:175
 msgid "dashboard.export-shapes.how-to-link"
-msgstr "Informații despre cum să setezi exporturile în Penpot."
+msgstr "Informații despre cum să setezi exporturile în Ostrae."
 
 #: src/app/main/ui/exports/assets.cljs:170
 msgid "dashboard.export-shapes.no-elements"
@@ -446,7 +441,7 @@ msgid "dashboard.fonts.hero-text2"
 msgstr ""
 "Ar trebui să încarci doar fonturi la care ai drept de folosință sau fonturi "
 "personale. Află mai multe despre Dreptul de conținut la secțiunea [Termenii "
-"și Condițiile Penpot](%s). De asemenea, îți recomandăm să citești și despre "
+"și Condițiile Ostrae](%s). De asemenea, îți recomandăm să citești și despre "
 "[licențierea fonturilor](https://www.typography.com/faq)."
 
 #: src/app/main/ui/dashboard/fonts.cljs:245
@@ -466,7 +461,7 @@ msgstr ""
 
 #: src/app/main/ui/dashboard/project_menu.cljs:110
 msgid "dashboard.import"
-msgstr "Importă fișiere Penpot"
+msgstr "Importă fișiere Ostrae"
 
 #: src/app/main/data/imports.cljs:272, src/app/main/data/imports.cljs:275, src/app/main/ui/dashboard/import.cljs:343
 msgid "dashboard.import.analyze-error"
@@ -711,11 +706,11 @@ msgstr "Selectează o temă"
 
 #: src/app/main/ui/settings/options.cljs:82
 msgid "dashboard.select-ui-theme.dark"
-msgstr "Penpot Întunecat (implicit)"
+msgstr "Ostrae Întunecat (implicit)"
 
 #: src/app/main/ui/settings/options.cljs:83
 msgid "dashboard.select-ui-theme.light"
-msgstr "Penpot Luminos"
+msgstr "Ostrae Luminos"
 
 #: src/app/main/ui/settings/options.cljs:84
 msgid "dashboard.select-ui-theme.system"
@@ -888,7 +883,7 @@ msgid "dashboard.webhooks.description"
 msgstr ""
 "Webhook-urile sunt o modalitate simplă de a permite altor site-uri web și "
 "aplicații să fie notificate atunci când au loc anumite evenimente la "
-"Penpot. Vom trimite o solicitare POST la fiecare dintre adresele URL pe "
+"Ostrae. Vom trimite o solicitare POST la fiecare dintre adresele URL pe "
 "care le furnizezi."
 
 #: src/app/main/ui/dashboard/team.cljs:1562
@@ -991,7 +986,7 @@ msgstr "A apărut o eroare în urma acestui comentariu"
 msgid "errors.deprecated"
 msgstr ""
 "Ne pare rău! Acesta este un fișier vechi care folosește un tip de obiecte "
-"Penpot vechi și nu îl poți deschide."
+"Ostrae vechi și nu îl poți deschide."
 
 #: src/app/main/errors.cljs:1016
 msgid "errors.deprecated.contact.after"
@@ -999,7 +994,7 @@ msgstr "pentru a te putea ajuta."
 
 #: src/app/main/errors.cljs:1014
 msgid "errors.deprecated.contact.before"
-msgstr "Deși Penpot nu mai suportă acest tip de obiecte, poți"
+msgstr "Deși Ostrae nu mai suportă acest tip de obiecte, poți"
 
 #: src/app/main/errors.cljs:1015
 msgid "errors.deprecated.contact.text"
@@ -1041,7 +1036,7 @@ msgstr "E-mailul «%s» a fost raportat ca spam sau respins permanent."
 msgid "errors.feature-mismatch"
 msgstr ""
 "Se pare că vrei să deschizi un fișier care are activată funcția \"%s\", dar "
-"versiunea curentă a Penpot nu o acceptă sau o are dezactivată."
+"versiunea curentă a Ostrae nu o acceptă sau o are dezactivată."
 
 #: src/app/main/errors.cljs:994, src/app/main/errors.cljs:1008
 msgid "errors.feature-not-supported"
@@ -1378,7 +1373,7 @@ msgstr ""
 
 #: src/app/main/ui/settings/feedback.cljs:152
 msgid "feedback.discourse-title"
-msgstr "Comunitatea Penpot"
+msgstr "Comunitatea Ostrae"
 
 #: src/app/main/ui/settings/feedback.cljs:106
 msgid "feedback.subject"
@@ -1502,7 +1497,7 @@ msgstr "Proprietățile variantelor"
 msgid "inspect.empty.help"
 msgstr ""
 "Dacă dorești să afli mai multe despre inspectorul de design, vizitează "
-"centrul de ajutor Penpot"
+"centrul de ajutor Ostrae"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:233
 msgid "inspect.empty.select"
@@ -1608,7 +1603,7 @@ msgstr "Comenzi rapide"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:731
 msgid "labels.about-penpot"
-msgstr "Despre Penpot"
+msgstr "Despre Ostrae"
 
 #: src/app/main/data/common.cljs:92, src/app/main/data/team.cljs:193, src/app/main/data/team.cljs:650, src/app/main/ui/dashboard/import.cljs:776, src/app/main/ui/dashboard/import.cljs:782
 msgid "labels.accept"
@@ -1716,7 +1711,7 @@ msgstr "Continuă"
 
 #: src/app/main/ui/auth/login_modal.cljs:89
 msgid "labels.continue-with-penpot"
-msgstr "Poți continua cu un cont Penpot"
+msgstr "Poți continua cu un cont Ostrae"
 
 #: src/app/main/ui/components/copy_button.cljs:41
 msgid "labels.copy"
@@ -2025,11 +2020,11 @@ msgstr "În curs"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:529
 msgid "labels.penpot-changelog"
-msgstr "Registrul de schimbări ale Penpot"
+msgstr "Registrul de schimbări ale Ostrae"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:435
 msgid "labels.penpot-hub"
-msgstr "Hub-ul Penpot"
+msgstr "Hub-ul Ostrae"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:379
 msgid "labels.pinned-projects"
@@ -2365,7 +2360,7 @@ msgstr "Prototipuri interactive"
 
 #: src/app/main/ui/ds/product/loader.cljs:33
 msgid "loader.tips.07.message"
-msgstr "Penpot folosește SVG și CSS pentru o dezvoltare fluidă."
+msgstr "Ostrae folosește SVG și CSS pentru o dezvoltare fluidă."
 
 #: src/app/main/ui/ds/product/loader.cljs:32
 msgid "loader.tips.07.title"
@@ -2392,7 +2387,7 @@ msgstr "Mod Întunecat și Luminos"
 #: src/app/main/ui/ds/product/loader.cljs:39
 msgid "loader.tips.10.message"
 msgstr ""
-"Extinde Penpot cu extensii construite de către comunitate pentru extra "
+"Extinde Ostrae cu extensii construite de către comunitate pentru extra "
 "funcționalitate."
 
 #: src/app/main/ui/ds/product/loader.cljs:38
@@ -2861,8 +2856,6 @@ msgstr "Eroare 404"
 #: src/app/main/ui/static.cljs:171
 msgid "not-found.login.free"
 msgstr ""
-"Penpot este o unealtă de design gratuită cu cod sursă deschis pentru "
-"colaborare între design și cod"
 
 #: src/app/main/ui/auth/recovery_request.cljs:112
 msgid "not-found.login.sent-recovery"
@@ -2880,11 +2873,11 @@ msgstr "Înscrie-te gratuit"
 
 #: src/app/main/ui/static.cljs:188
 msgid "not-found.login.start-using"
-msgstr "Și începe să folosești Penpot în secunde!"
+msgstr "Și începe să folosești Ostrae în secunde!"
 
 #: src/app/main/ui/static.cljs:74
 msgid "not-found.made-with-love"
-msgstr "Creat cu iubire și cod sursă deschis"
+msgstr ""
 
 #: src/app/main/ui/static.cljs:287
 msgid "not-found.no-permission.already-requested.file"
@@ -2924,7 +2917,7 @@ msgstr "Nu ai acces la acest fișier."
 
 #: src/app/main/ui/static.cljs:61, src/app/main/ui/static.cljs:283, src/app/main/ui/static.cljs:289, src/app/main/ui/static.cljs:295, src/app/main/ui/static.cljs:301, src/app/main/ui/static.cljs:310, src/app/main/ui/static.cljs:319, src/app/main/ui/static.cljs:565
 msgid "not-found.no-permission.go-dashboard"
-msgstr "Du te la pagina ta de acasă în Penpot"
+msgstr "Du te la pagina ta de acasă în Ostrae"
 
 #: src/app/main/ui/static.cljs:307, src/app/main/ui/static.cljs:316
 msgid "not-found.no-permission.if-approves"
@@ -2932,7 +2925,7 @@ msgstr "Dacă proprietarul acceptă, vei fi invitat în echipă."
 
 #: src/app/main/ui/static.cljs:485, src/app/main/ui/static.cljs:498
 msgid "not-found.no-permission.penpot-file"
-msgstr "Fișier Penpot"
+msgstr "Fișier Ostrae"
 
 #: src/app/main/ui/static.cljs:282, src/app/main/ui/static.cljs:314
 msgid "not-found.no-permission.project"
@@ -2990,7 +2983,7 @@ msgstr "Trimite-mi actualizări de produse (funcții noi, lansări, remedieri...
 
 #: src/app/main/ui/onboarding/team_choice.cljs:251
 msgid "onboarding-v2.welcome.title"
-msgstr "Bun venit la Penpot!"
+msgstr "Bun venit la Ostrae!"
 
 #: src/app/main/ui/onboarding/team_choice.cljs:242
 msgid "onboarding.choice.team-up.continue-without-a-team"
@@ -3042,12 +3035,12 @@ msgstr "Wireframing"
 
 #: src/app/main/ui/onboarding/questions.cljs:116
 msgid "onboarding.questions.step1.question1"
-msgstr "Pentru ce vei folosi Penpot?"
+msgstr "Pentru ce vei folosi Ostrae?"
 
 #: src/app/main/ui/onboarding/questions.cljs:112
 msgid "onboarding.questions.step1.subtitle"
 msgstr ""
-"Spune-ne puțin despre tine pentru a ne ajuta să facem Penpot să se adapteze "
+"Spune-ne puțin despre tine pentru a ne ajuta să facem Ostrae să se adapteze "
 "pentru tine. Răspunsurile tale ne vor ajuta să prioritizăm funcționalități "
 "noi și să te îndreptăm în direcția bună pentru a începe."
 
@@ -3090,7 +3083,7 @@ msgstr "Creează o echipă"
 #: src/app/main/ui/onboarding/team_choice.cljs:54
 msgid "onboarding.team-modal.create-team-desc"
 msgstr ""
-"O echipă îți permite să colaborezi cu alți utilizatori Penpot care lucrează "
+"O echipă îți permite să colaborezi cu alți utilizatori Ostrae care lucrează "
 "în aceleași fișiere și proiecte."
 
 #: src/app/main/ui/onboarding/team_choice.cljs:58
@@ -3940,7 +3933,7 @@ msgstr ""
 
 #: src/app/main/ui/settings/subscription.cljs:737
 msgid "subscription.settings.member-since"
-msgstr "Membru Penpot din: %s"
+msgstr "Membru Ostrae din: %s"
 
 #: src/app/main/ui/settings/subscription.cljs:759, src/app/main/ui/settings/subscription.cljs:774, src/app/main/ui/settings/subscription.cljs:790, src/app/main/ui/settings/subscription.cljs:810
 msgid "subscription.settings.more-information"
@@ -3948,7 +3941,7 @@ msgstr "Mai multe informații"
 
 #: src/app/main/ui/settings/subscription.cljs:740
 msgid "subscription.settings.other-plans"
-msgstr "Alte abonamente Penpot"
+msgstr "Alte abonamente Ostrae"
 
 #: src/app/main/ui/settings/subscription.cljs:783
 msgid "subscription.settings.price-organization-month"
@@ -3994,7 +3987,7 @@ msgstr "Bucură-te de abonament!"
 
 #: src/app/main/ui/settings/subscription.cljs:404
 msgid "subscription.settings.success.dialog.thanks"
-msgstr "Mulțumim pentru că ai ales planul Penpot %s!"
+msgstr "Mulțumim pentru că ai ales planul Ostrae %s!"
 
 #: src/app/main/ui/settings/subscription.cljs:401
 msgid "subscription.settings.success.dialog.title"
@@ -4047,75 +4040,75 @@ msgstr "Dacă vrei să crești această limită, [schimbă-ți abonamentul|targe
 
 #: src/app/main/ui/dashboard/files.cljs:219
 msgid "title.dashboard.files"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:55
 msgid "title.dashboard.font-providers"
-msgstr "Furnizori de Fonturi - %s - Penpot"
+msgstr "Furnizori de Fonturi - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:54
 msgid "title.dashboard.fonts"
-msgstr "Fonturi - %s - Penpot"
+msgstr "Fonturi - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/projects.cljs:375
 msgid "title.dashboard.projects"
-msgstr "Proiecte - %s - Penpot"
+msgstr "Proiecte - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/search.cljs:51
 msgid "title.dashboard.search"
-msgstr "Caută - %s - Penpot"
+msgstr "Caută - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/libraries.cljs:62
 msgid "title.dashboard.shared-libraries"
-msgstr "Biblioteci Distribuite - %s - Penpot"
+msgstr "Biblioteci Distribuite - %s - Ostrae"
 
 #: src/app/main/ui/auth/verify_token.cljs:83, src/app/main/ui/auth.cljs:40
 msgid "title.default"
-msgstr "Penpot - Libertate în Design pentru Echipe"
+msgstr "Ostrae - Libertate în Design pentru Echipe"
 
 #: src/app/main/ui/settings/feedback.cljs:164
 msgid "title.settings.feedback"
-msgstr "Oferă feedback - Penpot"
+msgstr "Oferă feedback - Ostrae"
 
 #: src/app/main/ui/settings/notifications.cljs:45
 msgid "title.settings.notifications"
-msgstr "Notificări - Penpot"
+msgstr "Notificări - Ostrae"
 
 #: src/app/main/ui/settings/options.cljs:129
 msgid "title.settings.options"
-msgstr "Setări - Penpot"
+msgstr "Setări - Ostrae"
 
 #: src/app/main/ui/settings/password.cljs:121
 msgid "title.settings.password"
-msgstr "Parolă - Penpot"
+msgstr "Parolă - Ostrae"
 
 #: src/app/main/ui/settings/profile.cljs:153
 msgid "title.settings.profile"
-msgstr "Profil - Penpot"
+msgstr "Profil - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1256
 msgid "title.team-invitations"
-msgstr "Invitații -%s - Penpot"
+msgstr "Invitații -%s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:636
 msgid "title.team-members"
-msgstr "Membri - %s - Penpot"
+msgstr "Membri - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1653
 msgid "title.team-settings"
-msgstr "Setări - %s - Penpot"
+msgstr "Setări - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1546
 msgid "title.team-webhooks"
-msgstr "Webhooks - %s - Penpot"
+msgstr "Webhooks - %s - Ostrae"
 
 #: src/app/main/ui/viewer.cljs:433
 msgid "title.viewer"
-msgstr "%s - Vizualizare - Penpot"
+msgstr "%s - Vizualizare - Ostrae"
 
 #: src/app/main/ui/workspace.cljs:240
 msgid "title.workspace"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/ds/controls/utilities/token_field.cljs:120, src/app/main/ui/workspace/sidebar/options/menus/token_typography_row.cljs:83, src/app/main/ui/workspace/sidebar/options/rows/color_row.cljs:172
 msgid "token-actions.detach-token"
@@ -4955,7 +4948,7 @@ msgstr "Încearcă să folosești următoarea structură:"
 #: src/app/main/ui/workspace/sidebar/options/menus/variants_help_modal.cljs:54
 msgid "workspace.options.component.variants-help-modal.intro"
 msgstr ""
-"Pentru a reține schimbările când comuți între variante, Penpot conectează "
+"Pentru a reține schimbările când comuți între variante, Ostrae conectează "
 "straturi care:"
 
 #: src/app/main/ui/workspace/sidebar/options/menus/variants_help_modal.cljs:91
@@ -6998,7 +6991,7 @@ msgstr "Deschide meniul de versiuni"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr "Dacă dorești să crești această limită, scrie-ne la [support@penpot.app](%s)"
+msgstr "Dacă dorești să crești această limită, scrie-ne la [support@ostrae.ai](%s)"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"

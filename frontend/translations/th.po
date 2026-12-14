@@ -47,7 +47,7 @@ msgstr "ลงชื่อเข้าใช้ที่นี่"
 
 #: src/app/main/ui/auth/login.cljs:298
 msgid "auth.login-tagline"
-msgstr "Penpot เป็นเครื่องมือออกแบบที่ฟรีและโอเพนซอร์สสำหรับการดีไซน์และโค้ดร่วมกัน"
+msgstr ""
 
 #: src/app/main/ui/auth/login.cljs:255
 msgid "auth.login-with-github-submit"
@@ -148,7 +148,7 @@ msgstr "อีเมลทำงาน"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "ผู้ใช้ Penpot ทั้งหมด"
+msgstr "ผู้ใช้ Ostrae ทั้งหมด"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"
@@ -218,7 +218,7 @@ msgstr "การจัดการทีม"
 #: src/app/main/ui/dashboard/projects.cljs:97
 msgid "dasboard.team-hero.text"
 msgstr ""
-"Penpot เป็นเครื่องมือสำหรับการทำงานเป็นทีม "
+"Ostrae เป็นเครื่องมือสำหรับการทำงานเป็นทีม "
 "เชิญชวนสมาชิกมาทำงานด้วยกันผ่านโปรเจกต์และไฟล์ต่าง ๆ เลย"
 
 #: src/app/main/ui/dashboard/projects.cljs:95
@@ -239,7 +239,7 @@ msgstr "สร้างทีมใหม่"
 
 #: src/app/main/ui/components/context_menu_a11y.cljs:304
 msgid "dashboard.default-team-name"
-msgstr "Penpot ของคุณ"
+msgstr "Ostrae ของคุณ"
 
 #: src/app/main/ui/dashboard/organization_team_switch_menus.cljs:227, src/app/main/ui/dashboard/team_form.cljs:157
 msgid "dashboard.delete-team"
@@ -247,7 +247,7 @@ msgstr "ลบทีม"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:329, src/app/main/ui/workspace/main_menu.cljs:738
 msgid "dashboard.download-binary-file"
-msgstr "ดาวน์โหลดไฟล์ Penpot (.penpot)"
+msgstr "ดาวน์โหลดไฟล์ Ostrae (.ostrae)"
 
 #: src/app/main/ui/dashboard/files.cljs:243, src/app/main/ui/dashboard/projects.cljs:318
 msgid "dashboard.empty-placeholder-drafts-subtitle"
@@ -268,10 +268,7 @@ msgstr "ยังไม่มีไฟล์"
 #: src/app/main/ui/dashboard/placeholder.cljs:117
 #, markdown
 msgid "dashboard.empty-placeholder-libraries"
-msgstr ""
-"ไลบรารีที่เพิ่มให้กับโปรเจกต์จะปรากฏที่นี่ "
-"ลองแชร์ไฟล์ของคุณหรือเพิ่มจาก[ไลบรารีและเทมเพลต](https://penpot.app/"
-"libraries-templates)ของเรา"
+msgstr "ไลบรารีที่เพิ่มให้กับโปรเจกต์จะปรากฏที่นี่ ลองแชร์ไฟล์ของคุณ"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:113
 msgid "dashboard.empty-placeholder-libraries-subtitle-viewer-role"
@@ -283,7 +280,7 @@ msgstr "ยังไม่มีไลบรารี"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:279
 msgid "dashboard.export-binary-multi"
-msgstr "ดาวน์โหลด %s ไฟล์ Penpot (.penpot)"
+msgstr "ดาวน์โหลด %s ไฟล์ Ostrae (.ostrae)"
 
 #: src/app/main/ui/workspace/main_menu.cljs:746
 msgid "dashboard.export-frames"
@@ -326,8 +323,8 @@ msgstr[0] "เพิ่มแล้ว %s ฟอนต์"
 #, markdown
 msgid "dashboard.fonts.hero-text2"
 msgstr ""
-"คุณควรอัปโหลดเฉพาะฟอนต์ที่คุณเป็นเจ้าของหรือมีสิทธิ์ในการใช้งานใน Penpot "
-"ดูรายละอียดเพิ่มเติมในส่วนเนื้อหาของ[ข้อกำหนดการให้บริการของ Penpot](%s) "
+"คุณควรอัปโหลดเฉพาะฟอนต์ที่คุณเป็นเจ้าของหรือมีสิทธิ์ในการใช้งานใน Ostrae "
+"ดูรายละอียดเพิ่มเติมในส่วนเนื้อหาของ[ข้อกำหนดการให้บริการของ Ostrae](%s) "
 "นอกจากนี้คุณอาจต้องการอ่านเพิ่มเติมเกี่ยวกับ[ลิขสิทธิ์ฟอนต์](https://www."
 "typography.com/faq)"
 
@@ -337,7 +334,7 @@ msgstr "อัปโหลดทั้งหมด"
 
 #: src/app/main/ui/dashboard/project_menu.cljs:110
 msgid "dashboard.import"
-msgstr "นำเข้าไฟล์ Penpot"
+msgstr "นำเข้าไฟล์ Ostrae"
 
 #: src/app/main/data/imports.cljs:272, src/app/main/data/imports.cljs:275, src/app/main/ui/dashboard/import.cljs:343
 msgid "dashboard.import.analyze-error"
@@ -546,7 +543,7 @@ msgstr "รหัสผ่านเดิมไม่ถูกต้อง"
 
 #: src/app/main/ui/settings/feedback.cljs:152
 msgid "feedback.discourse-title"
-msgstr "ชุมชน Penpot"
+msgstr "ชุมชน Ostrae"
 
 #: src/app/main/ui/inspect/attributes/shadow.cljs:66
 msgid "inspect.attributes.shadow"

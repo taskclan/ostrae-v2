@@ -14,7 +14,6 @@
    [app.main.data.common :as dcm]
    [app.main.data.dashboard :as dd]
    [app.main.data.event :as ev]
-   [app.main.data.modal :as modal]
    [app.main.data.notifications :as ntf]
    [app.main.data.team :as dtm]
    [app.main.refs :as refs]
@@ -23,7 +22,7 @@
    [app.main.ui.components.dropdown-menu :refer [dropdown-menu*
                                                  dropdown-menu-item*]]
    [app.main.ui.components.link :refer [link*]]
-   [app.main.ui.dashboard.check-updates :as dcu]
+   [app.main.ui.components.theme-toggle :refer [theme-toggle*]]
    [app.main.ui.dashboard.comments :refer [comments-icon* comments-section]]
    [app.main.ui.dashboard.inline-edition :refer [inline-edition]]
    [app.main.ui.dashboard.organization-team-switch :refer [organization-team-switch*]]
@@ -395,182 +394,11 @@
            [:span {:class (stl/css :empty-text)} (tr "dashboard.no-projects-placeholder")]])]]
       [:div {:class (stl/css-case :separator true :overflow-separator overflow?)}]]]))
 
-(mf/defc help-learning-menu*
-  {::mf/private true}
-  [{:keys [on-close on-click on-pointer-enter on-pointer-leave]}]
-  (let [handle-click-url
-        (mf/use-fn
-         (fn [event]
-           (let [url       (-> (dom/get-current-target event)
-                               (dom/get-data "url"))
-                 eventname (-> (dom/get-current-target event)
-                               (dom/get-data "eventname"))]
-             (st/emit! (ev/event {::ev/name eventname
-                                  ::ev/origin "menu:in-app"}))
-             (dom/open-new-window url))))
-
-        handle-feedback-click
-        (mf/use-fn #(on-click :settings-feedback %))]
-
-    [:> dropdown-menu* {:show true
-                        :class (stl/css :sub-menu :help-learning)
-                        :on-close on-close
-                        :on-pointer-enter on-pointer-enter
-                        :on-pointer-leave on-pointer-leave}
-
-     [:> dropdown-menu-item* {:class (stl/css :submenu-item)
-                              :data-url "https://help.penpot.app"
-                              :on-click handle-click-url
-                              :data-eventname "explore-help-center-click"}
-      (tr "labels.help-center")]
-
-     [:> dropdown-menu-item* {:class (stl/css :submenu-item)
-                              :data-url "https://penpot.app/learning-center"
-                              :on-click handle-click-url
-                              :data-eventname "explore-learning-center-click"}
-      (tr "labels.learning-center")]
-
-     [:> dropdown-menu-item* {:class (stl/css :submenu-item)
-                              :data-url "https://penpot.app/penpothub"
-                              :on-click handle-click-url
-                              :data-eventname "explore-penpot-hub-click"}
-      (tr "labels.penpot-hub")]
-
-     (when (contains? cf/flags :user-feedback)
-       [:> dropdown-menu-item* {:class (stl/css :submenu-item)
-                                :on-click handle-feedback-click}
-        (tr "labels.give-feedback")])]))
-
-(mf/defc community-contributions-menu*
-  {::mf/private true}
-  [{:keys [on-close on-pointer-enter on-pointer-leave]}]
-  (let [handle-click-url
-        (mf/use-fn
-         (fn [event]
-           (let [url       (-> (dom/get-current-target event)
-                               (dom/get-data "url"))
-                 eventname (-> (dom/get-current-target event)
-                               (dom/get-data "eventname"))]
-             (st/emit! (ev/event {::ev/name eventname
-                                  ::ev/origin "menu:in-app"}))
-             (dom/open-new-window url))))]
-
-    [:> dropdown-menu* {:show true
-                        :class (stl/css :sub-menu :community)
-                        :on-close on-close
-                        :on-pointer-enter on-pointer-enter
-                        :on-pointer-leave on-pointer-leave}
-
-     [:> dropdown-menu-item* {:class (stl/css :submenu-item)
-                              :data-url "https://github.com/penpot/penpot"
-                              :on-click handle-click-url
-                              :data-eventname "explore-github-repository-click"}
-      (tr "labels.github-repo")]
-
-     [:> dropdown-menu-item* {:class (stl/css :submenu-item)
-                              :data-url "https://community.penpot.app"
-                              :on-click handle-click-url
-                              :data-eventname "explore-community-click"}
-      (tr "labels.community")]]))
-
-(mf/defc about-penpot-menu*
-  {::mf/private true}
-  [{:keys [on-close on-close-profile on-pointer-enter on-pointer-leave]}]
-  (let [version     cf/version
-        checking*   (mf/use-state false)
-        checking?   (deref checking*)
-
-        show-release-notes
-        (mf/use-fn
-         (fn [event]
-           (st/emit! (ev/event {::ev/name "show-release-notes" :version (:main version)}))
-           (if (and (kbd/alt? event) (kbd/mod? event))
-             (st/emit! (modal/show {:type :onboarding}))
-             (st/emit! (modal/show {:type :release-notes :version (:main version)})))))
-
-        handle-click-url
-        (mf/use-fn
-         (fn [event]
-           (let [url       (-> (dom/get-current-target event)
-                               (dom/get-data "url"))
-                 eventname (-> (dom/get-current-target event)
-                               (dom/get-data "eventname"))]
-             (st/emit! (ev/event {::ev/name eventname
-                                  ::ev/origin "menu:in-app"}))
-             (dom/open-new-window url))))
-
-        check-for-updates
-        (mf/use-fn
-         (mf/deps on-close-profile version)
-         (fn [event]
-           (dom/stop-propagation event)
-           (when-not @checking*
-             (st/emit! (ev/event {::ev/name "check-for-updates"
-                                  ::ev/origin "menu:in-app"
-                                  :version (:base version)}))
-             (dcu/check-for-updates!
-              (:base version)
-              {:on-start  #(reset! checking* true)
-               :on-finish #(do (reset! checking* false)
-                               (on-close-profile))}))))]
-
-    [:> dropdown-menu* {:show true
-                        :class (stl/css :sub-menu :about)
-                        :on-close on-close
-                        :on-pointer-enter on-pointer-enter
-                        :on-pointer-leave on-pointer-leave}
-
-     [:> dropdown-menu-item* {:class (stl/css :submenu-item)
-                              :on-click show-release-notes}
-      (tr "labels.version-notes" (:base version))]
-
-     [:> dropdown-menu-item* {:class (stl/css :submenu-item)
-                              :data-url "https://github.com/penpot/penpot/blob/develop/CHANGES.md"
-                              :on-click handle-click-url
-                              :data-eventname "explore-changelog-click"}
-      (tr "labels.penpot-changelog")]
-
-     [:> dropdown-menu-item* {:class (stl/css :submenu-item)
-                              :data-url "https://penpot.app/terms"
-                              :on-click handle-click-url
-                              :data-eventname "explore-terms-service-click"}
-      (tr "auth.terms-of-service")]
-     (when-not (contains? cf/flags :air-gapped-conf)
-       [:*
-        [:hr {:role "separator" :class (stl/css :submenu-separator)}]
-        [:> dropdown-menu-item* {:class (stl/css-case :submenu-item true
-                                                      :checking checking?)
-                                 :aria-disabled checking?
-                                 :can-focus (not checking?)
-                                 :on-click check-for-updates}
-         (if checking?
-           (tr "labels.checking-for-updates")
-           (tr "labels.check-for-updates"))
-         (when checking?
-           [:> icon* {:icon-id i/reload
-                      :class (stl/css :checking-icon)
-                      :size "s"}])]])]))
-
 (mf/defc profile-section*
   [{:keys [profile team]}]
   (let [teams            (mf/deref refs/teams)
         show-profile-menu* (mf/use-state false)
         show-profile-menu? (deref show-profile-menu*)
-        sub-menu*      (mf/use-state false)
-        sub-menu       (deref sub-menu*)
-
-        ;; Tracks whether the pointer is over an expandable option or
-        ;; its floating submenu, so the submenu survives the gap
-        ;; between them while the pointer travels across.
-        hovering?*     (mf/use-ref false)
-        version        (:base cf/version)
-
-        close-sub-menu
-        (mf/use-fn
-         (fn [event]
-           (dom/stop-propagation event)
-           (reset! sub-menu* nil)))
-
         photo
         (cf/resolve-profile-photo-url profile)
 
@@ -617,43 +445,12 @@
 
         handle-set-profile
         (mf/use-fn
-         #(on-click :settings-profile %))
-
-        on-menu-click
-        (mf/use-fn
-         (fn [event]
-           (dom/stop-propagation event)
-           (let [menu (-> (dom/get-current-target event)
-                          (dom/get-data "testid")
-                          (keyword))]
-             (reset! sub-menu* menu))))
-
-        on-menu-pointer-enter
-        (mf/use-fn
-         (fn [event]
-           (mf/set-ref-val! hovering?* true)
-           (on-menu-click event)))
-
-        on-menu-pointer-leave
-        (mf/use-fn
-         (fn [_]
-           (mf/set-ref-val! hovering?* false)
-           (ts/schedule 200 #(when-not (mf/ref-val hovering?*)
-                               (reset! sub-menu* nil)))))
-
-        on-sub-menu-pointer-enter
-        (mf/use-fn
-         (fn [_]
-           (mf/set-ref-val! hovering?* true)))]
+         #(on-click :settings-profile %))]
 
     (mf/with-effect [teams]
       (when (and (contains? cf/flags :admin-console)
                  (empty? teams))
         (st/emit! (dtm/fetch-teams))))
-
-    (mf/with-effect [show-profile-menu?]
-      (when-not show-profile-menu?
-        (reset! sub-menu* nil)))
 
     [:*
      (if (contains? cf/flags :admin-console)
@@ -684,6 +481,9 @@
               :alt (:fullname profile)}]
        [:span {:class (stl/css :profile-fullname)} (:fullname profile)]]
 
+      [:> theme-toggle* {:profile profile
+                         :class (stl/css :theme-toggle)}]
+
       [:> dropdown-menu* {:on-close on-close
                           :show show-profile-menu?
                           :id "profile-menu"
@@ -692,47 +492,6 @@
                                 :on-click handle-set-profile
                                 :data-testid "profile-profile-opt"}
         (tr "labels.your-account")]
-
-       [:li {:class (stl/css :profile-separator)}]
-
-       [:> dropdown-menu-item* {:class (stl/css-case :profile-dropdown-item true)
-                                :on-click    on-menu-click
-                                :on-key-down (fn [event]
-                                               (when (kbd/enter? event)
-                                                 (on-menu-click event)))
-                                :on-pointer-enter on-menu-pointer-enter
-                                :on-pointer-leave on-menu-pointer-leave
-                                :data-testid "help-learning"
-                                :id          "help-learning"}
-        [:span {:class (stl/css :item-name)} (tr "labels.help-learning")]
-        [:> icon* {:icon-id i/arrow :class (stl/css :open-arrow)}]]
-
-       [:> dropdown-menu-item* {:class (stl/css-case :profile-dropdown-item true)
-                                :on-click    on-menu-click
-                                :on-key-down (fn [event]
-                                               (when (kbd/enter? event)
-                                                 (on-menu-click event)))
-                                :on-pointer-enter on-menu-pointer-enter
-                                :on-pointer-leave on-menu-pointer-leave
-                                :data-testid "community-contributions"
-                                :id          "community-contributions"}
-        [:span {:class (stl/css :item-name)} (tr "labels.community-contributions")]
-        [:> icon* {:icon-id i/arrow :class (stl/css :open-arrow)}]]
-
-       [:> dropdown-menu-item* {:class (stl/css-case :profile-dropdown-item true)
-                                :on-click    on-menu-click
-                                :on-key-down (fn [event]
-                                               (when (kbd/enter? event)
-                                                 (on-menu-click event)))
-                                :on-pointer-enter on-menu-pointer-enter
-                                :on-pointer-leave on-menu-pointer-leave
-                                :data-testid "about-penpot"
-                                :id          "about-penpot"}
-
-        [:div {:class (stl/css :about-penpot)}
-         [:span {:class (stl/css :item-name)} (tr "labels.about-penpot")]
-         [:span {:class (stl/css :menu-version) :title version} version]]
-        [:> icon* {:icon-id i/arrow :class (stl/css :open-arrow)}]]
 
        [:li {:class (stl/css :profile-separator)}]
 
@@ -746,27 +505,7 @@
       (when (and team profile)
         [:> comments-icon*
          {:profile profile
-          :on-show-comments handle-show-comments}])]
-
-     (when show-profile-menu?
-       (case sub-menu
-         :help-learning
-         [:> help-learning-menu* {:on-close close-sub-menu
-                                  :on-click on-click
-                                  :on-pointer-enter on-sub-menu-pointer-enter
-                                  :on-pointer-leave on-menu-pointer-leave}]
-
-         :community-contributions
-         [:> community-contributions-menu* {:on-close close-sub-menu
-                                            :on-pointer-enter on-sub-menu-pointer-enter
-                                            :on-pointer-leave on-menu-pointer-leave}]
-
-         :about-penpot
-         [:> about-penpot-menu* {:on-close close-sub-menu
-                                 :on-close-profile on-close
-                                 :on-pointer-enter on-sub-menu-pointer-enter
-                                 :on-pointer-leave on-menu-pointer-leave}]
-         nil))]))
+          :on-show-comments handle-show-comments}])]]))
 
 (mf/defc sidebar*
   {::mf/wrap [mf/memo]}

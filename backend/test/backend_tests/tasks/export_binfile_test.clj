@@ -83,7 +83,7 @@
 
     (t/testing "the handler answers with the completion envelope"
       (t/is (uuid? (:resource-id result)))
-      (t/is (= "export.penpot" (get-in result [:result :filename])))
+      (t/is (= "export.ostrae" (get-in result [:result :filename])))
       (t/is (= "application/zip" (get-in result [:result :mtype])))
       (t/is (pos? (get-in result [:result :size])))
       (t/is (str/includes? (get-in result [:result :resource-uri])

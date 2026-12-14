@@ -270,7 +270,7 @@
 
           (let [staged (js/put-resource cfg profile-id
                                         {:content  (sto/content path)
-                                         :filename "package.penpot"
+                                         :filename "package.ostrae"
                                          :mtype    "application/zip"})]
             (try
               (let [{:keys [summary team-id]}

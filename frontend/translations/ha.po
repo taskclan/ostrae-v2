@@ -115,7 +115,7 @@ msgstr "wallafawa"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "duk fenfot"
+msgstr "duk Ostrae"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"
@@ -173,7 +173,7 @@ msgstr "memba kaxai"
 
 #: src/app/main/ui/viewer/share_link.cljs:174
 msgid "common.share-link.title"
-msgstr "fenfot"
+msgstr "Ostrae"
 
 #: src/app/main/ui/viewer/share_link.cljs:274
 msgid "common.share-link.view-all"
@@ -189,7 +189,7 @@ msgstr "shuwagabannin tawaga"
 
 #: src/app/main/ui/dashboard/projects.cljs:97
 msgid "dasboard.team-hero.text"
-msgstr "fenfot ta menbobin tawaga ce. kirawo kowa domin yin aiki tarekundaye"
+msgstr "Ostrae ta menbobin tawaga ce. kirawo kowa domin yin aiki tarekundaye"
 
 #: src/app/main/ui/dashboard/projects.cljs:95
 msgid "dasboard.team-hero.title"
@@ -197,7 +197,7 @@ msgstr "haxin guiwa!"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:324, src/app/main/ui/workspace/main_menu.cljs:701
 msgid "dashboard.add-shared"
-msgstr "tura tamkar fenfot"
+msgstr "tura tamkar Ostrae"
 
 #: src/app/main/ui/settings/profile.cljs:79
 msgid "dashboard.change-email"
@@ -213,7 +213,7 @@ msgstr "yi sabuwar tawaga"
 
 #: src/app/main/ui/components/context_menu_a11y.cljs:304
 msgid "dashboard.default-team-name"
-msgstr "manhajar fenfot"
+msgstr "manhajar Ostrae"
 
 #: src/app/main/ui/dashboard/organization_team_switch_menus.cljs:227, src/app/main/ui/dashboard/team_form.cljs:157
 msgid "dashboard.delete-team"
@@ -221,7 +221,7 @@ msgstr "goge tawaga"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:329, src/app/main/ui/workspace/main_menu.cljs:738
 msgid "dashboard.download-binary-file"
-msgstr "sauke manhajar fenfot(.manhajar fenfot)"
+msgstr "Sauke fayil din Ostrae (.ostrae)"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:302, src/app/main/ui/dashboard/project_menu.cljs:94
 msgid "dashboard.duplicate"
@@ -233,7 +233,7 @@ msgstr "kwafi %s kundaye"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:279
 msgid "dashboard.export-binary-multi"
-msgstr "sauke %s kundayen manhajar fenfot(.penpot)"
+msgstr "Sauke %s fayilolin Ostrae (.ostrae)"
 
 #: src/app/main/ui/workspace/main_menu.cljs:746
 msgid "dashboard.export-frames"
@@ -259,7 +259,7 @@ msgstr ""
 
 #: src/app/main/ui/exports/assets.cljs:175
 msgid "dashboard.export-shapes.how-to-link"
-msgstr "bayanin yadda ake fitarwa daga fenfot"
+msgstr "bayanin yadda ake fitarwa daga Ostrae"
 
 #: src/app/main/ui/exports/assets.cljs:170
 msgid "dashboard.export-shapes.no-elements"
@@ -299,11 +299,7 @@ msgstr ""
 #: src/app/main/ui/dashboard/fonts.cljs:225
 #, markdown
 msgid "dashboard.fonts.hero-text2"
-msgstr ""
-"za ka iya xora fonts dinka ne domin ka sami dammar amfani da fenfot. gano "
-"akwai qarin abubuwan das u ka dace da dokokin "
-"fpntaiki](https://fenfot.app/dokoki.html). Za ka so bayani game "
-"da[ffonts](https://www.rubutu.com/faq)."
+msgstr "za ka iya xora fonts dinka ne domin ka sami dammar amfani da Ostrae. gano akwai qarin abubuwan das u ka dace da dokokin Ostrae](%s). Za ka so bayani game da[ffonts](https://www.typography.com/faq)."
 
 #: src/app/main/ui/dashboard/fonts.cljs:245
 msgid "dashboard.fonts.upload-all"
@@ -321,7 +317,7 @@ msgstr ""
 
 #: src/app/main/ui/dashboard/project_menu.cljs:110
 msgid "dashboard.import"
-msgstr "shigo da kundin fenfot"
+msgstr "shigo da kundin Ostrae"
 
 #: src/app/main/data/imports.cljs:272, src/app/main/data/imports.cljs:275, src/app/main/ui/dashboard/import.cljs:343
 msgid "dashboard.import.analyze-error"
@@ -557,7 +553,7 @@ msgstr "an gina Webhook."
 msgid "dashboard.webhooks.description"
 msgstr ""
 "Webhooks hanyar sanar da manhajoji da addireshi intanet idan wani ya faru a "
-"Penpot. za a tura maka da saqon talla  URLs ka samar da."
+"Ostrae. za a tura maka da saqon talla  URLs ka samar da."
 
 #: src/app/main/ui/dashboard/team.cljs:1562
 msgid "dashboard.webhooks.empty.add-one"
@@ -649,9 +645,7 @@ msgstr "saqonni marasa amfani na imel Â«%sÂ»."
 
 #: src/app/main/errors.cljs:990
 msgid "errors.feature-mismatch"
-msgstr ""
-"tamkar ka buxe wani kundi da ke da muhimmanci '%s' bayar da dama qarin da "
-"ka yi ma fenfot xinka bai karbu ba ko ba zai yi aiki ba."
+msgstr "tamkar ka buxe wani kundi da ke da muhimmanci '%s' bayar da dama qarin da ka yi ma Ostrae xinka bai karbu ba ko ba zai yi aiki ba."
 
 #: src/app/main/errors.cljs:994, src/app/main/errors.cljs:1008
 msgid "errors.feature-not-supported"
@@ -797,7 +791,7 @@ msgstr ""
 
 #: src/app/main/ui/settings/feedback.cljs:152
 msgid "feedback.discourse-title"
-msgstr "dangin fenfot"
+msgstr "dangin Ostrae"
 
 #: src/app/main/ui/settings/feedback.cljs:106
 msgid "feedback.subject"
@@ -903,7 +897,7 @@ msgstr "manyan baqaqe"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:235
 msgid "inspect.empty.help"
-msgstr "domin neman qarin bayani game da fenfot a tuntubi sashen agaji"
+msgstr "domin neman qarin bayani game da Ostrae a tuntubi sashen agaji"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:233
 msgid "inspect.empty.select"
@@ -1037,7 +1031,7 @@ msgstr "ci gaba"
 
 #: src/app/main/ui/auth/login_modal.cljs:89
 msgid "labels.continue-with-penpot"
-msgstr "za ka iya ci gaba a idanka na fenfot"
+msgstr "za ka iya ci gaba a idanka na Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:760
 msgid "labels.copy-invitation-link"
@@ -1161,7 +1155,7 @@ msgstr "bayani"
 
 #: src/app/main/ui/dashboard/fonts.cljs:499
 msgid "labels.installed-fonts"
-msgstr "sanya fenfot"
+msgstr "sanya Ostrae"
 
 #: src/app/main/ui/static.cljs:425
 msgid "labels.internal-error.main-message"
@@ -1709,7 +1703,7 @@ msgstr "ka tabbata ka na son fita daga  %s tawaga?"
 msgid "modals.leave-and-reassign.forbidden"
 msgstr ""
 "Webhooks hanyar sanar da manhajoji da addireshi intanet idan wani ya faru a "
-"Penpot. za a tura maka da saqon talla  URLs ka samar da."
+"Ostrae. za a tura maka da saqon talla  URLs ka samar da."
 
 #: src/app/main/ui/dashboard/change_owner.cljs:58
 msgid "modals.leave-and-reassign.hint1"
@@ -1845,7 +1839,7 @@ msgstr "aiko man da sabbin abubuwan da aka yi (sabbib fasali, fitowa, gyara...).
 
 #: src/app/main/ui/onboarding/team_choice.cljs:251
 msgid "onboarding-v2.welcome.title"
-msgstr "barka da zuwa fenfot!"
+msgstr "barka da zuwa Ostrae!"
 
 #: src/app/main/ui/onboarding/team_choice.cljs:201
 msgid "onboarding.choice.team-up.create-team-desc"
@@ -1869,9 +1863,7 @@ msgstr "yin tawaga"
 
 #: src/app/main/ui/onboarding/team_choice.cljs:54
 msgid "onboarding.team-modal.create-team-desc"
-msgstr ""
-"tawaga na ba ka damar haduwa da masu amfani da fenfot domin yi aiki daya "
-"akan kundaye."
+msgstr "tawaga na ba ka damar haduwa da masu amfani da Ostrae domin yi aiki daya akan kundaye."
 
 #: src/app/main/ui/onboarding/team_choice.cljs:58
 msgid "onboarding.team-modal.create-team-feature-1"
@@ -2481,71 +2473,71 @@ msgstr "Zuko wanda aka zaba"
 
 #: src/app/main/ui/dashboard/files.cljs:219
 msgid "title.dashboard.files"
-msgstr "%s - Tukunyar aje biro"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:55
 msgid "title.dashboard.font-providers"
-msgstr "samar da jerin harufa - %s - Mazubin biruka"
+msgstr "samar da jerin harufa - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:54
 msgid "title.dashboard.fonts"
-msgstr "jerin harufa - %s - Mazubin biruka"
+msgstr "jerin harufa - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/projects.cljs:375
 msgid "title.dashboard.projects"
-msgstr "tsare tsare - %s - Mazubin biruka"
+msgstr "tsare tsare - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/search.cljs:51
 msgid "title.dashboard.search"
-msgstr "nema - %s - Mazubin biruka"
+msgstr "nema - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/libraries.cljs:62
 msgid "title.dashboard.shared-libraries"
-msgstr "Rababban dakin karatu- %s - Mazubin biruka"
+msgstr "Rababban dakin karatu- %s - Ostrae"
 
 #: src/app/main/ui/auth/verify_token.cljs:83, src/app/main/ui/auth.cljs:40
 msgid "title.default"
-msgstr "Mazubin biruka - Tsara yanci ga tawaga"
+msgstr "Ostrae - Tsara yanci ga tawaga"
 
 #: src/app/main/ui/settings/feedback.cljs:164
 msgid "title.settings.feedback"
-msgstr "bada martani - Mazubin biruka"
+msgstr "bada martani - Ostrae"
 
 #: src/app/main/ui/settings/options.cljs:129
 msgid "title.settings.options"
-msgstr "Saiti - Mazubin biruka"
+msgstr "Saiti - Ostrae"
 
 #: src/app/main/ui/settings/password.cljs:121
 msgid "title.settings.password"
-msgstr "Nambobin sirri - Mazubin biruka"
+msgstr "Nambobin sirri - Ostrae"
 
 #: src/app/main/ui/settings/profile.cljs:153
 msgid "title.settings.profile"
-msgstr "Karin bayani - Mazubin biruka"
+msgstr "Karin bayani - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1256
 msgid "title.team-invitations"
-msgstr "Gayyata - %s - Mazubin biruka"
+msgstr "Gayyata - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:636
 msgid "title.team-members"
-msgstr "Yan kungiya - %s - Mazubin biruka"
+msgstr "Yan kungiya - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1653
 msgid "title.team-settings"
-msgstr "Saiti - %s - Mazubin biruka"
+msgstr "Saiti - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1546
 msgid "title.team-webhooks"
-msgstr "gidan yanar gizo - %s - Mazubin biruka"
+msgstr "gidan yanar gizo - %s - Ostrae"
 
 #: src/app/main/ui/viewer.cljs:433
 msgid "title.viewer"
-msgstr "%s - duba kumburi - Mazubin biruka"
+msgstr "%s - duba kumburi - Ostrae"
 
 #: src/app/main/ui/workspace.cljs:240
 msgid "title.workspace"
-msgstr "%s - Mazubin biruka"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/viewer.cljs:583
 msgid "viewer.empty-state"

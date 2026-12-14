@@ -55,7 +55,7 @@
 
 (defn- publish!
   [{:keys [id profile-id resource-id state done total name filename mtype
-           resource-uri error]}]
+           resource-uri media-id error]}]
   (redis/pub! (redis/->tenant-key (str profile-id))
               (d/without-nils
                {:type :export-update
@@ -68,6 +68,7 @@
                 :filename filename
                 :mtype mtype
                 :resource-uri resource-uri
+                :media-id media-id
                 :cause error})))
 
 (defn- store-job!
@@ -196,11 +197,12 @@
     (p/resolved job)))
 
 (defn complete!
-  [job {:keys [uri filename mtype size] :as _resource}]
+  [job {:keys [uri filename mtype size media-id] :as _resource}]
   (transition! job {:state "ended"
                     :ended-at (now-ms)
                     :done (:total job)
                     :resource-uri uri
+                    :media-id media-id
                     :filename filename
                     :mtype mtype
                     :size size}))

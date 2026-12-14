@@ -666,6 +666,13 @@ export async function compilePolyfills() {
     "resources/public/js/event-callbacks.js",
   );
 
+  // The AAC encoder the video engine loads where the browser has none,
+  // as in the exporter's Chromium; kept out of libs.js for its size.
+  await fs.copyFile(
+    "packages/video/node_modules/@mediabunny/aac-encoder/dist/bundles/mediabunny-aac-encoder.min.js",
+    "resources/public/js/aac-encoder.js",
+  );
+
   const end = process.hrtime(start);
   log.info("done: compile polyfills", `(${ppt(end)})`);
 }

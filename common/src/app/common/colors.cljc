@@ -22,7 +22,7 @@
 (def warning "#FC8802")
 
 ;; new-css-system colors
-(def new-primary "#7efff5")
+(def new-primary "#a066e6")
 (def new-danger "#ff3277")
 (def new-warning "#fe4811")
 (def new-primary-light "#6911d4")

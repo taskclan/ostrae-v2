@@ -14,6 +14,7 @@
    [app.main.data.dashboard :as dd]
    [app.main.data.event :as ev]
    [app.main.data.modal :as modal]
+   [app.main.data.project :as dpj]
    [app.main.refs :as refs]
    [app.main.store :as st]
    [app.main.ui.ds.foundations.assets.icon :refer [icon*] :as i]
@@ -33,6 +34,9 @@
   (letfn [(on-finish []
             (st/emit!
              (dd/fetch-recent-files team-id)
+             ;; Also refreshes the project's file count, which the files
+             ;; page compares with the files it has.
+             (dpj/fetch-files (or project-id default-project-id))
              (ev/event {::ev/name "import-template-finish"
                         ::ev/origin "dashboard"
                         :template (:name template)
@@ -127,39 +131,6 @@
        [:> icon* {:icon-id i/add
                   :class (stl/css :download-icon)}]]]]))
 
-(mf/defc card-item-link*
-  [{:keys [total is-visible collapsed section]}]
-  (let [id (dm/str "card-container-" total)
-
-        on-click
-        (mf/use-fn
-         (mf/deps section)
-         (fn []
-           (st/emit! (ev/event {::ev/name "explore-libraries-click"
-                                ::ev/origin "dashboard"
-                                :section section}))))
-
-        on-key-down
-        (mf/use-fn
-         (mf/deps on-click)
-         (fn [event]
-           (when (kbd/enter? event)
-             (dom/stop-propagation event)
-             (on-click event))))]
-
-    [:div {:class (stl/css :card-container)}
-     [:div {:class (stl/css :template-card)}
-      [:div {:class (stl/css :img-container)}
-       [:a {:id id
-            :tab-index (if (or (not is-visible) collapsed) "-1" "0")
-            :href "https://penpot.app/libraries-templates"
-            :target "_blank"
-            :on-click on-click
-            :on-key-down on-key-down}
-        [:div {:class (stl/css :template-link)}
-         [:div {:class (stl/css :template-link-title)} (tr "dashboard.libraries-and-templates")]
-         [:div {:class (stl/css :template-link-text)} (tr "dashboard.libraries-and-templates.explore")]]]]]]))
-
 (mf/defc templates-section*
   [{:keys [default-project-id profile project-id team-id]}]
   (let [templates   (mf/deref builtin-templates)
@@ -184,9 +155,6 @@
 
         can-move    (mf/use-state {:left false :right true})
 
-        total       (count templates)
-
-        ;; We need space for total plus the libraries&templates link
         content-ref (mf/use-ref)
 
         on-toggle-collapse
@@ -268,13 +236,7 @@
           :index index
           :key index
           :is-visible true
-          :collapsed collapsed}])
-
-      [:> card-item-link*
-       {:is-visible true
-        :collapsed collapsed
-        :section section
-        :total total}]]
+          :collapsed collapsed}])]
 
      (when (:left @can-move)
        [:button {:class (stl/css :move-button :move-left)

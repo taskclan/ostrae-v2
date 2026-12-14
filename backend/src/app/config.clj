@@ -67,8 +67,8 @@
    :auth-token-cookie-name "auth-token"
 
    :assets-path "/internal/assets/"
-   :smtp-default-reply-to "Penpot <no-reply@example.com>"
-   :smtp-default-from "Penpot <no-reply@example.com>"
+   :smtp-default-reply-to "Ostrae <no-reply@example.com>"
+   :smtp-default-from "Ostrae <no-reply@example.com>"
 
    :profile-complaint-max-age (ct/duration {:days 7})
    :profile-complaint-threshold 2
@@ -87,6 +87,7 @@
    :jobs-request-timeout (ct/duration {:minutes 2})
 
    :media-max-file-size (* 1024 1024 30) ; 30MiB
+   :video-max-file-size (* 1024 1024 500) ; 500MiB
    :font-max-file-size  (* 1024 1024 30) ; 30MiB
 
    :font-process-mem 512    ;; 512 MiB address space ceiling
@@ -197,6 +198,17 @@
     [:auto-file-snapshot-timeout {:optional true} ::ct/duration]
 
     [:media-max-file-size {:optional true} ::sm/int]
+    [:video-max-file-size {:optional true} ::sm/int]
+    [:whisper-bin {:optional true} :string]
+    [:whisper-model {:optional true} :string]
+    [:video-ml-dir {:optional true} :string]
+    [:video-ml-models {:optional true} :string]
+    [:rnnoise-bin {:optional true} :string]
+    ;; The cut-out job on a RunPod GPU worker (see app.media.runpod).
+    [:video-ml-runpod-endpoint {:optional true} :string]
+    [:video-ml-runpod-api-key {:optional true} :string]
+    [:video-ml-runpod-uri {:optional true} ::sm/uri]
+    [:video-ml-runpod-timeout {:optional true} ::ct/duration]
     [:font-max-file-size  {:optional true} ::sm/int]
 
     ;; Font processing resource limits (PENPOT_FONT_PROCESS_*)
@@ -364,6 +376,12 @@
     [:netty-io-threads {:optional true} ::sm/int]
 
     [:admin-console-uri {:optional true} ::sm/uri]
+
+    ;; Email and password login against the Taskclan accounts
+    ;; (PENPOT_TASKCLAN_PASSWORD_AUTH, PENPOT_TASKCLAN_ENGINE_URI). Off by
+    ;; default: the password form then reads the local profile table.
+    [:taskclan-password-auth {:optional true} ::sm/boolean]
+    [:taskclan-engine-uri {:optional true} ::sm/uri]
 
     ;; DEPRECATED
     [:assets-storage-backend {:optional true} :keyword]

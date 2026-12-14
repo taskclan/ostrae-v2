@@ -22,6 +22,49 @@
     "image/gif"
     "image/svg+xml"})
 
+(def video-types
+  "Video containers the browser engine can open."
+  #{"video/mp4"
+    "video/webm"
+    "video/quicktime"})
+
+(def audio-types
+  "Sound files the browser engine can open."
+  #{"audio/mpeg"
+    "audio/wav"
+    "audio/mp4"
+    "audio/ogg"})
+
+(def editor-image-types
+  "Pictures the video editor takes as stickers: raster images only, as
+  an SVG could carry script."
+  #{"image/jpeg"
+    "image/png"
+    "image/webp"
+    "image/gif"})
+
+(def editor-media-types
+  "What the video editor's media bin takes."
+  (into (into video-types audio-types) editor-image-types))
+
+(def ^:private browser-audio-types
+  "Other names browsers give the sound files Penpot takes."
+  {"audio/mp3" "audio/mpeg"
+   "audio/x-mpeg" "audio/mpeg"
+   "audio/x-wav" "audio/wav"
+   "audio/wave" "audio/wav"
+   "audio/vnd.wave" "audio/wav"
+   "audio/x-m4a" "audio/mp4"
+   "audio/m4a" "audio/mp4"
+   "audio/x-ogg" "audio/ogg"
+   "application/ogg" "audio/ogg"})
+
+(defn editor-media-type
+  "The Penpot name of a media type a browser reports for a file, or the
+  same string when it has no other name."
+  [mtype]
+  (get browser-audio-types mtype mtype))
+
 (def tempfile-types
   (conj image-types "application/pdf" "application/zip"))
 
@@ -38,6 +81,8 @@
   (into (sorted-set)
         (concat image-types
                 font-types
+                video-types
+                audio-types
                 ["application/octet-stream"
                  "application/pdf"
                  "application/zip"])))
@@ -83,7 +128,7 @@
     "image/svg+xml"            ".svg"
     "image/webp"               ".webp"
     "application/zip"          ".zip"
-    "application/penpot"       ".penpot"
+    "application/penpot"       ".ostrae"
     "application/pdf"          ".pdf"
     "text/plain"               ".txt"
     "font/woff"                ".woff"

@@ -212,8 +212,12 @@
         font-state {:font-index    {"failed-key" #{(:id failed)}
                                     "loaded-key" #{(:id loaded)}}
                     :pending-faces #{"failed-key" "loaded-key"}}
-        ;; A pending fetch, so the font relayout runs once it completes.
-        full       [{:key "font" :callback #(rx/of nil)}]
+        ;; A pending fetch, so the font relayout runs once it completes. Like
+        ;; the real fetch, it reports each face it stored or failed to store.
+        full       [{:key "font"
+                     :callback #(do (rx/push! wasm.fonts/font-storage-failed-stream "failed-key")
+                                    (rx/push! wasm.fonts/font-stored-stream "loaded-key")
+                                    (rx/of nil))}]
         events     (await (run-with-wasm
                            {:dims            {(:id failed) {:width 100 :height 34}
                                               (:id loaded) {:width 100 :height 34}}

@@ -14,6 +14,7 @@
    [app.main.data.helpers :as dsh]
    [app.main.data.modal :as modal]
    [app.main.data.workspace :as dw]
+   [app.main.data.workspace.video :as dwv]
    [app.main.features :as features]
    [app.main.refs :as refs]
    [app.main.store :as st]
@@ -310,6 +311,15 @@
                           (st/emit! (dw/create-page-and-focus {:file-id file-id}))
                           (-> event dom/get-current-target dom/blur!)))
 
+        on-create-video
+        (mf/use-fn
+         (mf/deps file-id collapsed on-toggle-collapsed)
+         (fn [event]
+           (when ^boolean collapsed
+             (on-toggle-collapsed))
+           (st/emit! (dwv/create-video-page-and-open {:file-id file-id}))
+           (-> event dom/get-current-target dom/blur!)))
+
         read-only?     (mf/use-ctx ctx/workspace-read-only?)
         permissions    (mf/use-ctx ctx/permissions)]
 
@@ -336,10 +346,16 @@
           [:& badge-notification {:is-focus true
                                   :size :small
                                   :content (tr "labels.view-only")}])
-        [:> icon-button* {:variant "ghost"
-                          :aria-label (tr "workspace.sidebar.sitemap.add-page")
-                          :on-click on-create
-                          :icon i/add}])]
+        [:div {:class (stl/css :sitemap-actions)}
+         [:> icon-button* {:variant "ghost"
+                           :aria-label (tr "workspace.sidebar.sitemap.add-video")
+                           :on-click on-create-video
+                           :data-testid "add-video-page"
+                           :icon i/video}]
+         [:> icon-button* {:variant "ghost"
+                           :aria-label (tr "workspace.sidebar.sitemap.add-page")
+                           :on-click on-create
+                           :icon i/add}]])]
 
      (when-not ^boolean collapsed
        [:div {:class (stl/css :sitemap-content)

@@ -123,7 +123,7 @@ msgstr "Terbitkan"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "Semua pengguna Penpot"
+msgstr "Semua pengguna Ostrae"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"
@@ -199,7 +199,7 @@ msgstr "Pengurusan pasukan"
 #: src/app/main/ui/dashboard/projects.cljs:97
 msgid "dasboard.team-hero.text"
 msgstr ""
-"Penpot dibuat untuk pasukan. Jemput ahli untuk bekerjasama dalam projek dan "
+"Ostrae dibuat untuk pasukan. Jemput ahli untuk bekerjasama dalam projek dan "
 "fail"
 
 #: src/app/main/ui/dashboard/projects.cljs:95
@@ -224,7 +224,7 @@ msgstr "Buat pasukan baharu"
 
 #: src/app/main/ui/components/context_menu_a11y.cljs:304
 msgid "dashboard.default-team-name"
-msgstr "Penpot anda"
+msgstr "Ostrae anda"
 
 #: src/app/main/ui/dashboard/organization_team_switch_menus.cljs:227, src/app/main/ui/dashboard/team_form.cljs:157
 msgid "dashboard.delete-team"
@@ -232,7 +232,7 @@ msgstr "Padam pasukan"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:329, src/app/main/ui/workspace/main_menu.cljs:738
 msgid "dashboard.download-binary-file"
-msgstr "Muat turun fail Penpot (.penpot)"
+msgstr "Muat turun fail Ostrae (.ostrae)"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:302, src/app/main/ui/dashboard/project_menu.cljs:94
 msgid "dashboard.duplicate"
@@ -244,7 +244,7 @@ msgstr "Pendua %s fail"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:279
 msgid "dashboard.export-binary-multi"
-msgstr "Muat turun %s fail Penpot (.penpot)"
+msgstr "Muat turun %s fail Ostrae (.ostrae)"
 
 #: src/app/main/ui/workspace/main_menu.cljs:746
 msgid "dashboard.export-frames"
@@ -270,7 +270,7 @@ msgstr ""
 
 #: src/app/main/ui/exports/assets.cljs:175
 msgid "dashboard.export-shapes.how-to-link"
-msgstr "Maklumat cara untuk menetapkan eksport di Penpot."
+msgstr "Maklumat cara untuk menetapkan eksport di Ostrae."
 
 #: src/app/main/ui/exports/assets.cljs:170
 msgid "dashboard.export-shapes.no-elements"
@@ -312,8 +312,8 @@ msgstr ""
 msgid "dashboard.fonts.hero-text2"
 msgstr ""
 "Anda hanya perlu memuat naik fon yang anda miliki atau mempunyai lesen "
-"untuk digunakan dalam Penpot. Ketahui lebih lanjut dalam bahagian Hak "
-"kandungan [Syarat Perkhidmatan Penpot](%s). Anda juga mungkin ingin membaca "
+"untuk digunakan dalam Ostrae. Ketahui lebih lanjut dalam bahagian Hak "
+"kandungan [Syarat Perkhidmatan Ostrae](%s). Anda juga mungkin ingin membaca "
 "tentang [pelesenan fon](https://www.typography.com/faq)."
 
 #: src/app/main/ui/dashboard/fonts.cljs:245
@@ -333,7 +333,7 @@ msgstr ""
 
 #: src/app/main/ui/dashboard/project_menu.cljs:110
 msgid "dashboard.import"
-msgstr "Import fail Penpot"
+msgstr "Import fail Ostrae"
 
 #: src/app/main/data/imports.cljs:272, src/app/main/data/imports.cljs:275, src/app/main/ui/dashboard/import.cljs:343
 msgid "dashboard.import.analyze-error"
@@ -566,7 +566,7 @@ msgstr "Webhook berjaya dihasilkan."
 msgid "dashboard.webhooks.description"
 msgstr ""
 "Webhooks adalah cara mudah untuk membolehkan tapak web dan apl lain "
-"dimaklumkan apabila acara tertentu berlaku di Penpot. Kami akan menghantar "
+"dimaklumkan apabila acara tertentu berlaku di Ostrae. Kami akan menghantar "
 "permintaan POST ke setiap URL yang anda berikan."
 
 #: src/app/main/ui/dashboard/team.cljs:1562
@@ -661,7 +661,7 @@ msgstr "E-mel «%s» telah dilaporkan sebagai spam atau melantun secara kekal."
 msgid "errors.feature-mismatch"
 msgstr ""
 "Nampaknya anda sedang membuka fail yang mendayakan ciri '%s' tetapi versi "
-"penpot semasa tidak menyokongnya atau menyahdayakannya."
+"Ostrae semasa tidak menyokongnya atau menyahdayakannya."
 
 #: src/app/main/errors.cljs:994, src/app/main/errors.cljs:1008
 msgid "errors.feature-not-supported"
@@ -834,7 +834,7 @@ msgstr ""
 
 #: src/app/main/ui/settings/feedback.cljs:152
 msgid "feedback.discourse-title"
-msgstr "Komuniti Penpot"
+msgstr "Komuniti Ostrae"
 
 #: src/app/main/ui/settings/feedback.cljs:106
 msgid "feedback.subject"
@@ -946,7 +946,7 @@ msgstr "Huruf Besar"
 msgid "inspect.empty.help"
 msgstr ""
 "Jika anda ingin mengetahui lebih lanjut tentang pemeriksaan reka bentuk, "
-"lawati pusat bantuan Penpot"
+"lawati pusat bantuan Ostrae"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:233
 msgid "inspect.empty.select"
@@ -1080,7 +1080,7 @@ msgstr "Teruskan"
 
 #: src/app/main/ui/auth/login_modal.cljs:89
 msgid "labels.continue-with-penpot"
-msgstr "Anda boleh meneruskan dengan akaun Penpot"
+msgstr "Anda boleh meneruskan dengan akaun Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:760
 msgid "labels.copy-invitation-link"
@@ -1893,7 +1893,7 @@ msgstr "Hantar kepada saya kemas kini produk (ciri baharu, keluaran, pembetulan.
 
 #: src/app/main/ui/onboarding/team_choice.cljs:251
 msgid "onboarding-v2.welcome.title"
-msgstr "Selamat datang ke Penpot!"
+msgstr "Selamat datang ke Ostrae!"
 
 #: src/app/main/ui/onboarding/team_choice.cljs:242
 msgid "onboarding.choice.team-up.continue-without-a-team"
@@ -1932,7 +1932,7 @@ msgstr "Cipta pasukan"
 #: src/app/main/ui/onboarding/team_choice.cljs:54
 msgid "onboarding.team-modal.create-team-desc"
 msgstr ""
-"Pasukan membolehkan anda bekerjasama dengan pengguna Penpot lain yang "
+"Pasukan membolehkan anda bekerjasama dengan pengguna Ostrae lain yang "
 "bekerja dalam fail dan projek yang sama."
 
 #: src/app/main/ui/onboarding/team_choice.cljs:58

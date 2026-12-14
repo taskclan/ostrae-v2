@@ -6,13 +6,16 @@
 
 @use "ds/_utils.scss" as *;
 
-@keyframes line-pencil {
-  0% {
-    transform: translateY(0);
+@keyframes blade-sweep {
+  0%,
+  100% {
+    opacity: 1;
+    transform: rotate(0deg);
   }
 
-  100% {
-    transform: translateY(-150px);
+  50% {
+    opacity: 0.55;
+    transform: rotate(-14deg);
   }
 }
 
@@ -82,6 +85,9 @@
   width: var(--icon-width);
 }
 
-.loader-line {
-  animation: line-pencil 0.8s infinite linear;
+.loader-blade {
+  fill: #7c23c9;
+  transform-box: view-box;
+  transform-origin: 201px 213px;
+  animation: blade-sweep 1.2s infinite ease-in-out;
 }

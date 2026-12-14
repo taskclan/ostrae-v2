@@ -168,11 +168,7 @@
   [:div {:class (stl/css :no-selection)}
    [:p {:class (stl/css :modal-msg)}
     (tr "dashboard.export-shapes.no-elements")]
-   [:p {:class (stl/css :modal-scd-msg)} (tr "dashboard.export-shapes.how-to")]
-   [:a {:target "_blank"
-        :class (stl/css :modal-link)
-        :href "https://help.penpot.app/user-guide/exporting/ "}
-    (tr "dashboard.export-shapes.how-to-link")]])
+   [:p {:class (stl/css :modal-scd-msg)} (tr "dashboard.export-shapes.how-to")]])
 
 (mf/defc export-shapes-dialog
   {::mf/register modal/components

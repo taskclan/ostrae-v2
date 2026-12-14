@@ -9,6 +9,7 @@
    [app.common.data :as d]
    [app.common.exceptions :as ex]
    [app.common.logging :as l]
+   [app.common.media :as cm]
    [app.common.schema :as sm]
    [app.common.time :as ct]
    [app.common.uuid :as uuid]
@@ -544,6 +545,34 @@
          :path     path
          :size     size}))))
 
+;; A session counts against the profile's upload-session quote until it
+;; is consumed. Assembly marks it inside the transaction that makes the
+;; media object, so a failed assembly rolls the mark back; without this,
+;; a few rejected files would block the profile's uploads until the
+;; objects-gc task purges the stalled sessions an hour later.
+(defn- release-session
+  "Marks the upload session `session-id` of `profile-id` consumed, on
+  its own, after its assembly failed."
+  [pool profile-id session-id]
+  (try
+    (db/update! pool :upload-session
+                {:deleted-at (ct/now)}
+                {:id session-id :profile-id profile-id :deleted-at nil}
+                {::db/return-keys false})
+    (catch Throwable cause
+      (l/wrn :hint "cannot release upload session"
+             :session-id (str session-id)
+             :cause cause))))
+
+(defmacro ^:private releasing-session
+  "Runs `body`; when it throws, releases the session and rethrows."
+  [pool profile-id session-id & body]
+  `(try
+     ~@body
+     (catch Throwable cause#
+       (release-session ~pool ~profile-id ~session-id)
+       (throw cause#))))
+
 ;; --- Chunked Upload: Assemble all chunks into a final media object
 
 (def ^:private schema:assemble-file-media-object
@@ -562,30 +591,106 @@
                 [:process-image/global]]}
   [{:keys [::db/pool] :as cfg}
    {:keys [::rpc/profile-id session-id file-id is-local name mtype] :as params}]
-  (files/check-edition-permissions! pool profile-id file-id)
+  (releasing-session
+   pool profile-id session-id
+   (files/check-edition-permissions! pool profile-id file-id)
 
-  (db/tx-run! cfg
-              (fn [{:keys [::db/conn] :as cfg}]
-                (let [content (assemble-chunks cfg profile-id session-id)
-                      content (-> content
-                                  (assoc :filename (str "upload:" name))
-                                  (assoc :mtype mtype)
-                                  (media.v/check-media-type)
-                                  (media.v/check-media-size))
-                      mobj    (create-file-media-object cfg (assoc params
-                                                                   :from-chunks? true
-                                                                   :content content))]
+   (db/tx-run! cfg
+               (fn [{:keys [::db/conn] :as cfg}]
+                 (let [content (assemble-chunks cfg profile-id session-id)
+                       content (-> content
+                                   (assoc :filename (str "upload:" name))
+                                   (assoc :mtype mtype)
+                                   (media.v/check-media-type)
+                                   (media.v/check-media-size))
+                       mobj    (create-file-media-object cfg (assoc params
+                                                                    :from-chunks? true
+                                                                    :content content))]
 
-                  (db/update! conn :file
-                              {:modified-at      (ct/now)
-                               :has-media-trimmed false}
-                              {:id file-id}
-                              {::db/return-keys false})
+                   (db/update! conn :file
+                               {:modified-at      (ct/now)
+                                :has-media-trimmed false}
+                               {:id file-id}
+                               {::db/return-keys false})
 
-                  (with-meta mobj
-                    {::audit/replace-props
-                     {:name      name
-                      :file-id   file-id
-                      :is-local  is-local
-                      :mtype     mtype}})))))
+                   (with-meta mobj
+                     {::audit/replace-props
+                      {:name      name
+                       :file-id   file-id
+                       :is-local  is-local
+                       :mtype     mtype}}))))))
 
+
+;; --- Chunked Upload: Assemble all chunks into a video media object
+
+(def ^:private schema:assemble-file-video-object
+  [:map {:title "assemble-file-video-object" :closed true}
+   [:session-id ::sm/uuid]
+   [:file-id    ::sm/uuid]
+   [:is-local   ::sm/boolean]
+   [:name       [:string {:max 250}]]
+   [:mtype      [::sm/one-of {:format :string} cm/editor-media-types]]
+   ;; The server stores video without decoding it: its size is what
+   ;; the uploading browser read from the file.
+   [:width      [::sm/int {:min 1 :max 16384}]]
+   [:height     [::sm/int {:min 1 :max 16384}]]])
+
+(defn create-file-video-object
+  "Stores `content` and makes it a media object of the file, with no
+  thumbnail. Used by the video editor's uploads and server jobs."
+  [{:keys [::sto/storage ::db/conn]} {:keys [file-id is-local name width height content]}]
+  (let [hash  (sto/calculate-hash (:path content))
+        data  (-> (sto/content (:path content))
+                  (sto/wrap-with-hash hash))
+        video (sto/put-object! storage
+                               {::sto/content data
+                                ::sto/deduplicate? true
+                                ::sto/touched-at (ct/now)
+                                :content-type (:mtype content)
+                                :bucket "file-media-object"})]
+    (db/exec-one! conn [sql:create-file-media-object
+                        (uuid/next)
+                        file-id is-local name
+                        (:id video)
+                        nil
+                        width
+                        height
+                        (:mtype content)])))
+
+(sv/defmethod ::assemble-file-video-object
+  "Makes a file media object of a video, sound or image file uploaded
+  in chunks for the video editor. Unlike images on design pages, these
+  get no thumbnail: the browser draws its own. A sound file has no
+  picture; the browser sends width and height 1. An image keeps to the
+  image size limit, the rest to the video one."
+  {::doc/added "2.20"
+   ::sm/params schema:assemble-file-video-object}
+  [{:keys [::db/pool] :as cfg}
+   {:keys [::rpc/profile-id session-id file-id is-local name mtype] :as params}]
+  (releasing-session
+   pool profile-id session-id
+   (files/check-edition-permissions! pool profile-id file-id)
+
+   (db/tx-run! cfg
+               (fn [{:keys [::db/conn] :as cfg}]
+                 (let [content (-> (assemble-chunks cfg profile-id session-id)
+                                   (assoc :filename (str "upload:" name))
+                                   (assoc :mtype mtype)
+                                   (media.v/check-media-type cm/editor-media-types))
+                       content (if (contains? cm/editor-image-types mtype)
+                                 (media.v/check-media-size content)
+                                 (media.v/check-video-size content))
+                       mobj    (create-file-video-object cfg (assoc params :content content))]
+
+                   (db/update! conn :file
+                               {:modified-at       (ct/now)
+                                :has-media-trimmed false}
+                               {:id file-id}
+                               {::db/return-keys false})
+
+                   (with-meta mobj
+                     {::audit/replace-props
+                      {:name     name
+                       :file-id  file-id
+                       :is-local is-local
+                       :mtype    mtype}}))))))

@@ -41,6 +41,7 @@
    software.amazon.awssdk.core.async.BlockingInputStreamAsyncRequestBody
    software.amazon.awssdk.core.client.config.ClientAsyncConfiguration
    software.amazon.awssdk.core.client.config.ClientOverrideConfiguration
+   software.amazon.awssdk.core.exception.SdkClientException
    software.amazon.awssdk.core.ResponseBytes
    software.amazon.awssdk.http.nio.netty.NettyNioAsyncHttpClient
    software.amazon.awssdk.http.nio.netty.SdkEventLoopGroup
@@ -147,10 +148,39 @@
 
 ;; --- API IMPL
 
+(defn transient-put-error?
+  "Whether `cause` is a network failure worth sending the object again for:
+  a dropped or broken connection (an SSL alert such as bad_record_mac, a
+  reset, a timeout). The SDK can't retry these itself because the request
+  body is a one-shot stream; every attempt here opens the content again."
+  [cause]
+  (boolean
+   (some #(or (instance? java.io.IOException %)
+              (instance? java.util.concurrent.TimeoutException %)
+              (instance? SdkClientException %))
+         (take-while some? (iterate ex-cause cause)))))
+
 (defmethod impl/put-object :s3
   [backend object content]
   (assert (valid-backend? backend) "expected a valid backend instance")
-  (p/await! (put-object backend object content)))
+  (loop [retryn 0]
+    (let [result (p/await (put-object backend object content))]
+      (cond
+        (not (ex/exception? result))
+        result
+
+        (and (< retryn max-retries)
+             (transient-put-error? result))
+        (do
+          (l/warn :hint "retrying object upload after a network error"
+                  :object-id (:id object)
+                  :attempt (inc retryn)
+                  :cause (ex-message result))
+          (Thread/sleep (long (* 250 (inc retryn))))
+          (recur (inc retryn)))
+
+        :else
+        (throw result)))))
 
 (defmethod impl/get-object-data :s3
   [backend object]

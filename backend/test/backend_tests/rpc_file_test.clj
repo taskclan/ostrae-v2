@@ -3830,3 +3830,66 @@
     (t/is (th/ex-of-type? (:error out) :assertion))
     (t/is (th/ex-of-code? (:error out) :data-validation))
     (t/is (not (contains? (get-in stored [:data :pages-index]) page-id)))))
+
+(t/deftest file-gc-keeps-video-a-clip-plays
+  (letfn [(upload-video [profile-id file-id]
+            (let [session-id (-> (th/command! {::th/type :create-upload-session
+                                               ::rpc/profile-id profile-id
+                                               :total-chunks 1})
+                                 :result :session-id)
+                  path       (th/tempfile "backend_tests/test_files/sample.mp4")]
+              (th/multipart-command! {::th/type :upload-chunk
+                                      ::rpc/profile-id profile-id
+                                      :session-id session-id
+                                      :index 0
+                                      :content {:filename "chunk"
+                                                :path path
+                                                :mtype "video/mp4"
+                                                :size 120}})
+              (let [out (th/command! {::th/type :assemble-file-video-object
+                                      ::rpc/profile-id profile-id
+                                      :session-id session-id
+                                      :file-id file-id
+                                      :is-local true
+                                      :name "clip"
+                                      :mtype "video/mp4"
+                                      :width 1280
+                                      :height 720})]
+                (t/is (nil? (:error out)))
+                (:result out))))]
+
+    (let [profile (th/create-profile* 1)
+          file    (th/create-file* 1 {:profile-id (:id profile)
+                                      :project-id (:default-project-id profile)
+                                      :is-shared false})
+          page-id (first (get-in file [:data :pages]))
+          played  (upload-video (:id profile) (:id file))
+          unused  (upload-video (:id profile) (:id file))
+          clip-id (uuid/random)]
+
+      (update-file!
+       :file-id (:id file)
+       :profile-id (:id profile)
+       :changes
+       [{:type :set-video-timeline
+         :page-id page-id
+         :attrs {:width 1280
+                 :height 720
+                 :fps {:num 30 :den 1}
+                 :background "#000000"
+                 :tracks [{:id "video-1" :kind :video :name "Video 1"}]}}
+        {:type :set-video-clip
+         :page-id page-id
+         :id clip-id
+         :clip {:id clip-id
+                :kind :video
+                :track-id "video-1"
+                :media-id (:id played)
+                :start 0
+                :duration 705600000}}])
+
+      (t/is (true? (th/run-task! :file-gc {:file-id (:id file)})))
+
+      (let [rows (th/db-exec! ["select id, deleted_at from file_media_object where file_id = ?" (:id file)])
+            gone (into {} (map (juxt :id (comp some? :deleted-at))) rows)]
+        (t/is (= {(:id played) false (:id unused) true} gone))))))

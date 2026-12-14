@@ -45,7 +45,7 @@ msgstr "여기서 로그인하세요."
 
 #: src/app/main/ui/auth/login.cljs:298
 msgid "auth.login-tagline"
-msgstr "Penpot은 디자인과 코드 협업을 위한 무료 오픈소스 디자인 도구입니다"
+msgstr ""
 
 #: src/app/main/ui/auth/login.cljs:255
 msgid "auth.login-with-github-submit"
@@ -162,7 +162,7 @@ msgstr "게시하기"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "모든 Penpot 사용자"
+msgstr "모든 Ostrae 사용자"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"
@@ -235,7 +235,7 @@ msgstr "팀 관리"
 
 #: src/app/main/ui/dashboard/projects.cljs:97
 msgid "dasboard.team-hero.text"
-msgstr "Penpot은 팀을 위한 도구입니다. 프로젝트와 파일에서 함께 작업할 수 있도록 구성원을 초대하세요"
+msgstr "Ostrae은 팀을 위한 도구입니다. 프로젝트와 파일에서 함께 작업할 수 있도록 구성원을 초대하세요"
 
 #: src/app/main/ui/dashboard/projects.cljs:95
 msgid "dasboard.team-hero.title"
@@ -283,7 +283,7 @@ msgstr "이 버전 고정"
 
 #: src/app/main/ui/components/context_menu_a11y.cljs:304
 msgid "dashboard.default-team-name"
-msgstr "내 Penpot"
+msgstr "내 Ostrae"
 
 #: src/app/main/ui/dashboard/deleted.cljs:274
 msgid "dashboard.delete-all-forever-confirmation.description"
@@ -329,7 +329,7 @@ msgstr "%s에 삭제될 예정"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:329, src/app/main/ui/workspace/main_menu.cljs:738
 msgid "dashboard.download-binary-file"
-msgstr "Penpot 파일(.penpot) 다운로드"
+msgstr "Ostrae 파일(.ostrae) 다운로드"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:302, src/app/main/ui/dashboard/project_menu.cljs:94
 msgid "dashboard.duplicate"
@@ -358,9 +358,7 @@ msgstr "아직 파일이 없습니다."
 #: src/app/main/ui/dashboard/placeholder.cljs:117
 #, markdown
 msgid "dashboard.empty-placeholder-libraries"
-msgstr ""
-"프로젝트에 추가된 라이브러리가 여기에 표시됩니다. 파일을 공유해보거나, [Libraries & "
-"templates](https://penpot.app/libraries-templates)에서 추가해보세요."
+msgstr "프로젝트에 추가된 라이브러리가 여기에 표시됩니다. 파일을 공유해보세요."
 
 #: src/app/main/ui/dashboard/placeholder.cljs:113
 msgid "dashboard.empty-placeholder-libraries-subtitle-viewer-role"
@@ -392,7 +390,7 @@ msgstr "파일 가져오기"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:52
 msgid "dashboard.empty-project.import-penpot"
-msgstr ".penpot 파일 가져오기"
+msgstr ".ostrae 파일 가져오기"
 
 #: src/app/main/ui/dashboard/placeholder.cljs:44
 msgid "dashboard.empty-project.start"
@@ -420,7 +418,7 @@ msgstr "%s 프로젝트와 해당 파일을 복원하는 중 오류가 발생했
 
 #: src/app/main/ui/dashboard/file_menu.cljs:279
 msgid "dashboard.export-binary-multi"
-msgstr "%s Penpot 파일 (.penpot) 다운로드"
+msgstr "%s Ostrae 파일 (.ostrae) 다운로드"
 
 #: src/app/main/ui/workspace/main_menu.cljs:746
 msgid "dashboard.export-frames"
@@ -444,7 +442,7 @@ msgstr "디자인 속성(오른쪽 사이드바 하단)에서 요소에 내보�
 
 #: src/app/main/ui/exports/assets.cljs:175
 msgid "dashboard.export-shapes.how-to-link"
-msgstr "Penpot에서 내보내기 설정 방법 안내."
+msgstr "Ostrae에서 내보내기 설정 방법 안내."
 
 #: src/app/main/ui/exports/assets.cljs:170
 msgid "dashboard.export-shapes.no-elements"
@@ -500,8 +498,8 @@ msgstr ""
 #, markdown
 msgid "dashboard.fonts.hero-text2"
 msgstr ""
-"Penpot에서 사용하기 위해서는 본인이 소유하거나 적법한 사용 라이선스를 보유한 글꼴만 업로드해야 합니다. 관련 내용은 "
-"[Penpot의 서비스 이용약관](%s)의 콘텐츠 권리 섹션에서 확인할 수 있습니다. 추가로 [글꼴 라이선스 "
+"Ostrae에서 사용하기 위해서는 본인이 소유하거나 적법한 사용 라이선스를 보유한 글꼴만 업로드해야 합니다. 관련 내용은 "
+"[Ostrae의 서비스 이용약관](%s)의 콘텐츠 권리 섹션에서 확인할 수 있습니다. 추가로 [글꼴 라이선스 "
 "안내](https://www.typography.com/faq)를 참고하시기 바랍니다."
 
 #: src/app/main/ui/dashboard/fonts.cljs:245
@@ -518,7 +516,7 @@ msgstr ""
 
 #: src/app/main/ui/dashboard/project_menu.cljs:110
 msgid "dashboard.import"
-msgstr "Penpot 파일 가져오기"
+msgstr "Ostrae 파일 가져오기"
 
 #: src/app/main/data/imports.cljs:272, src/app/main/data/imports.cljs:275, src/app/main/ui/dashboard/import.cljs:343
 msgid "dashboard.import.analyze-error"
@@ -807,11 +805,11 @@ msgstr "테마 선택"
 
 #: src/app/main/ui/settings/options.cljs:82
 msgid "dashboard.select-ui-theme.dark"
-msgstr "Penpot 다크 (기본)"
+msgstr "Ostrae 다크 (기본)"
 
 #: src/app/main/ui/settings/options.cljs:83
 msgid "dashboard.select-ui-theme.light"
-msgstr "Penpot 라이트"
+msgstr "Ostrae 라이트"
 
 #: src/app/main/ui/settings/options.cljs:84
 msgid "dashboard.select-ui-theme.system"
@@ -994,7 +992,7 @@ msgstr "웹훅이 성공적으로 생성되었습니다."
 #: src/app/main/ui/dashboard/team.cljs:1428
 msgid "dashboard.webhooks.description"
 msgstr ""
-"웹훅은 Penpot에서 특정 이벤트가 발생했을 때 다른 웹사이트나 앱이 알림을 받을 수 있는 간단한 방법입니다. 제공하신 각 URL로 "
+"웹훅은 Ostrae에서 특정 이벤트가 발생했을 때 다른 웹사이트나 앱이 알림을 받을 수 있는 간단한 방법입니다. 제공하신 각 URL로 "
 "POST 요청을 보냅니다."
 
 #: src/app/main/ui/dashboard/team.cljs:1562
@@ -1095,7 +1093,7 @@ msgstr "댓글 처리 중 오류가 발생했습니다"
 
 #: src/app/main/errors.cljs:1013
 msgid "errors.deprecated"
-msgstr "죄송합니다! 이 파일은 더 이상 지원되지 않는 이전 버전의 Penpot 에셋을 사용하고 있어 열 수 없습니다."
+msgstr "죄송합니다! 이 파일은 더 이상 지원되지 않는 이전 버전의 Ostrae 에셋을 사용하고 있어 열 수 없습니다."
 
 #: src/app/main/errors.cljs:1016
 msgid "errors.deprecated.contact.after"
@@ -1103,7 +1101,7 @@ msgstr "문의해 주시면 도와드리겠습니다."
 
 #: src/app/main/errors.cljs:1014
 msgid "errors.deprecated.contact.before"
-msgstr "Penpot은 더 이상 이 유형의 에셋을 지원하지 않지만,"
+msgstr "Ostrae은 더 이상 이 유형의 에셋을 지원하지 않지만,"
 
 #: src/app/main/errors.cljs:1015
 msgid "errors.deprecated.contact.text"
@@ -1143,7 +1141,7 @@ msgstr "«%s» 이메일은 스팸으로 신고되었거나 지속적으로 반�
 
 #: src/app/main/errors.cljs:990
 msgid "errors.feature-mismatch"
-msgstr "'%s' 기능이 활성화된 파일을 열려고 하지만, 현재 Penpot 버전에서 지원하지 않거나 비활성화되어 있습니다."
+msgstr "'%s' 기능이 활성화된 파일을 열려고 하지만, 현재 Ostrae 버전에서 지원하지 않거나 비활성화되어 있습니다."
 
 #: src/app/main/errors.cljs:994, src/app/main/errors.cljs:1008
 msgid "errors.feature-not-supported"
@@ -1383,7 +1381,7 @@ msgstr "함께해주셔서 기쁩니다. 도움이 필요하시면 게시하기 
 
 #: src/app/main/ui/settings/feedback.cljs:152
 msgid "feedback.discourse-title"
-msgstr "Penpot 커뮤니티"
+msgstr "Ostrae 커뮤니티"
 
 #: src/app/main/ui/settings/feedback.cljs:146
 msgid "feedback.other-ways-contact"
@@ -1391,7 +1389,7 @@ msgstr "기타 문의 방법"
 
 #: src/app/main/ui/settings/feedback.cljs:127
 msgid "feedback.penpot.link"
-msgstr "파일이나 프로젝트와 관련된 의견인 경우 여기에 Penpot 링크를 추가해주세요:"
+msgstr "파일이나 프로젝트와 관련된 의견인 경우 여기에 Ostrae 링크를 추가해주세요:"
 
 #: src/app/main/ui/settings/feedback.cljs:106
 msgid "feedback.subject"
@@ -1539,7 +1537,7 @@ msgstr "색상 공간 선택"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:235
 msgid "inspect.empty.help"
-msgstr "디자인 검사(Inspect)에 대해 더 알고 싶으시면 Penpot 도움말 센터를 방문하세요"
+msgstr "디자인 검사(Inspect)에 대해 더 알고 싶으시면 Ostrae 도움말 센터를 방문하세요"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:239
 msgid "inspect.empty.more"
@@ -1651,7 +1649,7 @@ msgstr "단축키"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:731
 msgid "labels.about-penpot"
-msgstr "Penpot 정보"
+msgstr "Ostrae 정보"
 
 #: src/app/main/data/common.cljs:92, src/app/main/data/team.cljs:193, src/app/main/data/team.cljs:650, src/app/main/ui/dashboard/import.cljs:776, src/app/main/ui/dashboard/import.cljs:782
 msgid "labels.accept"
@@ -1767,7 +1765,7 @@ msgstr "계속하기"
 
 #: src/app/main/ui/auth/login_modal.cljs:89
 msgid "labels.continue-with-penpot"
-msgstr "Penpot 계정으로 계속할 수 있습니다"
+msgstr "Ostrae 계정으로 계속할 수 있습니다"
 
 #: src/app/main/ui/components/copy_button.cljs:41
 msgid "labels.copy"
@@ -1783,7 +1781,7 @@ msgstr "링크 복사"
 
 #: src/app/main/ui/static.cljs:72, src/app/main/ui/static.cljs:357, src/app/main/ui/static.cljs:378
 msgid "labels.copyright-period"
-msgstr "Kaleidos © 2019-present"
+msgstr "Ostrae © 2026-present"
 
 #: src/app/main/ui/workspace/sidebar/assets/groups.cljs:187, src/app/main/ui/workspace/sidebar/options/menus/component.cljs:206
 msgid "labels.create"
@@ -2090,11 +2088,11 @@ msgstr "대기 중"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:529
 msgid "labels.penpot-changelog"
-msgstr "Penpot 변경 사항"
+msgstr "Ostrae 변경 사항"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:435
 msgid "labels.penpot-hub"
-msgstr "Penpot 허브"
+msgstr "Ostrae 허브"
 
 #: src/app/main/ui/dashboard/sidebar.cljs:379
 msgid "labels.pinned-projects"
@@ -2442,7 +2440,7 @@ msgstr "인터랙티브 프로토타입"
 
 #: src/app/main/ui/ds/product/loader.cljs:33
 msgid "loader.tips.07.message"
-msgstr "Penpot은 원활한 개발을 위해 SVG와 CSS 표준을 사용합니다."
+msgstr "Ostrae은 원활한 개발을 위해 SVG와 CSS 표준을 사용합니다."
 
 #: src/app/main/ui/ds/product/loader.cljs:32
 msgid "loader.tips.07.title"
@@ -2466,7 +2464,7 @@ msgstr "다크 및 라이트 모드"
 
 #: src/app/main/ui/ds/product/loader.cljs:39
 msgid "loader.tips.10.message"
-msgstr "커뮤니티에서 제작한 플러그인으로 Penpot의 기능을 확장해보세요."
+msgstr "커뮤니티에서 제작한 플러그인으로 Ostrae의 기능을 확장해보세요."
 
 #: src/app/main/ui/ds/product/loader.cljs:38
 msgid "loader.tips.10.title"
@@ -2880,7 +2878,7 @@ msgstr "404 오류"
 
 #: src/app/main/ui/static.cljs:171
 msgid "not-found.login.free"
-msgstr "Penpot은 디자인과 코드 사이의 협업을 위한 무료 오픈소스 디자인 툴입니다"
+msgstr ""
 
 #: src/app/main/ui/auth/recovery_request.cljs:112
 msgid "not-found.login.sent-recovery"
@@ -2896,11 +2894,11 @@ msgstr "무료 회원가입"
 
 #: src/app/main/ui/static.cljs:188
 msgid "not-found.login.start-using"
-msgstr "몇 초 안에 Penpot 사용을 시작해보세요!"
+msgstr "몇 초 안에 Ostrae 사용을 시작해보세요!"
 
 #: src/app/main/ui/static.cljs:74
 msgid "not-found.made-with-love"
-msgstr "사랑과 오픈 소스의 힘으로 만들어졌습니다"
+msgstr ""
 
 #: src/app/main/ui/static.cljs:287
 msgid "not-found.no-permission.already-requested.file"
@@ -2936,7 +2934,7 @@ msgstr "이 파일에 대한 접근 권한이 없습니다."
 
 #: src/app/main/ui/static.cljs:61, src/app/main/ui/static.cljs:283, src/app/main/ui/static.cljs:289, src/app/main/ui/static.cljs:295, src/app/main/ui/static.cljs:301, src/app/main/ui/static.cljs:310, src/app/main/ui/static.cljs:319, src/app/main/ui/static.cljs:565
 msgid "not-found.no-permission.go-dashboard"
-msgstr "내 Penpot으로 이동"
+msgstr "내 Ostrae으로 이동"
 
 #: src/app/main/ui/static.cljs:307, src/app/main/ui/static.cljs:316
 msgid "not-found.no-permission.if-approves"
@@ -2944,7 +2942,7 @@ msgstr "소유자가 승인하면 팀에 초대됩니다."
 
 #: src/app/main/ui/static.cljs:485, src/app/main/ui/static.cljs:498
 msgid "not-found.no-permission.penpot-file"
-msgstr "Penpot 파일"
+msgstr "Ostrae 파일"
 
 #: src/app/main/ui/static.cljs:282, src/app/main/ui/static.cljs:314
 msgid "not-found.no-permission.project"
@@ -3000,7 +2998,7 @@ msgstr ".제품 업데이트 소식 받기 (새 기능, 릴리즈, 수정 사항
 
 #: src/app/main/ui/onboarding/team_choice.cljs:251
 msgid "onboarding-v2.welcome.title"
-msgstr "Penpot에 오신 것을 환영합니다!"
+msgstr "Ostrae에 오신 것을 환영합니다!"
 
 #: src/app/main/ui/onboarding/team_choice.cljs:242
 msgid "onboarding.choice.team-up.continue-without-a-team"
@@ -3052,12 +3050,12 @@ msgstr "와이어프레임 제작"
 
 #: src/app/main/ui/onboarding/questions.cljs:116
 msgid "onboarding.questions.step1.question1"
-msgstr "어떤 용도로 Penpot을 사용하실 예정인가요?"
+msgstr "어떤 용도로 Ostrae을 사용하실 예정인가요?"
 
 #: src/app/main/ui/onboarding/questions.cljs:112
 msgid "onboarding.questions.step1.subtitle"
 msgstr ""
-"Penpot이 사용자분께 더 잘 맞도록 도와드리기 위해 정보를 조금만 알려주세요. 답변해주신 내용은 새 기능의 우선순위를 정하고 시작 "
+"Ostrae이 사용자분께 더 잘 맞도록 도와드리기 위해 정보를 조금만 알려주세요. 답변해주신 내용은 새 기능의 우선순위를 정하고 시작 "
 "가이드를 제공하는 데 도움이 됩니다."
 
 #: src/app/main/ui/onboarding/questions.cljs:109
@@ -3098,7 +3096,7 @@ msgstr "팀 생성"
 
 #: src/app/main/ui/onboarding/team_choice.cljs:54
 msgid "onboarding.team-modal.create-team-desc"
-msgstr "팀을 구성하면 동일한 파일과 프로젝트에서 다른 Penpot 사용자와 협업할 수 있습니다."
+msgstr "팀을 구성하면 동일한 파일과 프로젝트에서 다른 Ostrae 사용자와 협업할 수 있습니다."
 
 #: src/app/main/ui/onboarding/team_choice.cljs:58
 msgid "onboarding.team-modal.create-team-feature-1"
@@ -3897,8 +3895,6 @@ msgstr "결제 수단 추가"
 #: src/app/main/ui/settings/subscription.cljs:343
 msgid "subscription.settings.management-dialog.step-2-description"
 msgstr ""
-"결제 정보를 지금 추가하면 체험판 종료 후에도 구독이 끊김 없이 유지되며 당사의 오픈소스 프로젝트를 후원하실 수 있습니다. 지금은 "
-"요금이 청구되지 않습니다."
 
 #: src/app/main/ui/settings/subscription.cljs:351
 msgid "subscription.settings.management-dialog.step-2-skip-button"
@@ -3952,7 +3948,7 @@ msgstr ""
 
 #: src/app/main/ui/settings/subscription.cljs:737
 msgid "subscription.settings.member-since"
-msgstr "Penpot 가입일: %s"
+msgstr "Ostrae 가입일: %s"
 
 #: src/app/main/ui/settings/subscription.cljs:759, src/app/main/ui/settings/subscription.cljs:774, src/app/main/ui/settings/subscription.cljs:790, src/app/main/ui/settings/subscription.cljs:810
 msgid "subscription.settings.more-information"
@@ -3960,7 +3956,7 @@ msgstr "자세한 정보"
 
 #: src/app/main/ui/settings/subscription.cljs:740
 msgid "subscription.settings.other-plans"
-msgstr "다른 Penpot 플랜"
+msgstr "다른 Ostrae 플랜"
 
 #: src/app/main/ui/settings/subscription.cljs:783
 msgid "subscription.settings.price-organization-month"
@@ -4004,7 +4000,7 @@ msgstr "계정 상세 정보의 '구독' 페이지에서 언제든지 구독 내
 
 #: src/app/main/ui/settings/subscription.cljs:404
 msgid "subscription.settings.success.dialog.thanks"
-msgstr "Penpot %s 플랜을 선택해주셔서 감사합니다!"
+msgstr "Ostrae %s 플랜을 선택해주셔서 감사합니다!"
 
 #: src/app/main/ui/settings/subscription.cljs:772, src/app/main/ui/settings/subscription.cljs:788
 msgid "subscription.settings.try-it-free"
@@ -4056,75 +4052,75 @@ msgstr[0] "초대 %s개 선택됨"
 
 #: src/app/main/ui/dashboard/files.cljs:219
 msgid "title.dashboard.files"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:55
 msgid "title.dashboard.font-providers"
-msgstr "글꼴 제공자 - %s - Penpot"
+msgstr "글꼴 제공자 - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:54
 msgid "title.dashboard.fonts"
-msgstr "글꼴 - %s - Penpot"
+msgstr "글꼴 - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/projects.cljs:375
 msgid "title.dashboard.projects"
-msgstr "프로젝트 - %s - Penpot"
+msgstr "프로젝트 - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/search.cljs:51
 msgid "title.dashboard.search"
-msgstr "검색 - %s - Penpot"
+msgstr "검색 - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/libraries.cljs:62
 msgid "title.dashboard.shared-libraries"
-msgstr "공유 라이브러리 - %s - Penpot"
+msgstr "공유 라이브러리 - %s - Ostrae"
 
 #: src/app/main/ui/auth/verify_token.cljs:83, src/app/main/ui/auth.cljs:40
 msgid "title.default"
-msgstr "Penpot - 팀을 위한 자유로운 디자인"
+msgstr "Ostrae - 팀을 위한 자유로운 디자인"
 
 #: src/app/main/ui/settings/feedback.cljs:164
 msgid "title.settings.feedback"
-msgstr "의견 보내기 - Penpot"
+msgstr "의견 보내기 - Ostrae"
 
 #: src/app/main/ui/settings/notifications.cljs:45
 msgid "title.settings.notifications"
-msgstr "알림 - Penpot"
+msgstr "알림 - Ostrae"
 
 #: src/app/main/ui/settings/options.cljs:129
 msgid "title.settings.options"
-msgstr "설정 - Penpot"
+msgstr "설정 - Ostrae"
 
 #: src/app/main/ui/settings/password.cljs:121
 msgid "title.settings.password"
-msgstr "비밀번호 - Penpot"
+msgstr "비밀번호 - Ostrae"
 
 #: src/app/main/ui/settings/profile.cljs:153
 msgid "title.settings.profile"
-msgstr "프로필 - Penpot"
+msgstr "프로필 - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1256
 msgid "title.team-invitations"
-msgstr "초대 - %s - Penpot"
+msgstr "초대 - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:636
 msgid "title.team-members"
-msgstr "구성원 - %s - Penpot"
+msgstr "구성원 - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1653
 msgid "title.team-settings"
-msgstr "설정 - %s - Penpot"
+msgstr "설정 - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1546
 msgid "title.team-webhooks"
-msgstr "웹훅 - %s - Penpot"
+msgstr "웹훅 - %s - Ostrae"
 
 #: src/app/main/ui/viewer.cljs:433
 msgid "title.viewer"
-msgstr "%s - 보기 모드 - Penpot"
+msgstr "%s - 보기 모드 - Ostrae"
 
 #: src/app/main/ui/workspace.cljs:240
 msgid "title.workspace"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/viewer.cljs:583
 msgid "viewer.empty-state"
@@ -4941,7 +4937,7 @@ msgstr "다음 구조를 사용해 보세요:"
 
 #: src/app/main/ui/workspace/sidebar/options/menus/variants_help_modal.cljs:54
 msgid "workspace.options.component.variants-help-modal.intro"
-msgstr "베리언트 간 전환 시 변경 사항을 유지하려면, Penpot은 다음 조건을 만족하는 레이어를 연결합니다:"
+msgstr "베리언트 간 전환 시 변경 사항을 유지하려면, Ostrae은 다음 조건을 만족하는 레이어를 연결합니다:"
 
 #: src/app/main/ui/workspace/sidebar/options/menus/variants_help_modal.cljs:91
 msgid "workspace.options.component.variants-help-modal.outro"
@@ -7029,7 +7025,7 @@ msgstr "버전 메뉴 열기"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr "이 제한을 늘리고 싶으시면, [support@penpot.app](%s)으로 문의하세요"
+msgstr "이 제한을 늘리고 싶으시면, [support@ostrae.ai](%s)으로 문의하세요"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"

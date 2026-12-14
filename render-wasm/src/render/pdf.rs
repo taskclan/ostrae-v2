@@ -25,8 +25,8 @@ pub(crate) struct PdfExportSession {
 
 fn pdf_metadata() -> skia::pdf::Metadata<'static> {
     skia::pdf::Metadata {
-        creator: "Penpot".to_string(),
-        producer: "Penpot (Skia PDF)".to_string(),
+        creator: "Ostrae".to_string(),
+        producer: "Ostrae (Skia PDF)".to_string(),
         raster_dpi: Some(300.0),
         ..Default::default()
     }

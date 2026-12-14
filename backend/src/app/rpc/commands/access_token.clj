@@ -95,7 +95,7 @@
       (profile/update-profile-props cfg profile-id {:mcp-enabled true}))
     (if token
       (decode-row token)
-      (create-access-token cfg profile-id "MCP" nil "mcp"))))
+      (create-access-token cfg profile-id "Kin MCP key" nil "mcp"))))
 
 (defn repl:create-access-token
   [cfg profile-id name expiration]

@@ -194,7 +194,7 @@
         (t/is (some? (:resource-id row))))
 
       (t/testing "the result of the job is the descriptor the handler built"
-        (t/is (= "export.penpot" (:filename job)))
+        (t/is (= "export.ostrae" (:filename job)))
         (t/is (= "application/zip" (:mtype job)))
         (t/is (pos? (:size job)))
         (t/is (some? (:resource-uri job))))

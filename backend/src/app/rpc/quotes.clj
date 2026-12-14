@@ -541,10 +541,15 @@
   (sm/lazy-validator schema:upload-sessions-per-profile))
 
 (def ^:private sql:get-upload-sessions-per-profile
+  "Open sessions that can still finish. One left behind by an upload the
+  browser gave up on stays open until the objects GC takes it; past an
+  hour it no longer counts, as it would otherwise block every upload
+  until then."
   "SELECT count(*) AS total
      FROM upload_session
     WHERE profile_id = ?
-      AND deleted_at IS NULL")
+      AND deleted_at IS NULL
+      AND created_at > now() - interval '1 hour'")
 
 (defmethod check-quote ::upload-sessions-per-profile
   [{:keys [::profile-id ::target] :as cfg}]

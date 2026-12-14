@@ -11,7 +11,6 @@
    [app.common.data.macros :as dm]
    [app.common.math :as mth]
    [app.common.types.shape.layout :as ctl]
-   [app.config :as cf]
    [app.main.data.event :as-alias ev]
    [app.main.data.workspace :as udw]
    [app.main.data.workspace.grid-layout.editor :as dwge]
@@ -1076,14 +1075,6 @@
 
 ;; LAYOUT COMPONENT
 
-(defn- open-flex-help
-  [_]
-  (st/emit! (dom/open-new-window cf/flex-help-uri)))
-
-(defn- open-grid-help
-  [_]
-  (st/emit! (dom/open-new-window cf/grid-help-uri)))
-
 (defn- check-layout-container-menu-props
   [old-props new-props]
   (let [o-values (unchecked-get old-props "values")
@@ -1361,12 +1352,7 @@
           [:div {:class (stl/css :second-row :help-button-wrapper)}
            [:& justify-content-row {:is-column is-column
                                     :justify-content justify-content
-                                    :on-change set-justify-content}]
-
-           [:> icon-button* {:variant "ghost"
-                             :aria-label (tr "labels.help-center")
-                             :on-click open-flex-help
-                             :icon i/help}]]
+                                    :on-change set-justify-content}]]
           (when (= :wrap wrap-type)
             [:div {:class (stl/css :third-row)}
              [:& align-content-row {:is-column is-column
@@ -1390,11 +1376,7 @@
          [:div {:class (stl/css :grid-layout-menu)}
           (when (= 1 (count ids))
             [:div {:class (stl/css :edit-grid-wrapper)}
-             [:& grid-edit-mode {:id (first ids)}]
-             [:> icon-button* {:variant "ghost"
-                               :aria-label (tr "labels.help-center")
-                               :on-click open-grid-help
-                               :icon i/help}]])
+             [:& grid-edit-mode {:id (first ids)}]])
 
           [:div {:class (stl/css :first-row)}
            [:div {:class (stl/css :direction-edit)}
@@ -1579,11 +1561,6 @@
     [:div {:class (stl/css :grid-layout-menu)}
      [:div {:class (stl/css :grid-first-row)}
       [:div {:class (stl/css :grid-layout-menu-title)} "GRID LAYOUT"]
-      [:> icon-button* {:variant "ghost"
-                        :class (stl/css :help-button)
-                        :aria-label (tr "labels.help-center")
-                        :on-click open-grid-help
-                        :icon i/help}]
       [:> button* {:variant "secondary"
                    :class (stl/css :exit-btn)
                    :on-click #(st/emit! (udw/clear-edition-mode))}

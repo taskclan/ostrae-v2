@@ -25,7 +25,6 @@
    [app.main.ui.notifications :as notifications]
    [app.main.ui.onboarding.questions :refer [questions-modal]]
    [app.main.ui.onboarding.team-choice :refer [onboarding-team-modal*]]
-   [app.main.ui.releases :refer [release-notes-modal]]
    [app.main.ui.static :as static]
    [app.util.dom :as dom]
    [app.util.modules :as mod]
@@ -94,15 +93,7 @@
              (not nitrate-entry-active?)
              (not (:onboarding-viewed props))
              (not (contains? props :onboarding-team-id))
-             (:is-default team))
-
-        show-release-modal?
-        (and (contains? cf/flags :onboarding)
-             (not nitrate-entry-active?)
-             (not (contains? cf/flags :hide-release-modal))
-             (:onboarding-viewed props)
-             (not= (:release-notes-viewed props) (:main cf/version))
-             (not= "0.0" (:main cf/version)))]
+             (:is-default team))]
 
     [:& (mf/provider ctx/current-route) {:value route}
      (case section
@@ -176,10 +167,7 @@
             [:& questions-modal]
 
             show-team-modal?
-            [:> onboarding-team-modal* {:go-to-team true}]
-
-            show-release-modal?
-            [:& release-notes-modal {:version (:main cf/version)}])
+            [:> onboarding-team-modal* {:go-to-team true}])
 
           [:> team-container* {:team-id team-id}
            [:> dashboard-page* {:profile profile

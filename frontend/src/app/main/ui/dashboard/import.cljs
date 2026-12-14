@@ -66,7 +66,7 @@
   [{:keys [project-id on-finish-import]} external-ref]
   (let [on-file-selected (use-import-file project-id on-finish-import)]
     [:form {:aria-hidden "true"}
-     [:& file-uploader {:accept ".penpot,.zip"
+     [:& file-uploader {:accept ".ostrae,.penpot,.zip"
                         :multi true
                         :ref external-ref
                         :on-selected on-file-selected}]]))

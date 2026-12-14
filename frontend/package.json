@@ -140,6 +140,7 @@
   },
   "dependencies": {
     "@penpot/ui": "link:packages/ui",
+    "@penpot/video": "link:packages/video",
     "react-aria-components": "^1.22.1"
   }
 }

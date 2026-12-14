@@ -1,8 +1,10 @@
 {
 	auto_https off
+	# Browsers send no SNI for IP hosts (127.0.0.1, [::1]); use the localhost cert
+	default_sni localhost
 }
 
-localhost:3449 {
+localhost:3449, 127.0.0.1:3449, [::1]:3449, host.docker.internal:3449 {
 	reverse_proxy localhost:4449
 	tls /home/selfsigned.crt /home/selfsigned.key
 	header -Strict-Transport-Security

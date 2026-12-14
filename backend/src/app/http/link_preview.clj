@@ -22,8 +22,8 @@
    [yetti.response :as-alias yres]))
 
 (def ^:private default-context
-  {:title "Penpot | Full-stack design"
-   :description "Penpot is the open-source design platform for teams that build digital products at scale."})
+  {:title "Ostrae | One brief, every screen"
+   :description "Ostrae is the design canvas where your team and your Kin take one brief to every format, market and screen."})
 
 (def ^:private sql:get-file
   "SELECT f.name, ft.media_id
@@ -40,7 +40,7 @@
   and, when available, the last dashboard thumbnail as image."
   [pool file-id]
   (when-let [{:keys [name media-id]} (db/exec-one! pool [sql:get-file file-id])]
-    (cond-> (assoc default-context :title (str name " | Penpot"))
+    (cond-> (assoc default-context :title (str name " | Ostrae"))
       (some? media-id)
       (assoc :image (cf/get-public-uri (str "assets/by-id/" media-id))))))
 
@@ -55,15 +55,15 @@
       (when-some [file-id (d/parse-uuid (:file-id params))]
         (get-file-context pool file-id))
       (cond
-        (some? project-id) (assoc default-context :title "Project | Penpot")
-        (some? team-id)    (assoc default-context :title "Team dashboard | Penpot")))))
+        (some? project-id) (assoc default-context :title "Project | Ostrae")
+        (some? team-id)    (assoc default-context :title "Team dashboard | Ostrae")))))
 
 (defn- handler
   [{:keys [::db/pool]} request]
   (let [context (when (contains? cf/flags :link-preview)
                   (get-context pool (:query-params request)))
         context (-> (or context default-context)
-                    (update :image #(or % (cf/get-public-uri "images/penpot-link-preview.png"))))]
+                    (update :image #(or % (cf/get-public-uri "images/ostrae-link-preview.png"))))]
     {::yres/status 200
      ::yres/headers {"content-type" "text/html; charset=utf-8"
                      "cache-control" "no-store, no-cache, max-age=0"}

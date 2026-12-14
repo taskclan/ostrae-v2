@@ -277,7 +277,12 @@ function instance-compose {
     fi
 
     # Per-instance overrides apply to all workspaces uniformly.
-    mapfile -t overrides < <(instance-env-overrides "$instance")
+    # A read loop instead of mapfile, which macOS's bash 3.2 lacks.
+    local -a overrides=()
+    local override
+    while IFS= read -r override; do
+        overrides+=("$override")
+    done < <(instance-env-overrides "$instance")
 
     # Optional personal-opencode-config overlay: the extra -f and variable
     # are only present when run-devenv --opencode-config-dir resolved a host

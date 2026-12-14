@@ -146,7 +146,7 @@
         size       (imp/format-file-size (:size file))
         ;; the size of the artifact only exists once the job produced it:
         ;; until then the subtitle only says what it will be
-        subtitle   (if (some? size) (dm/str size " .penpot") ".penpot")]
+        subtitle   (if (some? size) (dm/str size " .ostrae") ".ostrae")]
     [:div {:class (stl/css-case
                    :file-entry true
                    :success success?

@@ -23,22 +23,22 @@
         [:img {:src "images/features/2.0-intro-image.png"
                :class (stl/css :start-image)
                :border "0"
-               :alt "A graphic illustration with Penpot style"}]
+               :alt "A graphic illustration with Ostrae style"}]
 
         [:div {:class (stl/css :modal-content)}
          [:div {:class (stl/css :modal-header)}
           [:h1 {:class (stl/css :modal-title)}
-           "What's new in Penpot? "]
+           "What's new in Ostrae? "]
 
           [:div {:class (stl/css :version-tag)}
            (dm/str "Version " version)]]
 
          [:div {:class (stl/css :features-block)}
           [:p {:class (stl/css :feature-content)}
-           "Penpot 2.1 brings improvements to the authentication system, path editing, real-time persistence, and comments system among other enhancements. We’ve improved the stability of the platform by fixing a bunch of bugs, a lot of them raised by our amazing community <3."]
+           "Ostrae 2.1 brings improvements to the authentication system, path editing, real-time persistence, and comments system among other enhancements. We’ve improved the stability of the platform by fixing a bunch of bugs, a lot of them raised by our amazing community <3."]
 
           [:p  {:class (stl/css :feature-content)}
-           "This minor release comes shortly after our amazing Penpot 2.0 and it shows the way to long-expected capabilities like the incoming new plugin system!"]
+           "This minor release comes shortly after our amazing Ostrae 2.0 and it shows the way to long-expected capabilities like the incoming new plugin system!"]
 
           [:p  {:class (stl/css :feature-content)}
            " Ready to dive in? Let 's get started!"]]

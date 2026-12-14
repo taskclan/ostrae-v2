@@ -48,7 +48,7 @@ msgstr "Пријавите се овде."
 
 #: src/app/main/ui/auth/login.cljs:298
 msgid "auth.login-tagline"
-msgstr "Penpot је бесплатан алат отвореног кода за сарадњу у дизајну и програмирању"
+msgstr ""
 
 #: src/app/main/ui/auth/login.cljs:255
 msgid "auth.login-with-github-submit"
@@ -157,7 +157,7 @@ msgstr "Објави"
 
 #: src/app/main/ui/viewer/share_link.cljs:309, src/app/main/ui/viewer/share_link.cljs:319
 msgid "common.share-link.all-users"
-msgstr "Сви Penpot корисници"
+msgstr "Сви Ostrae корисници"
 
 #: src/app/main/ui/viewer/share_link.cljs:202
 msgid "common.share-link.confirm-deletion-link-description"
@@ -235,7 +235,7 @@ msgstr "Управљање тимом"
 #: src/app/main/ui/dashboard/projects.cljs:97
 msgid "dasboard.team-hero.text"
 msgstr ""
-"Penpot је намењен тимовима. Позовите чланове да заједно раде на пројектима "
+"Ostrae је намењен тимовима. Позовите чланове да заједно раде на пројектима "
 "и датотекама"
 
 #: src/app/main/ui/dashboard/projects.cljs:95
@@ -260,7 +260,7 @@ msgstr "Направите нови тим"
 
 #: src/app/main/ui/components/context_menu_a11y.cljs:304
 msgid "dashboard.default-team-name"
-msgstr "Ваш Penpot"
+msgstr "Ваш Ostrae"
 
 #: src/app/main/ui/dashboard/organization_team_switch_menus.cljs:227, src/app/main/ui/dashboard/team_form.cljs:157
 msgid "dashboard.delete-team"
@@ -268,7 +268,7 @@ msgstr "Избришите тим"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:329, src/app/main/ui/workspace/main_menu.cljs:738
 msgid "dashboard.download-binary-file"
-msgstr "Преузмите Penpot датотеку (.penpot)"
+msgstr "Преузмите Ostrae датотеку (.ostrae)"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:302, src/app/main/ui/dashboard/project_menu.cljs:94
 msgid "dashboard.duplicate"
@@ -280,7 +280,7 @@ msgstr "Дуплирај %s датотека"
 
 #: src/app/main/ui/dashboard/file_menu.cljs:279
 msgid "dashboard.export-binary-multi"
-msgstr "Преузмите % Penpot датотека (.penpot)"
+msgstr "Преузмите % Ostrae датотека (.ostrae)"
 
 #: src/app/main/ui/workspace/main_menu.cljs:746
 msgid "dashboard.export-frames"
@@ -306,7 +306,7 @@ msgstr ""
 
 #: src/app/main/ui/exports/assets.cljs:175
 msgid "dashboard.export-shapes.how-to-link"
-msgstr "Информације како да подесите извоз у Penpot-у."
+msgstr "Информације како да подесите извоз у Ostrae-у."
 
 #: src/app/main/ui/exports/assets.cljs:170
 msgid "dashboard.export-shapes.no-elements"
@@ -349,8 +349,8 @@ msgstr ""
 msgid "dashboard.fonts.hero-text2"
 msgstr ""
 "Требало би да отпремате само фонтове које поседујете или за које имате "
-"лиценцу за коришћење у Penpot-у. Сазнајте више у одељку о правима садржаја "
-"у [Условима коришћења Penpot-а](%s). Такође, можете прочитати о "
+"лиценцу за коришћење у Ostrae-у. Сазнајте више у одељку о правима садржаја "
+"у [Условима коришћења Ostrae-а](%s). Такође, можете прочитати о "
 "[лиценцирању фонтовa](https://www.typography.com/faq)."
 
 #: src/app/main/ui/dashboard/fonts.cljs:245
@@ -370,7 +370,7 @@ msgstr ""
 
 #: src/app/main/ui/dashboard/project_menu.cljs:110
 msgid "dashboard.import"
-msgstr "Увези Penpot датотеке"
+msgstr "Увези Ostrae датотеке"
 
 #: src/app/main/data/imports.cljs:272, src/app/main/data/imports.cljs:275, src/app/main/ui/dashboard/import.cljs:343
 msgid "dashboard.import.analyze-error"
@@ -610,7 +610,7 @@ msgid "dashboard.webhooks.description"
 msgstr ""
 "Веб-куке су једноставан начин да омогућите другим веб-сајтовима и "
 "апликацијама да буду обавештени када се одређени догађаји догоде у "
-"Penpot-у. Послаћемо POST захтев на сваку од URL адреса које наведете."
+"Ostrae-у. Послаћемо POST захтев на сваку од URL адреса које наведете."
 
 #: src/app/main/ui/dashboard/team.cljs:1562
 msgid "dashboard.webhooks.empty.add-one"
@@ -712,7 +712,7 @@ msgstr "Е-пошта «%s» је пријављеа као непожељана
 msgid "errors.feature-mismatch"
 msgstr ""
 "Изгледа да отварате датотеку која има омогућену функцију '%s', али је "
-"тренутна верзија penpot-а не подржава или је онемогућена."
+"тренутна верзија Ostrae-а не подржава или је онемогућена."
 
 #: src/app/main/errors.cljs:994, src/app/main/errors.cljs:1008
 msgid "errors.feature-not-supported"
@@ -869,7 +869,7 @@ msgstr ""
 
 #: src/app/main/ui/settings/feedback.cljs:152
 msgid "feedback.discourse-title"
-msgstr "Penpot заједница"
+msgstr "Ostrae заједница"
 
 #: src/app/main/ui/settings/feedback.cljs:106
 msgid "feedback.subject"
@@ -981,7 +981,7 @@ msgstr "Велико слово"
 msgid "inspect.empty.help"
 msgstr ""
 "Ако желите да сазнате више о прегледу дизајна, посетите Помоћни центар "
-"Penpot-а"
+"Ostrae-а"
 
 #: src/app/main/ui/inspect/right_sidebar.cljs:233
 msgid "inspect.empty.select"
@@ -1115,7 +1115,7 @@ msgstr "Настави"
 
 #: src/app/main/ui/auth/login_modal.cljs:89
 msgid "labels.continue-with-penpot"
-msgstr "Можете наставити са Penpot налогом"
+msgstr "Можете наставити са Ostrae налогом"
 
 #: src/app/main/ui/dashboard/team.cljs:760
 msgid "labels.copy-invitation-link"
@@ -2005,7 +2005,7 @@ msgstr "Шаљи ми ажурирања производа (нове функц
 
 #: src/app/main/ui/onboarding/team_choice.cljs:251
 msgid "onboarding-v2.welcome.title"
-msgstr "Добродoшли у Penpot!"
+msgstr "Добродoшли у Ostrae!"
 
 #: src/app/main/ui/onboarding/team_choice.cljs:242
 msgid "onboarding.choice.team-up.continue-without-a-team"
@@ -2057,12 +2057,12 @@ msgstr "Вајрфрејминг"
 
 #: src/app/main/ui/onboarding/questions.cljs:116
 msgid "onboarding.questions.step1.question1"
-msgstr "За шта ћете користити Penpot?"
+msgstr "За шта ћете користити Ostrae?"
 
 #: src/app/main/ui/onboarding/questions.cljs:112
 msgid "onboarding.questions.step1.subtitle"
 msgstr ""
-"Реците нам нешто о вама како бисте нам помогли да Penpot ради за вас. Ваши "
+"Реците нам нешто о вама како бисте нам помогли да Ostrae ради за вас. Ваши "
 "одговори ће нам помоћи да дамо приоритет новим функцијама и упутити вас у "
 "правом смеру да почнете."
 
@@ -2105,7 +2105,7 @@ msgstr "Направите тим"
 #: src/app/main/ui/onboarding/team_choice.cljs:54
 msgid "onboarding.team-modal.create-team-desc"
 msgstr ""
-"Тим вам омогућава да сарађујете са другим Penpot корисницима који раде на "
+"Тим вам омогућава да сарађујете са другим Ostrae корисницима који раде на "
 "истим датотекама и пројектима."
 
 #: src/app/main/ui/onboarding/team_choice.cljs:58
@@ -2752,71 +2752,71 @@ msgstr "Увећај на изабрано"
 
 #: src/app/main/ui/dashboard/files.cljs:219
 msgid "title.dashboard.files"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:55
 msgid "title.dashboard.font-providers"
-msgstr "Добављачи фонтова - %s - Penpot"
+msgstr "Добављачи фонтова - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/fonts.cljs:54
 msgid "title.dashboard.fonts"
-msgstr "Фонтови - %s - Penpot"
+msgstr "Фонтови - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/projects.cljs:375
 msgid "title.dashboard.projects"
-msgstr "Пројекти - %s - Penpot"
+msgstr "Пројекти - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/search.cljs:51
 msgid "title.dashboard.search"
-msgstr "Претражи - %s - Penpot"
+msgstr "Претражи - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/libraries.cljs:62
 msgid "title.dashboard.shared-libraries"
-msgstr "Дељене библиотеке - %s - Penpot"
+msgstr "Дељене библиотеке - %s - Ostrae"
 
 #: src/app/main/ui/auth/verify_token.cljs:83, src/app/main/ui/auth.cljs:40
 msgid "title.default"
-msgstr "Penpot - Слобода дизајнирања за тимове"
+msgstr "Ostrae - Слобода дизајнирања за тимове"
 
 #: src/app/main/ui/settings/feedback.cljs:164
 msgid "title.settings.feedback"
-msgstr "Оставите повратне информације - Penpot"
+msgstr "Оставите повратне информације - Ostrae"
 
 #: src/app/main/ui/settings/options.cljs:129
 msgid "title.settings.options"
-msgstr "Подешавања - Penpot"
+msgstr "Подешавања - Ostrae"
 
 #: src/app/main/ui/settings/password.cljs:121
 msgid "title.settings.password"
-msgstr "Лозинка - Penpot"
+msgstr "Лозинка - Ostrae"
 
 #: src/app/main/ui/settings/profile.cljs:153
 msgid "title.settings.profile"
-msgstr "Налог - Penpot"
+msgstr "Налог - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1256
 msgid "title.team-invitations"
-msgstr "Позивнице - %s - Penpot"
+msgstr "Позивнице - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:636
 msgid "title.team-members"
-msgstr "Чланови - %s - Penpot"
+msgstr "Чланови - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1653
 msgid "title.team-settings"
-msgstr "Подешавања - %s - Penpot"
+msgstr "Подешавања - %s - Ostrae"
 
 #: src/app/main/ui/dashboard/team.cljs:1546
 msgid "title.team-webhooks"
-msgstr "Веб-куке - %s - Penpot"
+msgstr "Веб-куке - %s - Ostrae"
 
 #: src/app/main/ui/viewer.cljs:433
 msgid "title.viewer"
-msgstr "%s - Режим прегледа - Penpot"
+msgstr "%s - Режим прегледа - Ostrae"
 
 #: src/app/main/ui/workspace.cljs:240
 msgid "title.workspace"
-msgstr "%s - Penpot"
+msgstr "%s - Ostrae"
 
 #: src/app/main/ui/viewer.cljs:583
 msgid "viewer.empty-state"

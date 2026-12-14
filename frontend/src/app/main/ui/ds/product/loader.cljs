@@ -10,7 +10,6 @@
    [app.main.style :as stl])
   (:require
    [app.common.data :as d]
-   [app.common.math :as mth]
    [app.util.i18n :as i18n :refer [tr]]
    [beicon.v2.core :as rx]
    [rumext.v2 :as mf]))
@@ -39,18 +38,18 @@
     :message (tr "loader.tips.10.message")}])
 
 (def ^:private
-  svg:loader-path-1
-  "M128.273 0l-3.9 2.77L0 91.078l128.273 91.076 549.075-.006V.008L128.273 0zm20.852 30l498.223.006V152.15l-498.223.007V30zm-25 9.74v102.678l-49.033-34.813-.578-32.64 49.61-35.225z")
+  svg:loader-path-ring
+  "M313.27 193.21A114 114 0 1 1 297.67 152.59L255.27 179.09A64 64 0 1 0 264.03 201.89Z")
 
 (def ^:private
-  svg:loader-path-2
-  "M134.482 157.147v25l518.57.008.002-25-518.572-.008z")
+  svg:loader-path-blade
+  "M145 212L335 153L258 207L150 215Z")
 
 (mf/defc loader-icon*
   {::mf/private true}
   [{:keys [width height title] :rest props}]
   (let [class (stl/css :loader)
-        props (mf/spread-props props {:viewBox "0 0 677.34762 182.15429"
+        props (mf/spread-props props {:viewBox "82 83 260 260"
                                       :role "status"
                                       :width width
                                       :height height
@@ -58,9 +57,9 @@
     [:> :svg props
      [:title title]
      [:g
-      [:path {:d svg:loader-path-1}]
-      [:path {:class (stl/css :loader-line)
-              :d svg:loader-path-2}]]]))
+      [:path {:d svg:loader-path-ring}]
+      [:path {:class (stl/css :loader-blade)
+              :d svg:loader-path-blade}]]]))
 
 (def ^:private schema:loader
   [:map
@@ -74,8 +73,8 @@
 (mf/defc loader*
   {::mf/schema schema:loader}
   [{:keys [class width height title overlay children file-loading] :rest props}]
-  (let [width  (or width (when (some? height) (mth/ceil (* height (/ 100 27)))) 100)
-        height (or height (when (some? width) (mth/ceil (* width (/ 27 100)))) 27)
+  (let [width  (or width height 40)
+        height (or height width 40)
 
         class  (dm/str (d/nilv class "") " "
                        (stl/css-case :wrapper true
