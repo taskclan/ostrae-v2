@@ -8,6 +8,8 @@ on:
       - main
 
     types:
+      - opened
+      - reopened
       - labeled
       - synchronize
       - ready_for_review
@@ -32,12 +34,15 @@ jobs:
     if: >-
       ${{
         !github.event.pull_request.draft &&
-        (github.event_name == 'push' ||
+        (github.event_name != 'pull_request' ||
+         github.event.pull_request.head.repo.full_name == github.repository ||
          contains(github.event.pull_request.labels.*.name, 'ci:run')) &&
-        (github.event.action != 'labeled' || github.event.label.name == 'ci:run')
+        (github.event.action != 'labeled' ||
+         (github.event.label.name == 'ci:run' &&
+          github.event.pull_request.head.repo.full_name != github.repository))
       }}
     name: "Test MCP"
-    runs-on: penpot-extended-runner
+    runs-on: ubuntu-latest
     container: penpotapp/devenv:latest
 
     steps:
