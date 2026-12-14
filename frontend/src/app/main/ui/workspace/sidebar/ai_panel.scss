@@ -1,0 +1,316 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+//
+// Copyright (c) KALEIDOS SUBSIDIARY SL
+
+@use "ds/_utils.scss" as *;
+@use "ds/_sizes.scss" as *;
+@use "ds/_borders.scss" as *;
+@use "ds/spacing.scss" as *;
+@use "ds/typography.scss" as *;
+
+// Same frame as the Tokens tab: a header, a scrolling body and a bar pinned
+// to the bottom of the sidebar.
+.ai-panel {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  block-size: calc(100vh - #{px2rem(92)});
+  overflow: hidden;
+  background-color: var(--color-background-primary);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: $sz-32;
+  padding-block-start: var(--sp-xs);
+  padding-inline: var(--sp-m) var(--sp-s);
+}
+
+// Chat / Templates switch.
+.views {
+  display: flex;
+  gap: var(--sp-xxs);
+  margin-inline: var(--sp-s) auto;
+}
+
+.view {
+  padding: var(--sp-xxs) var(--sp-s);
+  border: none;
+  border-radius: $br-8;
+  background-color: transparent;
+  color: var(--color-foreground-secondary);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-foreground-primary);
+  }
+}
+
+.view-active {
+  background-color: var(--color-background-quaternary);
+  color: var(--color-foreground-primary);
+}
+
+.hidden {
+  display: none;
+}
+
+.header-title,
+.section-title {
+  padding: var(--sp-s);
+  color: var(--title-foreground-color);
+}
+
+.section-title {
+  padding-block-start: var(--sp-l);
+}
+
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-s);
+  padding-inline: var(--sp-m);
+  padding-block-end: var(--sp-m);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.empty {
+  padding: var(--sp-s) var(--sp-s) 0 var(--sp-s);
+}
+
+.empty-text,
+.notice-text {
+  color: var(--color-foreground-secondary);
+}
+
+.notice {
+  padding: var(--sp-s) var(--sp-s) 0 var(--sp-s);
+}
+
+.link-button {
+  @include use-typography("body-small");
+
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  appearance: none;
+  color: var(--color-accent-primary);
+  cursor: pointer;
+}
+
+.suggestions {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suggestion {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-s);
+  inline-size: 100%;
+  min-block-size: $sz-32;
+  padding: var(--sp-xs) var(--sp-s);
+  border: none;
+  border-radius: $br-8;
+  background-color: transparent;
+  color: var(--color-foreground-primary);
+  text-align: start;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-background-quaternary);
+  }
+}
+
+.suggestion-icon {
+  flex-shrink: 0;
+  color: var(--color-foreground-secondary);
+}
+
+.suggestion-text {
+  color: inherit;
+}
+
+.message {
+  max-inline-size: 90%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.from-me {
+  align-self: flex-end;
+  padding: var(--sp-s) var(--sp-m);
+  border-radius: $br-8;
+  background-color: var(--color-background-tertiary);
+  color: var(--color-foreground-primary);
+}
+
+.from-kin {
+  align-self: flex-start;
+  padding: var(--sp-xs) var(--sp-s);
+  color: var(--color-foreground-primary);
+}
+
+.failed {
+  align-self: flex-start;
+  padding: var(--sp-xs) var(--sp-s);
+  color: var(--color-foreground-error);
+}
+
+.working {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-s);
+  padding: var(--sp-xs) var(--sp-s);
+  color: var(--color-foreground-secondary);
+}
+
+.working-dot {
+  inline-size: $sz-6;
+  block-size: $sz-6;
+  border-radius: $br-circle;
+  background-color: var(--color-accent-primary);
+  animation: kin-pulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes kin-pulse {
+  from {
+    opacity: 0.25;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+// The bottom bar, styled like the Tokens tab's Tools bar.
+.composer {
+  padding: var(--sp-s);
+  background-color: var(--color-background-primary);
+  box-shadow: var(--el-shadow-dark);
+}
+
+.field {
+  position: relative;
+  display: flex;
+  border-radius: $br-8;
+  border: $b-1 solid var(--color-background-quaternary);
+  background-color: var(--color-background-tertiary);
+
+  &:focus-within {
+    border-color: var(--color-accent-primary);
+  }
+}
+
+.prompt {
+  @include use-typography("body-small");
+
+  flex: 1;
+  inline-size: 100%;
+  min-block-size: $sz-88;
+  padding: var(--sp-s) var(--sp-s) $sz-40 var(--sp-s);
+  border: none;
+  outline: none;
+  resize: none;
+  background-color: transparent;
+  color: var(--color-foreground-primary);
+
+  &::placeholder {
+    color: var(--color-foreground-secondary);
+  }
+}
+
+.send {
+  position: absolute;
+  inset-block-end: var(--sp-xs);
+  inset-inline-end: var(--sp-xs);
+}
+
+// Says why the message can't go yet, or that Kin is connecting first.
+.composer-hint {
+  margin-block-start: var(--sp-xs);
+  color: var(--color-foreground-secondary);
+}
+
+// "Start something": the kinds people usually reach for a template for.
+.formats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-s);
+  padding-inline: var(--sp-s);
+}
+
+.format {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: var(--sp-s);
+  align-items: center;
+  padding: var(--sp-s);
+  border: $b-1 solid var(--color-background-quaternary);
+  border-radius: $br-8;
+  background-color: var(--color-background-tertiary);
+  color: var(--color-foreground-primary);
+  text-align: start;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-accent-primary-muted);
+  }
+
+  &:focus-visible {
+    outline: $b-1 solid var(--color-accent-primary);
+  }
+}
+
+.format-active {
+  border-color: var(--color-accent-primary);
+}
+
+.format-icon {
+  grid-row: 1 / span 2;
+  color: var(--color-accent-primary);
+}
+
+.format-label {
+  color: inherit;
+}
+
+.format-hint {
+  overflow: hidden;
+  color: var(--color-foreground-secondary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-xs);
+  padding: var(--sp-s) var(--sp-s) 0 var(--sp-s);
+}
+
+.size {
+  padding: var(--sp-xxs) var(--sp-s);
+  border: $b-1 solid var(--color-background-quaternary);
+  border-radius: $br-circle;
+  background-color: transparent;
+  color: var(--color-foreground-secondary);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-foreground-primary);
+  }
+}
+
+.size-active {
+  border-color: var(--color-accent-primary);
+  color: var(--color-accent-primary);
+}

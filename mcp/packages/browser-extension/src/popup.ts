@@ -7,7 +7,7 @@ const sessionsList = document.getElementById("sessions") as HTMLUListElement;
 function render(state: PopupState): void {
     const items = state.sessions.map((session) => `${session.sessionId} (tab ${session.tabId})`);
     sessionsList.replaceChildren(
-        ...(items.length ? items : ["No Penpot tab is connected to MCP."]).map((text) => {
+        ...(items.length ? items : ["No Ostrae tab is connected to MCP."]).map((text) => {
             const item = document.createElement("li");
             item.textContent = text;
             item.classList.toggle("empty", items.length === 0);

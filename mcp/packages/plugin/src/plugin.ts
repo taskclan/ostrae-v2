@@ -55,7 +55,7 @@ function createRollbackStore(): RollbackStore | undefined {
 }
 
 // Open the plugin UI (main.ts)
-penpot.ui.open("Penpot MCP Plugin", `?theme=${penpot.theme}`, {
+penpot.ui.open("Kin MCP Plugin", `?theme=${penpot.theme}`, {
     width: 236,
     height: 210,
     hidden: isIntegratedRemoteMcp,
@@ -84,7 +84,7 @@ penpot.ui.onMessage<
         // Check Penpot version compatibility
         const penpotVersionPrefix = penpot.version ? extractMinorVersion(penpot.version) : "<2.15"; // pre-2.15 versions don't have version info
         const mcpVersionPrefix = extractMinorVersion(PENPOT_MCP_VERSION);
-        console.log(`Penpot version: ${penpotVersionPrefix}, MCP version: ${mcpVersionPrefix}`);
+        console.log(`Ostrae version: ${penpotVersionPrefix}, MCP version: ${mcpVersionPrefix}`);
         if (!isCompatibleVersion(penpotVersionPrefix, mcpVersionPrefix)) {
             penpot.ui.sendMessage({
                 type: "version-mismatch",

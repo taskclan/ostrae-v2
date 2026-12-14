@@ -98,7 +98,7 @@ test("does not dispatch to another user's session", async () => {
 });
 
 test("reports no sessions when no plugin has initialized", async () => {
-    await assert.rejects(bridge.executePluginTask(new PluginTask("test", {})), /No Penpot.*connected/);
+    await assert.rejects(bridge.executePluginTask(new PluginTask("test", {})), /No Ostrae.*connected/);
 });
 
 test("regular plugins without user tokens can select among multiple sessions", async () => {
@@ -159,7 +159,7 @@ test("invalid initialization metadata cannot register a session", async () => {
     const closed = once(socket, "close");
     socket.send(JSON.stringify({ type: "initialize", session: { sessionId: "bad", fileId: 42 } }));
     assert.equal((await closed)[0], 1008);
-    await assert.rejects(bridge.executePluginTask(new PluginTask("test", {})), /No Penpot sessions/);
+    await assert.rejects(bridge.executePluginTask(new PluginTask("test", {})), /No Ostrae sessions/);
 });
 
 test("a dashboard session remains routable while its workspace metadata changes", async () => {

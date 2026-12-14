@@ -23,7 +23,7 @@ test("requests only storage", () => {
 test("gives the Firefox build an add-on ID and a minimum version", () => {
     assert.deepEqual(firefox.browser_specific_settings, {
         gecko: {
-            id: "mcp-extension@penpot.app",
+            id: "mcp-extension@ostrae.ai",
             strict_min_version: "140.0",
             data_collection_permissions: { required: ["none"] },
         },

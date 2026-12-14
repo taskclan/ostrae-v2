@@ -27,7 +27,7 @@ export abstract class Tool<TArgs extends object> {
         .max(128)
         .optional()
         .describe(
-            "Penpot session to use. Optional when exactly one session is connected. " +
+            "Ostrae session to use. Optional when exactly one session is connected. " +
                 "If several sessions are listed in an error, ask the user to select one and pass its sessionId."
         );
 

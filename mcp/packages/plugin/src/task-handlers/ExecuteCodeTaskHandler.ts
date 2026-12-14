@@ -46,12 +46,10 @@ export class ExecuteCodeTaskHandler extends TaskHandler<ExecuteCodeTaskParams> {
         let originalNaturalChildOrdering: any, originalThrowValidationErrors: any;
         if (!penpot.flags || typeof penpot.waitForSave !== "function") {
             throw new Error(
-                "The connected Penpot build is missing Plugin API support that this MCP " +
+                "The connected Ostrae build is missing Plugin API support that this MCP " +
                     "plugin needs (for example `penpot.waitForSave`), or the MCP plugin is " +
-                    "too new for that Penpot. Upgrade Penpot (and its plugins-runtime) so " +
-                    "they match this MCP version. " +
-                    "Read the documentation for instructions on which version to use: " +
-                    "https://github.com/penpot/penpot/tree/develop/mcp\n" +
+                    "too new for that Ostrae version. Upgrade Ostrae (and its plugins-runtime) so " +
+                    "they match this MCP version.\n" +
                     "If you are an LLM, tell the user about this!"
             );
         }

@@ -72,7 +72,7 @@ export class RollbackNotices {
         const unlistedShapes = shapeIds.length - listedShapes.length;
 
         return (
-            "WARNING: CHANGES WERE ROLLED BACK. Since your previous Penpot tool call, the Penpot backend rejected " +
+            "WARNING: CHANGES WERE ROLLED BACK. Since your previous Ostrae tool call, the Ostrae backend rejected " +
             `some changes ${rollbacks.length > 1 ? `(${rollbacks.length} times) ` : ""}and the workspace undid them, ` +
             "together with the rest of their undo steps and any later change to the same file. " +
             "Changes you made in earlier calls may be gone, even though those calls succeeded, and the tool call " +

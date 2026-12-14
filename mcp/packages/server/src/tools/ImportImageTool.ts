@@ -76,7 +76,7 @@ export class ImportImageTool extends Tool<ImportImageArgs> {
 
     public getToolDescription(): string {
         return (
-            "Imports a pixel image from the local file system into Penpot by creating a Rectangle instance " +
+            "Imports a pixel image from the local file system into Ostrae by creating a Rectangle instance " +
             "that uses the image as a fill. The rectangle has the image's original proportions by default. " +
             "Optionally accepts position (x, y) and dimensions (width, height) parameters. " +
             "If only one dimension is provided, the other is calculated to maintain the image's aspect ratio. " +
