@@ -72,6 +72,93 @@
   [cfg {:keys [::rpc/profile-id]}]
   (nitrate/call cfg :get-subscription-warning {:profile-id profile-id}))
 
+;; PLANS — the Subscription page (see app.nitrate PLANS)
+
+(defn- assert-plans-enabled!
+  []
+  (when-not (contains? cf/flags :admin-console)
+    (ex/raise :type :restriction
+              :code :plans-not-available
+              :hint "plans are served by the admin console, which is disabled")))
+
+(def ^:private plan-refusal-reasons
+  "Engine refusal codes the user is told about; anything else reads as a
+  plain refusal, so no engine or Stripe text reaches the client."
+  {"payment_failed"  :payment-failed
+   "past_due"        :past-due
+   "not_switchable"  :not-switchable
+   "no_subscription" :no-subscription})
+
+(defn- plan-refusal
+  "The error a refused plan request is to the user."
+  [cause]
+  (let [{:keys [type status engine-code]} (ex-data cause)]
+    (if (and (= type :nitrate-http-error) status (<= 400 status 499))
+      (ex/error :type :validation
+                :code :plan-change-refused
+                :reason (get plan-refusal-reasons engine-code :refused)
+                :hint "the plan change was refused"
+                :cause cause)
+      cause)))
+
+(defn- call-plans
+  [cfg method params]
+  (assert-plans-enabled!)
+  (try
+    (nitrate/call cfg method params)
+    (catch Exception cause
+      (throw (plan-refusal cause)))))
+
+(sv/defmethod ::get-plans
+  "The profile's own plan (its Taskclan personal workspace's), the plans
+  it can buy, and its organizations with their plans."
+  {::rpc/auth true
+   ::doc/added "2.20"
+   ::sm/params [:map]
+   ::sm/result nitrate/schema:plans}
+  [cfg params]
+  (call-plans cfg :get-plans (select-keys params [::rpc/profile-id])))
+
+(def ^:private schema:plan-id
+  [:enum "free" "starter" "pro" "scale" "enterprise"])
+
+(def ^:private schema:change-plan-params
+  [:map {:title "ChangePlanParams"}
+   [:plan schema:plan-id]
+   [:confirm {:optional true} ::sm/boolean]
+   [:proration-date {:optional true} ::sm/int]])
+
+(sv/defmethod ::change-plan
+  "Changes the profile's own plan. Answers where to go next (Checkout,
+  the billing portal), that a price must be confirmed first, that
+  Enterprise is sold by sales, or that the change is done."
+  {::rpc/auth true
+   ::doc/added "2.20"
+   ::sm/params schema:change-plan-params
+   ::sm/result nitrate/schema:plan-change}
+  [cfg params]
+  (call-plans cfg :change-plan (select-keys params [::rpc/profile-id :plan :confirm :proration-date])))
+
+(sv/defmethod ::preview-plan-change
+  "What moving the profile's subscription to `plan` would settle now.
+  Changes nothing."
+  {::rpc/auth true
+   ::doc/added "2.20"
+   ::sm/params [:map {:title "PreviewPlanChangeParams"} [:plan schema:plan-id]]
+   ::sm/result nitrate/schema:plan-preview}
+  [cfg params]
+  (call-plans cfg :preview-plan-change (select-keys params [::rpc/profile-id :plan])))
+
+(sv/defmethod ::get-billing-portal
+  "A billing portal session for the profile's own subscription: card,
+  invoices, cancelling."
+  {::rpc/auth true
+   ::doc/added "2.20"
+   ::sm/params [:map]
+   ::sm/result nitrate/schema:billing-portal}
+  [cfg params]
+  (call-plans cfg :billing-portal (select-keys params [::rpc/profile-id])))
+
 (def ^:private schema:redeem-activation-code-params
   [:map {:title "RedeemActivationCodeParams"}
    [:activation-code ::sm/text]])
@@ -109,7 +196,7 @@
             (throw cause)))))))
 
 (def ^:private activation-code-request-filename
-  "penpot-activation-code-request.txt")
+  "ostrae-activation-code-request.txt")
 
 (sv/defmethod ::get-nitrate-activation-code-request
   "Returns a Base64-encoded JSON file requesting a Nitrate activation code.

@@ -560,6 +560,129 @@
                         params)))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; PLANS
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;; The Subscription page. In Ostrae a person's plan is the plan of their
+;; Taskclan personal workspace, bought here; an organization's plan is
+;; its workspace's, managed in Business Center. The Taskclan engine
+;; answers these under the admin console URI, for the acting profile
+;; only.
+
+(def ^:private schema:plan-card
+  [:map {:title "PlanCard"}
+   [:id ::sm/text]
+   [:name ::sm/text]
+   [:monthly-usd [:maybe ::sm/safe-number]]
+   [:included-usd ::sm/safe-number]
+   [:blurb ::sm/text]
+   [:max-members [:maybe ::sm/int]]
+   [:monthly-spend-usd [:maybe ::sm/safe-number]]
+   [:self-serve ::sm/boolean]])
+
+(def schema:plans
+  [:map {:title "Plans"}
+   [:personal
+    [:map
+     [:workspace-id [:maybe ::sm/uuid]]
+     [:plan ::sm/text]]]
+   [:plans [:vector schema:plan-card]]
+   [:organizations
+    [:vector
+     [:map
+      [:id ::sm/uuid]
+      [:name ::sm/text]
+      [:plan ::sm/text]
+      [:role ::sm/text]
+      [:can-manage-billing ::sm/boolean]]]]
+   [:business-center-billing-url ::sm/text]])
+
+(def schema:plan-change
+  [:map {:title "PlanChange"}
+   [:ok {:optional true} ::sm/boolean]
+   [:checkout-url {:optional true} ::sm/text]
+   [:portal-url {:optional true} ::sm/text]
+   [:manage {:optional true} ::sm/boolean]
+   [:needs-confirm {:optional true} ::sm/boolean]
+   [:contact-sales {:optional true} ::sm/boolean]
+   [:canceled {:optional true} ::sm/boolean]
+   [:plan {:optional true} ::sm/text]
+   [:switched {:optional true} [:or ::sm/boolean ::sm/text]]
+   [:settled-usd {:optional true} [:maybe ::sm/safe-number]]
+   [:renews-at {:optional true} [:maybe ::sm/text]]])
+
+(def schema:plan-preview
+  [:map {:title "PlanPreview"}
+   [:preview
+    [:map
+     [:plan ::sm/text]
+     [:current-plan [:maybe ::sm/text]]
+     [:direction ::sm/text]
+     [:current-monthly-usd [:maybe ::sm/safe-number]]
+     [:new-monthly-usd ::sm/safe-number]
+     [:due-now-usd ::sm/safe-number]
+     [:tax-usd ::sm/safe-number]
+     [:account-credit-usd ::sm/safe-number]
+     [:renews-at [:maybe ::sm/text]]
+     [:resumes ::sm/boolean]
+     [:proration-date ::sm/int]]]])
+
+(def schema:billing-portal
+  [:map {:title "BillingPortal"}
+   [:portal-url ::sm/text]])
+
+(defn- plans-request
+  "One attempt only: a plan change retried after a lost answer could be
+  settled twice. A refusal (4xx) raises :nitrate-http-error with the
+  status and the engine's `code`, if it gave one."
+  [cfg method uri schema profile-id body]
+  (let [shared-key (-> cfg ::setup/shared-keys :admin-console)
+        send       (request-builder cfg method uri shared-key profile-id body)
+        response   (try
+                     (send)
+                     (catch Exception cause
+                       (l/error :hint "couldn't send the nitrate request" :uri uri :cause cause)
+                       nil))
+        status     (:status response)]
+    (if (and status (<= 400 status 499))
+      (let [data (try
+                   (json/decode (:body response) :key-fn json/read-kebab-key)
+                   (catch Exception _ nil))]
+        (when (not= status 403)
+          (l/warn :hint "nitrate refused a plan request" :uri uri :status status :code (:code data)))
+        (ex/raise :type :nitrate-http-error
+                  :status status
+                  :engine-code (when (string? (:code data)) (:code data))
+                  :hint (str "nitrate HTTP " status " at " uri)))
+      ((with-validate (constantly response) uri schema :throw-on-error? true)))))
+
+(defn- plans-uri
+  "`api/users/<profile-id>/plans`, then `/<action>` when given."
+  ([profile-id]
+   (generate-nitrate-uri "api/users/" (str profile-id "/") "plans"))
+  ([profile-id action]
+   (generate-nitrate-uri "api/users/" (str profile-id "/") "plans/" action)))
+
+(defn- get-plans-api
+  [cfg {:keys [::rpc/profile-id]}]
+  (plans-request cfg :get (plans-uri profile-id) schema:plans profile-id nil))
+
+(defn- change-plan-api
+  [cfg {:keys [::rpc/profile-id plan confirm proration-date]}]
+  (plans-request cfg :post (plans-uri profile-id "change") schema:plan-change profile-id
+                 (cond-> {:plan plan}
+                   (true? confirm)      (assoc :confirm true)
+                   (some? proration-date) (assoc :proration-date proration-date))))
+
+(defn- preview-plan-change-api
+  [cfg {:keys [::rpc/profile-id plan]}]
+  (plans-request cfg :post (plans-uri profile-id "preview") schema:plan-preview profile-id {:plan plan}))
+
+(defn- billing-portal-api
+  [cfg {:keys [::rpc/profile-id]}]
+  (plans-request cfg :post (plans-uri profile-id "portal") schema:billing-portal profile-id {}))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; INITIALIZATION
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -593,7 +716,11 @@
      :connectivity                        (partial get-connectivity-api cfg)
      :get-identity                        (partial get-identity-api cfg)
      :redeem-activation-code              (partial redeem-activation-code-api cfg)
-     :ingest-audit-log                    (partial ingest-audit-log-api cfg)}))
+     :ingest-audit-log                    (partial ingest-audit-log-api cfg)
+     :get-plans                           (partial get-plans-api cfg)
+     :change-plan                         (partial change-plan-api cfg)
+     :preview-plan-change                 (partial preview-plan-change-api cfg)
+     :billing-portal                      (partial billing-portal-api cfg)}))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; UTILS

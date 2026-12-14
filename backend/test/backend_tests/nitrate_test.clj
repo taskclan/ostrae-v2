@@ -90,3 +90,67 @@
                                  #(throw (java.net.ConnectException. "refused")))]
       (t/is (= 1 (count sent)))
       (t/is (= :nitrate-unavailable (:type (ex-data result)))))))
+
+(def ^:private change-plan-api
+  (ns-resolve 'app.nitrate 'change-plan-api))
+
+(def ^:private get-plans-api
+  (ns-resolve 'app.nitrate 'get-plans-api))
+
+(def ^:private profile-id #uuid "c0000000-0000-4000-8000-000000000001")
+
+(defn- plans-call
+  "Calls the plans client fn `f` with `params`, the engine answering as
+  `answer` does; the result or exception, and the requests sent."
+  [f params answer]
+  (let [sent (atom [])]
+    (binding [cf/config (assoc cf/config :admin-console-uri "http://ac.example/admin-console")]
+      (with-redefs [http/req (fn [_ request _]
+                               (swap! sent conj request)
+                               (answer))]
+        {:result (try
+                   (f {::setup/shared-keys {:admin-console "key"}}
+                      (assoc params ::rpc/profile-id profile-id))
+                   (catch Exception cause cause))
+         :sent @sent}))))
+
+(t/deftest get-plans-reads-the-acting-profile-plans
+  (let [body {:personal {:workspaceId nil :plan "free"}
+              :plans [{:id "pro" :name "Pro" :monthlyUsd 41 :includedUsd 18 :blurb "Teams."
+                       :maxMembers 10 :monthlySpendUsd 400 :selfServe true}
+                      {:id "enterprise" :name "Enterprise" :monthlyUsd nil :includedUsd 0 :blurb "Custom."
+                       :maxMembers nil :monthlySpendUsd nil :selfServe false}]
+              :organizations [{:id "a0000000-0000-4000-8000-00000000000a" :name "Acme" :plan "scale"
+                               :role "owner" :canManageBilling true}]
+              :businessCenterBillingUrl "https://business.taskclan.com/billing"}
+        {:keys [result sent]} (plans-call get-plans-api {}
+                                          (constantly {:status 200 :body (json/encode body)}))
+        request (first sent)]
+    (t/is (= (str "http://ac.example/admin-console/api/users/" profile-id "/plans") (:uri request)))
+    (t/is (= (str profile-id) (get-in request [:headers "x-profile-id"])))
+    (t/is (= "free" (get-in result [:personal :plan])))
+    (t/is (= 41 (get-in result [:plans 0 :monthly-usd])))
+    (t/is (= #uuid "a0000000-0000-4000-8000-00000000000a" (get-in result [:organizations 0 :id])))))
+
+(t/deftest change-plan-is-sent-once
+  (t/testing "the plan and the confirmed price go to the acting profile's change endpoint"
+    (let [{:keys [result sent]} (plans-call change-plan-api
+                                            {:plan "pro" :confirm true :proration-date 1700000000}
+                                            (constantly {:status 200 :body (json/encode {:ok true :switched "in_place" :plan "pro"})}))
+          request (first sent)]
+      (t/is (= 1 (count sent)))
+      (t/is (= (str "http://ac.example/admin-console/api/users/" profile-id "/plans/change") (:uri request)))
+      (t/is (= {:plan "pro" :confirm true :prorationDate 1700000000}
+               (json/decode (:body request) :key-fn keyword)))
+      (t/is (= {:ok true :switched "in_place" :plan "pro"} result))))
+  (t/testing "a refusal raises with its status and the engine's code"
+    (let [{:keys [result sent]} (plans-call change-plan-api {:plan "pro" :confirm true}
+                                            (constantly {:status 402 :body (json/encode {:error "declined" :code "payment_failed"})}))]
+      (t/is (= 1 (count sent)))
+      (t/is (= {:type :nitrate-http-error :status 402 :engine-code "payment_failed"}
+               (select-keys (ex-data result) [:type :status :engine-code])))))
+  (t/testing "a lost connection is not sent again"
+    (let [{:keys [result sent]} (plans-call change-plan-api {:plan "pro"}
+                                            #(throw (java.net.ConnectException. "refused")))]
+      (t/is (= 1 (count sent)))
+      (t/is (= :nitrate-unavailable (:type (ex-data result)))))))

@@ -1973,7 +1973,7 @@
               headers       (::http/headers (meta result))]
           (t/is (rph/wrapped? result))
           (t/is (= "text/plain" (get headers "content-type")))
-          (t/is (= "attachment; filename=\"penpot-activation-code-request.txt\""
+          (t/is (= "attachment; filename=\"ostrae-activation-code-request.txt\""
                    (get headers "content-disposition"))))))))
 
 (t/deftest get-nitrate-activation-code-request-identity-unavailable
@@ -2108,3 +2108,57 @@
                               :name "Studio North"})]
         (t/is (th/ex-of-type? (:error out) :restriction))
         (t/is (th/ex-of-code? (:error out) :organizations-not-enabled))))))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Plans (Subscription page)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(t/deftest change-plan-calls-the-engine-for-the-acting-profile
+  (let [profile (th/create-profile* 1 {:is-active true})
+        called  (atom nil)]
+    (binding [cf/flags (conj cf/flags :admin-console)]
+      (with-redefs [nitrate/call (fn [_cfg method params]
+                                   (reset! called [method params])
+                                   {:checkout-url "https://checkout.stripe.test/s"})]
+        (let [out (th/command! {::th/type :change-plan
+                                ::rpc/profile-id (:id profile)
+                                :plan "pro"})]
+          (t/is (th/success? out))
+          (t/is (= {:checkout-url "https://checkout.stripe.test/s"} (:result out)))
+          (t/is (= [:change-plan {::rpc/profile-id (:id profile) :plan "pro"}] @called)))))))
+
+(t/deftest change-plan-refuses-plans-not-sold-here
+  (let [profile (th/create-profile* 1 {:is-active true})]
+    (binding [cf/flags (conj cf/flags :admin-console)]
+      (with-redefs [nitrate/call (fn [& _] (throw (ex-info "must not be called" {})))]
+        (let [out (th/command! {::th/type :change-plan
+                                ::rpc/profile-id (:id profile)
+                                :plan "kin_business"})]
+          (t/is (not (th/success? out)))
+          (t/is (= :validation (th/ex-type (:error out)))))))))
+
+(t/deftest change-plan-refusal-names-only-known-reasons
+  (let [profile (th/create-profile* 1 {:is-active true})]
+    (binding [cf/flags (conj cf/flags :admin-console)]
+      (doseq [[engine-code reason] [["payment_failed" :payment-failed]
+                                    ["past_due" :past-due]
+                                    ["something_internal" :refused]
+                                    [nil :refused]]]
+        (with-redefs [nitrate/call (fn [& _]
+                                     (ex/raise :type :nitrate-http-error
+                                               :status 402
+                                               :engine-code engine-code))]
+          (let [out  (th/command! {::th/type :change-plan
+                                   ::rpc/profile-id (:id profile)
+                                   :plan "pro"
+                                   :confirm true})
+                data (ex-data (:error out))]
+            (t/is (= :validation (:type data)))
+            (t/is (= :plan-change-refused (:code data)))
+            (t/is (= reason (:reason data)))))))))
+
+(t/deftest plans-need-the-admin-console
+  (let [profile (th/create-profile* 1 {:is-active true})]
+    (binding [cf/flags (disj cf/flags :admin-console)]
+      (let [out (th/command! {::th/type :get-plans ::rpc/profile-id (:id profile)})]
+        (t/is (= :restriction (th/ex-type (:error out))))))))
