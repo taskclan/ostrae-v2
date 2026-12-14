@@ -200,7 +200,7 @@ export class PenpotUtils {
         }
         const features = file.features;
         if (!Array.isArray(features)) {
-            throw new Error("This Penpot version does not expose the file features");
+            throw new Error("This Ostrae version does not expose the file features");
         }
         return features.includes("render-wasm/v1");
     }

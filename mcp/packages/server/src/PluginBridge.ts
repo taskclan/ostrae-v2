@@ -56,27 +56,27 @@ export function assertPluginResponsive(
 ): void {
     if (state.frozen) {
         throw new Error(
-            `The Penpot plugin tab has been frozen by the browser and cannot run tasks. ` +
-                `Please click/focus the Penpot tab to wake it, then retry.`
+            `The Ostrae plugin tab has been frozen by the browser and cannot run tasks. ` +
+                `Please click/focus the Ostrae tab to wake it, then retry.`
         );
     }
 
     const heartbeatAge = now - state.lastHeartbeat;
     if (heartbeatAge > staleThresholdMs) {
         throw new Error(
-            `The Penpot plugin tab appears to be suspended by the browser (no heartbeat for ` +
-                `${Math.round(heartbeatAge / 1000)}s). Please click/focus the Penpot tab to wake it, ` +
+            `The Ostrae plugin tab appears to be suspended by the browser (no heartbeat for ` +
+                `${Math.round(heartbeatAge / 1000)}s). Please click/focus the Ostrae tab to wake it, ` +
                 `then retry.`
         );
     }
 }
 
 /**
- * Manages WebSocket connections to Penpot plugin instances and handles plugin tasks
+ * Manages WebSocket connections to Ostrae plugin instances and handles plugin tasks
  * over these connections.
  */
 export class PluginBridge implements TaskDispatchHost {
-    public static readonly MULTIUSER_CONNECTION_ERROR_MESSAGE = `No Penpot instance connected for user token. Please ensure that Penpot is connected and that the MCP client connection is using the correct token.`;
+    public static readonly MULTIUSER_CONNECTION_ERROR_MESSAGE = `No Ostrae instance connected for user token. Please ensure that Ostrae is connected and that the MCP client connection is using the correct token.`;
 
     private readonly logger = createLogger("PluginBridge");
     private readonly wsServer: WebSocketServer;
@@ -154,7 +154,7 @@ export class PluginBridge implements TaskDispatchHost {
 
             // require metadata before registering a connection for dispatch
             const initializationTimeout = setTimeout(() => {
-                ws.close(1008, "Connection initialization timed out; please update the Penpot MCP plugin.");
+                ws.close(1008, "Connection initialization timed out; please update the Kin MCP plugin.");
             }, INITIALIZATION_TIMEOUT_MS);
             let initializing = false;
             ws.on("message", (data: Buffer) => {
@@ -168,7 +168,7 @@ export class PluginBridge implements TaskDispatchHost {
                         }
                         const initialization = connectionInitSchema.safeParse(message);
                         if (!initialization.success) {
-                            ws.close(1008, "Expected connection metadata; please update the Penpot MCP plugin.");
+                            ws.close(1008, "Expected connection metadata; please update the Kin MCP plugin.");
                             return;
                         }
                         initializing = true;
@@ -179,10 +179,10 @@ export class PluginBridge implements TaskDispatchHost {
                         )
                             .then(() => clearTimeout(initializationTimeout))
                             .catch((error) => {
-                                this.logger.error(error, "Failed to initialize Penpot connection");
+                                this.logger.error(error, "Failed to initialize Ostrae connection");
                                 clearTimeout(initializationTimeout);
                                 this.removeConnection(ws);
-                                ws.close(1011, "Failed to initialize Penpot connection; please retry.");
+                                ws.close(1011, "Failed to initialize Ostrae connection; please retry.");
                             });
                         return;
                     }
@@ -280,7 +280,7 @@ export class PluginBridge implements TaskDispatchHost {
     public displaceConnection(connection: PenpotConnection): void {
         this.logger.info("Closing connection replaced by a newer connection for the same session");
         this.removeConnection(connection.socket);
-        connection.socket.close(1008, "Replaced by a newer connection for this Penpot session.");
+        connection.socket.close(1008, "Replaced by a newer connection for this Ostrae session.");
     }
 
     /**
@@ -493,7 +493,7 @@ export class PluginBridge implements TaskDispatchHost {
                 if (receiverCount === 0) {
                     this.rejectPendingTask(
                         task.id,
-                        new Error(`Penpot session ${JSON.stringify(sessionId)} is not connected for this user.`)
+                        new Error(`Ostrae session ${JSON.stringify(sessionId)} is not connected for this user.`)
                     );
                 }
             })

@@ -3,4 +3,12 @@
 # This starts the MCP server in a configuration for Penpot development
 # (assuming devenv)
 
+# Kin (the panel's model) reads OSTRAE_KIN_API_KEY and friends from .kin.env, which
+# git ignores; see .kin.env.example. Without it the panel says Kin isn't switched on.
+if [ -f ./.kin.env ]; then
+    set -a
+    . ./.kin.env
+    set +a
+fi
+
 PENPOT_MCP_SERVER_HOST=0.0.0.0 PENPOT_MCP_REPL_HOST=0.0.0.0 PENPOT_MCP_REMOTE_MODE=true PENPOT_MCP_DEVENV=true pnpm run bootstrap

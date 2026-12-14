@@ -59,7 +59,7 @@ export class PenpotBackendClient implements PenpotBackend {
             // discard backend diagnostics, which may contain private data
             await response.body?.cancel();
         } catch (error) {
-            this.logger.error(error, "Penpot RPC request failed");
+            this.logger.error(error, "Ostrae RPC request failed");
             throw new Error("The backend operation could not be confirmed. Do not retry automatically.");
         }
 
@@ -69,7 +69,7 @@ export class PenpotBackendClient implements PenpotBackend {
             case 401:
                 throw new Error(
                     "The backend did not accept the MCP user token. It may be outdated, " +
-                        "or the Penpot instance may not have access tokens enabled."
+                        "or the Ostrae instance may not have access tokens enabled."
                 );
             case 403:
                 throw new Error("The MCP user token is not authorized for this backend operation.");

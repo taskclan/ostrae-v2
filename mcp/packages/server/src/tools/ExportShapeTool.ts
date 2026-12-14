@@ -107,7 +107,7 @@ export class ExportShapeTool extends Tool<ExportShapeArgs> {
 
     public getToolDescription(): string {
         let description =
-            "Exports a shape (or a shape's image fill) from the Penpot design to a PNG or SVG image, " +
+            "Exports a shape (or a shape's image fill) from the Ostrae design to a PNG or SVG image, " +
             "such that you can get an impression of what it looks like.";
         if (this.mcpServer.isFileSystemAccessEnabled()) {
             description += "\nAlternatively, you can save it to a file.";

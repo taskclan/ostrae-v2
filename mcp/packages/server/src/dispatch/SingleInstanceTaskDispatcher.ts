@@ -16,7 +16,7 @@ export class SingleInstanceTaskDispatcher extends TaskDispatcher {
         const targetId = sessionId ?? this.selectOnlySession(await this.discoverSessions(userToken));
         const connection = this.host.getUserConnections(userToken)?.get(targetId);
         if (!connection) {
-            throw new Error(`Penpot session ${JSON.stringify(targetId)} is not connected for this user.`);
+            throw new Error(`Ostrae session ${JSON.stringify(targetId)} is not connected for this user.`);
         }
         this.host.sendLocalTask(task, connection);
     }

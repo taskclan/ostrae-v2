@@ -47,7 +47,7 @@ export class CljsReplTool extends Tool<CljsReplArgs> {
 
     public getToolDescription(): string {
         return (
-            "Persistent ClojureScript REPL in the Penpot frontend runtime (via shadow-cljs nREPL). " +
+            "Persistent ClojureScript REPL in the Ostrae frontend runtime (via shadow-cljs nREPL). " +
             "Definitions, requires, and state are preserved across calls — use it to build up helpers incrementally. " +
             "Multiple top-level expressions per call are supported; each produces a result line."
         );

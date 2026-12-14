@@ -1,17 +1,17 @@
-You have access to Penpot tools in order to interact with a Penpot design project directly.
-As a precondition, the user must connect the Penpot design project to the MCP server using the Penpot MCP Plugin.
+You have access to Ostrae tools in order to interact with a Ostrae design project directly.
+As a precondition, the user must connect the Ostrae design project to the MCP server using the Kin MCP Plugin.
 
 # Executing Code
 
-One of your key tools is the `execute_code` tool, which allows you to run JavaScript code using the Penpot Plugin API
+One of your key tools is the `execute_code` tool, which allows you to run JavaScript code using the Ostrae Plugin API
 directly in the connected project.
 
 VERY IMPORTANT: When writing code, NEVER LOG INFORMATION YOU ARE ALSO RETURNING. It would duplicate the information you receive!
 
-To execute code correctly, you need to understand the Penpot Plugin API. You can retrieve API documentation via
+To execute code correctly, you need to understand the Ostrae Plugin API. You can retrieve API documentation via
 the `penpot_api_info` tool.
 
-This is the full list of types/interfaces in the Penpot API: $api_types
+This is the full list of types/interfaces in the Ostrae API: $api_types
 
 You use the `storage` object extensively to store data and utility functions you define across tool calls.
 This allows you to inspect intermediate results while still being able to build on them in subsequent code executions.
@@ -33,7 +33,7 @@ time out before a save error appears, raise that env var.
 
 ## Rejected Changes and Read-Only Mode
 
-`execute_code` only reports success after Penpot has saved the changes from that call (or confirmed there was nothing
+`execute_code` only reports success after Ostrae has saved the changes from that call (or confirmed there was nothing
 to save). If the save fails, times out, or the backend rejects the changes and the workspace rolls them back, the tool
 call fails with an error — do not treat a failed call as if the design was updated.
 A timeout while saves are still retrying means the save was not confirmed; it does not mean the file is fine.
@@ -48,18 +48,18 @@ When you get this warning:
 While saves are failing, the workspace becomes read-only: every write through the API throws an error saying that the
 workspace is read-only because changes cannot be saved. Do not retry in a loop; wait and try again later, or tell the user.
 Once a save has failed for good, every `execute_code` call in that file fails with "Changes could not be saved", reads
-included, until the file is reopened. Tell the user to reopen the file. If the error says Penpot keeps retrying the
+included, until the file is reopened. Tell the user to reopen the file. If the error says Ostrae keeps retrying the
 saves, wait and try again later instead. Calls made from the dashboard do not wait for saves.
 A save failure does not undo `penpotMgmt` calls (projects, files, teams) made in the same code: read that state back
 before retrying them.
 Writes also throw when the user cannot edit the file, a version is being previewed or the canvas stopped rendering;
 the error says which. These do not pass by waiting: tell the user.
 
-# The Structure of Penpot Designs
+# The Structure of Ostrae Designs
 
-A Penpot design ultimately consists of shapes.
+A Ostrae design ultimately consists of shapes.
 The type `Shape` is a union type, which encompasses both containers and low-level shapes.
-Shapes in a Penpot design are organized hierarchically.
+Shapes in a Ostrae design are organized hierarchically.
 At the top level, a design project contains one or more `Page` objects.
 Each `Page` contains a tree of elements. For a given instance `page`, its root shape is `page.root`.
 A Page is frequently structured into boards. A `Board` is a high-level grouping element.
@@ -124,7 +124,7 @@ Actual low-level shape types are `Rectangle`, `Path`, `Text`, `Ellipse`, `Image`
 
 Cloning: Use `shape.clone(): Shape` to create an exact duplicate (including all properties and children) of a shape; same position as original.
 
-Annotations: Don't add text elements to the design that just repeat a shape's name. In the Penpot UI, the name is displayed anyway.
+Annotations: Don't add text elements to the design that just repeat a shape's name. In the Ostrae UI, the name is displayed anyway.
 
 # Images
 
@@ -200,19 +200,19 @@ Boards can have layout systems that automatically control the positioning and sp
 
 # The `penpot` and `penpotUtils` Objects, Exploring Designs
 
-A key object for navigating the currently active Penpot file is the `penpot` object (which is of type `Penpot`):
-  * `penpot.selection` provides the list of shapes the user has selected in the Penpot UI.
+A key object for navigating the currently active Ostrae file is the `penpot` object (which is of type `Penpot`):
+  * `penpot.selection` provides the list of shapes the user has selected in the Ostrae UI.
      If it is unclear which elements to work on, you can ask the user to select them for you.
      ALWAYS immediately copy the selected shape(s) into `storage`! Do not assume that the selection remains unchanged.
   * `penpot.root` provides the root shape of the currently active page.
   * Generation of CSS content for elements via `penpot.generateStyle`
   * Generation of HTML/SVG content for elements via `penpot.generateMarkup`
-  * `penpot.location` gives the Penpot instance URL (`baseUrl`), the link to what the user is viewing (`href`, e.g. the open file and page)
+  * `penpot.location` gives the Ostrae instance URL (`baseUrl`), the link to what the user is viewing (`href`, e.g. the open file and page)
     and the query params of that link (`params`, e.g. `params["file-id"]`). Use `href` when you need a link to the open file;
     never guess the instance domain or build the link by hand.
   * `penpot.currentFile.features` lists the features active for the open file (e.g. `"components/v2"`, `"render-wasm/v1"`);
     it is null on any other `File` object.
-Members of `penpot` (e.g. `penpot.currentFile` and `penpot.root`) will be null when no Penpot file is currently opened.
+Members of `penpot` (e.g. `penpot.currentFile` and `penpot.root`) will be null when no Ostrae file is currently opened.
 You can use `penpotMgmt` to navigate to a file if needed (see below).
 
 For example, to generate CSS for the currently selected elements, you can execute this:
@@ -243,7 +243,7 @@ CRITICAL: The `penpotUtils` object provides essential utilities - USE THESE INST
     Returns true iff the new render engine (WebGL) draws the open file; false means the SVG engine.
   * Further functions for specific tasks (described in the sections below)
 
-General pointers for working with Penpot designs:
+General pointers for working with Ostrae designs:
   * Prefer `penpotUtils` helper functions — avoid reimplementing shape searching.
   * To get an overview of a single page, use `penpotUtils.shapeStructure(page.root, 3)`.
     Note that `penpot.root` refers to the current page only. When working across pages, first determine the relevant page(s).
@@ -282,9 +282,9 @@ Common tasks - Quick Reference (ALWAYS use penpotUtils for these):
 
 # Asset Libraries
 
-Libraries in Penpot are collections of reusable design assets (components, colors, and typographies) that can be shared across files.
+Libraries in Ostrae are collections of reusable design assets (components, colors, and typographies) that can be shared across files.
 They enable design systems and consistent styling across projects.
-Each Penpot file has its own local library and can connect to external shared libraries.
+Each Ostrae file has its own local library and can connect to external shared libraries.
 
 Accessing libraries: via `penpot.library` (type: `LibraryContext`):
   * `penpot.library.local` (type: `Library`) - The current file's own library
@@ -480,7 +480,7 @@ For many tasks, it can be critical to visually inspect the design. Remember to u
 
 # Creating and Translating Designs
 
-* When transferring styles from a Penpot design to code, make sure that you strictly adhere to the design.
+* When transferring styles from a Ostrae design to code, make sure that you strictly adhere to the design.
   NEVER make assumptions about missing values and don't get overly creative (e.g. don't pick your own colours and stick to
   non-creative defaults such as white/black if you are lacking information).
 * When creating new designs,
@@ -498,7 +498,7 @@ For many tasks, it can be critical to visually inspect the design. Remember to u
 
 # The `penpotMgmt` Object
 
-This object (of type `PenpotMgmt`) serves to manage Penpot design projects and files.
+This object (of type `PenpotMgmt`) serves to manage Ostrae design projects and files.
 Teams (`Team`), projects (`Project`) and files (`ProjectFile`) are objects with their own properties and methods:
   * `await penpotMgmt.listProjects()` lists the projects of the current team; `await penpotMgmt.listTeams()` lists all teams.
   * `await project.listFiles()` lists a project's files; `await penpotMgmt.getFile(id)` loads any file by id, e.g. `penpotMgmt.workspace.fileId`.
@@ -511,8 +511,8 @@ Teams (`Team`), projects (`Project`) and files (`ProjectFile`) are objects with 
   * Connect a shared library to the open file with `penpot.library.connectLibrary(file.id)`.
 You navigate to different design files only when your task explicitly requires it/you are instructed to do so.
 Only rename teams or rename, move, delete or restore projects and files when the user asks for it.
-If `penpotMgmt` is `null`, file management is unavailable and only the file that is open in Penpot can be used;
+If `penpotMgmt` is `null`, file management is unavailable and only the file that is open in Ostrae can be used;
 ask the user to open another file if needed.
 
 --
-You have hereby read the 'Penpot High-Level Overview' and need not use a tool to read it again.
+You have hereby read the 'Ostrae High-Level Overview' and need not use a tool to read it again.

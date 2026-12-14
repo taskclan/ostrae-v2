@@ -68,7 +68,7 @@ export class ImportPenpotFileTool extends Tool<ImportPenpotFileArgs> {
 
     public getToolDescription(): string {
         return (
-            "Imports a .penpot file into the running Penpot instance from a given URL. " +
+            "Imports a .penpot file into the running Ostrae instance from a given URL. " +
             "The file is imported into the user's Drafts project. " +
             "Returns the name(s) of the imported file(s)."
         );

@@ -52,8 +52,8 @@ export class PenpotApiInfoTool extends Tool<PenpotApiInfoArgs> {
 
     public getToolDescription(): string {
         return (
-            "Retrieves Penpot API documentation for types and their members." +
-            "Be sure to read the 'Penpot High-Level Overview' first."
+            "Retrieves Ostrae API documentation for types and their members." +
+            "Be sure to read the 'Ostrae High-Level Overview' first."
         );
     }
 

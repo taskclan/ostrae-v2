@@ -256,7 +256,7 @@ test("complete discovery requires selection when more than one session exists", 
 });
 
 test("zero discovery subscribers reports no connected sessions", async () => {
-    await assert.rejects(new Instance(new RedisNetwork()).execute("alice"), /No Penpot sessions/);
+    await assert.rejects(new Instance(new RedisNetwork()).execute("alice"), /No Ostrae sessions/);
 });
 
 test("incomplete discovery never dispatches even when it yields exactly one session", async () => {
@@ -366,7 +366,7 @@ test("disconnecting the last tab removes its discovery subscription", async () =
     const connection = await owner.connect("alice", "only");
     await owner.disconnect(connection);
     assert.equal(network.discovery.get("alice")?.size, 0);
-    await assert.rejects(new Instance(network).execute("alice"), /No Penpot sessions/);
+    await assert.rejects(new Instance(network).execute("alice"), /No Ostrae sessions/);
 });
 
 test("concurrent discoveries keep response channels and users separate", async () => {

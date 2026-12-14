@@ -73,7 +73,7 @@ export class ReadTaigaIssueTool extends Tool<ReadTaigaIssueArgs> {
     }
 
     public getToolDescription(): string {
-        return "Reads a Penpot issue from the Taiga project tracker, returning its subject, description, status, attachments, and comments.";
+        return "Reads an Ostrae issue from the Taiga project tracker, returning its subject, description, status, attachments, and comments.";
     }
 
     protected async executeCore(args: ReadTaigaIssueArgs): Promise<ToolResponse> {

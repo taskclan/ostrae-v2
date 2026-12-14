@@ -114,7 +114,7 @@ export class RollbackLog {
             // @ts-ignore - contentrollback is not yet in the released plugin types
             penpot.on("contentrollback", (event: ContentRollbackEvent) => this.record(event));
         } catch (error) {
-            console.warn("Penpot does not report rollbacks:", error);
+            console.warn("Ostrae does not report rollbacks:", error);
         }
     }
 

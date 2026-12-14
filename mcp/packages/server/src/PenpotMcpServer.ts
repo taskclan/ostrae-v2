@@ -1,3 +1,5 @@
+import { join } from "node:path";
+import { appendFileSync } from "node:fs";
 import { createMcpHandler, isLegacyRequest, McpServer, type McpHttpHandler } from "@modelcontextprotocol/server";
 import { NodeStreamableHTTPServerTransport, toNodeHandler, toWebRequest } from "@modelcontextprotocol/node";
 import type { IncomingMessage, Server as HttpServer, ServerResponse } from "node:http";
@@ -28,6 +30,11 @@ import { ReplServer } from "./ReplServer";
 import { ApiDocs } from "./ApiDocs";
 import { McpAuthentication } from "./McpAuthentication";
 import { RequestGuard } from "./RequestGuard";
+import { LessonBook } from "./KinLessons";
+import { photoSearchFromEnv, type PhotoSearch } from "./KinPhotos";
+import { findTemplate, findTemplatePhotos, templatePlacementCode, templateSummaries } from "./KinTemplates";
+import { withKinHelpers } from "./KinHelpers";
+import { KinAgent, engineModelFromEnv, responseText, type KinChatMessage, type KinEvent } from "./KinAgent";
 
 /**
  * Time that in-flight requests get to deliver their replies during shutdown.
@@ -118,6 +125,8 @@ export class PenpotMcpServer {
 
     private readonly logger = createLogger("PenpotMcpServer");
     private readonly tools: ToolInfo[];
+    private readonly kinAgent?: KinAgent;
+    private readonly kinPhotos?: PhotoSearch;
     public readonly configLoader: ConfigurationLoader;
     private app!: Express;
     private httpServer?: HttpServer;
@@ -205,6 +214,21 @@ export class PenpotMcpServer {
         this.connectionInstructions = this.configLoader.getBaseInstructions();
 
         this.tools = this.initTools();
+        const kinModel = engineModelFromEnv(process.env);
+        this.kinPhotos = photoSearchFromEnv(process.env);
+        if (kinModel) {
+            this.kinAgent = new KinAgent({
+                tools: this.tools.map((t) => t.instance),
+                callModel: kinModel,
+                apiOverview: this.penpotHighLevelOverview,
+                model: process.env.OSTRAE_KIN_MODEL,
+                photos: this.kinPhotos,
+                lessons: new LessonBook(process.env.OSTRAE_KIN_LESSONS_FILE?.trim() || join(process.cwd(), "data", "kin-lessons.json")),
+                onCode: process.env.OSTRAE_KIN_CODE_LOG
+                    ? (code) => appendFileSync(process.env.OSTRAE_KIN_CODE_LOG!, `// ${new Date().toISOString()}\n${code}\n\n`)
+                    : undefined,
+            });
+        }
         this.mcpHandler = createMcpHandler(() => this.createMcpServer(), {
             responseMode: this.jsonResponse ? "json" : "auto",
         });
@@ -334,7 +358,7 @@ export class PenpotMcpServer {
      */
     private createMcpServer(): McpServer {
         const server = new McpServer(
-            { name: "penpot", version: "1.0.0" },
+            { name: "kin-mcp", title: "Kin MCP", version: "1.0.0" },
             { instructions: this.connectionInstructions }
         );
 
@@ -399,6 +423,132 @@ export class PenpotMcpServer {
         });
     }
 
+    /**
+     * The Kin panel's endpoint: `POST /kin/chat` with `{ messages, sessionId }` answers an SSE
+     * stream of {@link KinEvent}s while Kin works on the caller's open file. The caller is
+     * matched to its Ostrae connection by the same bearer token as `/mcp`.
+     */
+    private setupKinEndpoints(): void {
+        this.app.get("/kin/status", (_req, res) => {
+            res.json({ available: Boolean(this.kinAgent), photos: this.kinPhotos?.sources ?? [] });
+        });
+        // The built-in template gallery. Placing a template runs its script in the caller's
+        // open file directly: no model call, so it works without Kin's API key.
+        this.app.get("/kin/templates", (_req, res) => {
+            res.json({ templates: templateSummaries() });
+        });
+        this.app.post("/kin/templates/use", async (req, res) => {
+            const authResult = this.authentication.authenticate(req, res);
+            if (authResult.isRejected) return;
+            const body = (req.body ?? {}) as { id?: unknown; sessionId?: unknown };
+            const template = typeof body.id === "string" ? findTemplate(body.id) : undefined;
+            if (!template) {
+                res.status(404).json({ error: "That template isn't available." });
+                return;
+            }
+            const sessionId =
+                typeof body.sessionId === "string" && /^[A-Za-z0-9_-]{1,128}$/.test(body.sessionId)
+                    ? body.sessionId
+                    : undefined;
+            const tool = this.tools.find((t) => t.name === "execute_code")?.instance;
+            if (!tool) {
+                res.status(503).json({ error: "The design tools are unavailable." });
+                return;
+            }
+            const photos = await findTemplatePhotos(template, this.kinPhotos);
+            const code = templatePlacementCode(template, photos);
+            const response = await this.sessionContext.run({ userToken: authResult.userToken }, () =>
+                tool.execute({ code: withKinHelpers(code), ...(sessionId ? { sessionId } : {}) })
+            );
+            if (!response.isError) await this.kinPhotos?.noteUsed(code);
+            if (response.isError) {
+                this.logger.warn({ template: template.id, detail: responseText(response) }, "Template placement failed");
+                res.status(502).json({
+                    error: "Couldn't place the template. Connect Kin MCP from the toolbar, then try again.",
+                });
+                return;
+            }
+            res.json({ ok: true, result: responseText(response) });
+        });
+        this.app.post("/kin/chat", async (req, res) => {
+            const authResult = this.authentication.authenticate(req, res);
+            if (authResult.isRejected) return;
+            if (!this.kinAgent) {
+                res.status(503).json({
+                    error: "Kin isn't connected on this server yet. Set OSTRAE_KIN_API_KEY and restart the MCP server.",
+                });
+                return;
+            }
+            const body = (req.body ?? {}) as { messages?: unknown; sessionId?: unknown };
+            const history = Array.isArray(body.messages) ? (body.messages as KinChatMessage[]) : [];
+            const sessionId =
+                typeof body.sessionId === "string" && /^[A-Za-z0-9_-]{1,128}$/.test(body.sessionId)
+                    ? body.sessionId
+                    : undefined;
+
+            res.writeHead(200, {
+                "Content-Type": "text/event-stream",
+                "Cache-Control": "no-cache, no-transform",
+                "X-Accel-Buffering": "no",
+                Connection: "keep-alive",
+            });
+            const send = (event: KinEvent) => res.write(`data: ${JSON.stringify(event)}\n\n`);
+            const abort = new AbortController();
+            res.on("close", () => abort.abort());
+
+            const agent = this.kinAgent;
+            const request = this.sessionContext.run({ userToken: authResult.userToken }, async () => {
+                try {
+                    const fileContext = await this.describeOpenFile(sessionId);
+                    if (!fileContext.ok) {
+                        send({ type: "error", error: fileContext.text });
+                        return;
+                    }
+                    for await (const event of agent.run(history, { sessionId, fileContext: fileContext.text }, abort.signal)) {
+                        send(event);
+                    }
+                } catch (error) {
+                    this.logger.error(error, "Kin turn failed");
+                    send({ type: "error", error: "Kin hit a problem on that one. Try again." });
+                } finally {
+                    res.end();
+                }
+            });
+            this.inFlightRequests.add(request);
+            try {
+                await request;
+            } finally {
+                this.inFlightRequests.delete(request);
+            }
+        });
+    }
+
+    /**
+     * A short description of the caller's open file for Kin's instructions. Doubles as the
+     * check that an Ostrae connection exists, so no Kin credits are spent without one.
+     */
+    private async describeOpenFile(sessionId: string | undefined): Promise<{ ok: boolean; text: string }> {
+        const tool = this.tools.find((t) => t.name === "execute_code")?.instance;
+        if (!tool) return { ok: false, text: "The design tools are unavailable." };
+        const code = `
+            const page = penpot.currentPage;
+            const boards = page ? page.root.children.filter((s) => s.type === "board").slice(0, 40) : [];
+            return {
+                file: penpot.currentFile?.name ?? null,
+                page: page?.name ?? null,
+                selection: penpot.selection.slice(0, 20).map((s) => ({ id: s.id, name: s.name, type: s.type })),
+                topLevelBoards: boards.map((b) => ({ id: b.id, name: b.name, x: b.x, y: b.y, width: b.width, height: b.height })),
+            };`;
+        const response = await tool.execute({ code, ...(sessionId ? { sessionId } : {}) });
+        if (response.isError) {
+            return {
+                ok: false,
+                text: "Kin can't reach this file. Connect Kin MCP from the toolbar, then try again.",
+            };
+        }
+        return { ok: true, text: responseText(response) };
+    }
+
     async start(): Promise<void> {
         const { default: express } = await import("express");
         this.app = express();
@@ -406,6 +556,7 @@ export class PenpotMcpServer {
         this.app.use(express.json({ limit: this.maxBodySize }));
 
         this.setupHttpEndpoints();
+        this.setupKinEndpoints();
 
         return new Promise((resolve, reject) => {
             this.httpServer = this.app.listen(this.port, this.host, async () => {

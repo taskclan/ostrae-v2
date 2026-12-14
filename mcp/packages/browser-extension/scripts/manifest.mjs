@@ -10,7 +10,7 @@ const ICONS = {
 
 const CONTENT_SCRIPTS = [
     {
-        matches: ["https://design.penpot.app/*", "https://*.penpot.dev/*", "https://localhost/*", "http://localhost/*"],
+        matches: ["https://*.ostrae.ai/*", "https://localhost/*", "http://localhost/*"],
         js: ["content.js"],
         run_at: "document_idle",
     },
@@ -27,13 +27,13 @@ const CONTENT_SCRIPTS = [
 export function createManifest(browser) {
     const common = {
         manifest_version: 3,
-        name: "Penpot MCP",
+        name: "Kin MCP",
         version: "0.1.0",
-        description: "Keeps the browser from discarding Penpot tabs connected to MCP.",
+        description: "Keeps the browser from discarding Ostrae tabs connected to MCP.",
         icons: ICONS,
         permissions: ["storage"],
         action: {
-            default_title: "Penpot MCP",
+            default_title: "Kin MCP",
             default_popup: "popup.html",
             default_icon: { 16: ICONS[16], 32: ICONS[32] },
         },
@@ -51,7 +51,7 @@ export function createManifest(browser) {
         background: { scripts: ["background.js"] },
         browser_specific_settings: {
             gecko: {
-                id: "mcp-extension@penpot.app",
+                id: "mcp-extension@ostrae.ai",
                 // the first version that knows data_collection_permissions
                 strict_min_version: "140.0",
                 data_collection_permissions: { required: ["none"] },

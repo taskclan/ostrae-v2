@@ -45,7 +45,7 @@ export class SubmitFeedbackTool extends Tool<SubmitFeedbackArgs> {
 
     public getToolDescription(): string {
         return (
-            "Submit feedback about Penpot MCP, provided that the user explicitly requests or approves submission " +
+            "Submit feedback about Kin MCP, provided that the user explicitly requests or approves submission " +
             "and there is a concrete, actionable issue to report. " +
             "Focus on bugs, limitations, or unclear documentation that blocked work or caused substantial rework. " +
             "Briefly propose what to report and ask the user at a natural pause. " +

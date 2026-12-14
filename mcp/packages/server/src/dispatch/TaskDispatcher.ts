@@ -22,11 +22,11 @@ export abstract class TaskDispatcher {
     /** Selects the sole session from a complete discovery result. */
     protected selectOnlySession(sessions: PenpotSession[]): string {
         if (sessions.length === 0) {
-            throw new Error("No Penpot sessions are connected. Please connect the Penpot MCP plugin and retry.");
+            throw new Error("No Ostrae sessions are connected. Please connect the Kin MCP plugin and retry.");
         }
         if (sessions.length !== 1) {
             throw new Error(
-                "Multiple Penpot sessions are connected. Ask the user to select one of the active sessions, " +
+                "Multiple Ostrae sessions are connected. Ask the user to select one of the active sessions, " +
                     "then retry with its sessionId:\n" +
                     sessions
                         .map(
@@ -51,7 +51,7 @@ export class SessionDiscoveryError extends Error {
      * @param advice - what the caller can do about it
      */
     constructor(reason: string, advice = "This may be due to temporary server load. You can retry the request.") {
-        super(`Penpot session discovery failed: ${reason}. ${advice}`);
+        super(`Ostrae session discovery failed: ${reason}. ${advice}`);
         this.name = "SessionDiscoveryError";
     }
 }
@@ -65,7 +65,7 @@ export class InvalidDiscoveryResponseError extends SessionDiscoveryError {
         super(
             `an MCP server instance sent a session list that cannot be read (${cause.message})`,
             "Retrying will not help; the MCP server instances may be running different versions. " +
-                "To work around it, ask the user for the session ID shown in the Penpot MCP menu and pass it as sessionId."
+                "To work around it, ask the user for the session ID shown in the Kin MCP menu and pass it as sessionId."
         );
         this.name = "InvalidDiscoveryResponseError";
     }

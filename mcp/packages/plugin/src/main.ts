@@ -355,7 +355,7 @@ window.addEventListener("message", async (event) => {
         }
         try {
             if (!initialization.penpotUserSessionId) {
-                throw new Error("Missing Penpot user session ID");
+                throw new Error("Missing Ostrae user session ID");
             }
             const sessionId = await SessionId.forSession(initialization.penpotUserSessionId);
             if (
@@ -397,7 +397,7 @@ window.addEventListener("message", async (event) => {
     if (event.data.type === "version-mismatch") {
         if (versionWarningEl && versionWarningTextEl) {
             versionWarningTextEl.innerHTML =
-                `<b>Version mismatch detected</b>: This version of the MCP server is intended for Penpot ` +
+                `<b>Version mismatch detected</b>: This version of the MCP server is intended for Ostrae ` +
                 `${event.data.mcpVersion} while the current version is ${event.data.penpotVersion}. ` +
                 `Executions may not work or produce suboptimal results.`;
             versionWarningEl.hidden = false;
