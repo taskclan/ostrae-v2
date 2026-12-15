@@ -125,7 +125,38 @@ export PENPOT_IPV6_LISTEN_DIRECTIVE=${PENPOT_IPV6_LISTEN_DIRECTIVE:-"listen [::]
 if is_truthy "${PENPOT_DISABLE_IPV6_LISTEN:-}"; then
   export PENPOT_IPV6_LISTEN_DIRECTIVE=""
 fi
-envsubst "\$PENPOT_HTTP_SERVER_WORKER_PROCESSES,\$PENPOT_HTTP_SERVER_WORKER_CONNECTIONS,\$PENPOT_BACKEND_URI,\$PENPOT_EXPORTER_URI,\$PENPOT_HTTP_SERVER_MAX_BODY_SIZE,\$PENPOT_IPV6_LISTEN_DIRECTIVE,\$PENPOT_PUBLIC_PATH,\$PENPOT_PUBLIC_PATH_DIRECTIVES" \
+# How a stored file served from the object store reaches the browser. The
+# backend answers an asset request with a redirect to a signed URL of the
+# object store:
+#
+# - proxy (default): this server follows the redirect itself and streams the
+#   file, so the browser only ever talks to this origin.
+# - client: the redirect goes to the browser, which fetches the file from the
+#   object store directly. Use it when this server cannot reach the object
+#   store, e.g. a deployment running on Cloudflare cannot fetch the S3 API
+#   endpoint of R2 (Cloudflare error 1000). The bucket then needs a CORS rule
+#   allowing GET from PENPOT_PUBLIC_URI, and the CSP needs the object store
+#   origin in PENPOT_CSP_IMG_SRC_EXTRA and PENPOT_CSP_CONNECT_SRC_EXTRA.
+#
+# Files kept on the filesystem are served by this server in both modes.
+export PENPOT_ASSETS_REDIRECT_MODE=${PENPOT_ASSETS_REDIRECT_MODE:-proxy}
+
+case "${PENPOT_ASSETS_REDIRECT_MODE}" in
+    proxy)
+        export PENPOT_ASSETS_REDIRECT_DIRECTIVES="recursive_error_pages on;
+            proxy_intercept_errors on;
+            error_page 301 302 307 = @handle_redirect;"
+        ;;
+    client)
+        export PENPOT_ASSETS_REDIRECT_DIRECTIVES=""
+        ;;
+    *)
+        echo "penpot: invalid PENPOT_ASSETS_REDIRECT_MODE '${PENPOT_ASSETS_REDIRECT_MODE}'; expected one of: proxy, client" >&2
+        exit 1
+        ;;
+esac
+
+envsubst "\$PENPOT_HTTP_SERVER_WORKER_PROCESSES,\$PENPOT_HTTP_SERVER_WORKER_CONNECTIONS,\$PENPOT_BACKEND_URI,\$PENPOT_EXPORTER_URI,\$PENPOT_HTTP_SERVER_MAX_BODY_SIZE,\$PENPOT_IPV6_LISTEN_DIRECTIVE,\$PENPOT_PUBLIC_PATH,\$PENPOT_PUBLIC_PATH_DIRECTIVES,\$PENPOT_ASSETS_REDIRECT_DIRECTIVES" \
         < /tmp/nginx.conf.template > /etc/nginx/nginx.conf
 
 if [[ " $PENPOT_FLAGS " != *" disable-admin-console "* ]]; then

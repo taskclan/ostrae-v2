@@ -8,7 +8,7 @@ import { test } from "node:test";
 const files = new URL("../files/", import.meta.url);
 const config = readFileSync(new URL("config.js", files), "utf8");
 
-function renderConfig(t, trustedOrigins) {
+function renderFiles(t, extraEnv = {}) {
   const root = mkdtempSync(join(tmpdir(), "penpot-entrypoint-test-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
 
@@ -27,12 +27,23 @@ function renderConfig(t, trustedOrigins) {
     .replace(/\/(?:etc\/nginx|var\/www\/app|tmp\/[\w.-]+\.template)\b/g, (path) => root + path);
   const scriptPath = join(root, "entrypoint.sh");
   writeFileSync(scriptPath, script);
-  const env = { PATH: process.env.PATH };
-  if (trustedOrigins !== undefined) {
-    env.PENPOT_TRUSTED_ORIGINS = trustedOrigins;
-  }
-  execFileSync("bash", [scriptPath, "true"], { env });
-  return readFileSync(configPath, "utf8");
+  execFileSync("bash", [scriptPath, "true"], { env: { PATH: process.env.PATH, ...extraEnv }, stdio: "pipe" });
+  return {
+    config: readFileSync(configPath, "utf8"),
+    nginx: readFileSync(join(root, "etc/nginx/nginx.conf"), "utf8"),
+  };
+}
+
+function renderConfig(t, trustedOrigins) {
+  const env = trustedOrigins === undefined ? {} : { PENPOT_TRUSTED_ORIGINS: trustedOrigins };
+  return renderFiles(t, env).config;
+}
+
+// The /assets location of the rendered nginx.conf.
+function assetsLocation(nginx) {
+  const start = nginx.indexOf("location /assets {");
+  assert.notEqual(start, -1, "nginx.conf has an /assets location");
+  return nginx.slice(start, nginx.indexOf("}", start));
 }
 
 for (const [name, value] of [
@@ -52,3 +63,23 @@ for (const [name, value] of [["unset", undefined], ["empty", ""]]) {
     assert.equal(renderConfig(t, value), config);
   });
 }
+
+for (const [name, env] of [["unset", {}], ["proxy", { PENPOT_ASSETS_REDIRECT_MODE: "proxy" }]]) {
+  test(`nginx follows asset redirects itself when the redirect mode is ${name}`, (t) => {
+    const location = assetsLocation(renderFiles(t, env).nginx);
+    assert.match(location, /proxy_intercept_errors on;/);
+    assert.match(location, /error_page 301 302 307 = @handle_redirect;/);
+  });
+}
+
+test("nginx hands asset redirects to the browser in client mode", (t) => {
+  const location = assetsLocation(renderFiles(t, { PENPOT_ASSETS_REDIRECT_MODE: "client" }).nginx);
+  assert.doesNotMatch(location, /error_page/);
+  assert.doesNotMatch(location, /proxy_intercept_errors/);
+  assert.doesNotMatch(location, /\$\{?PENPOT_ASSETS_REDIRECT_DIRECTIVES/);
+});
+
+test("an unknown asset redirect mode stops the container", (t) => {
+  assert.throws(() => renderFiles(t, { PENPOT_ASSETS_REDIRECT_MODE: "direct" }),
+                (error) => error.status === 1 && /invalid PENPOT_ASSETS_REDIRECT_MODE 'direct'/.test(String(error.stderr)));
+});
