@@ -50,6 +50,23 @@ export PENPOT_MCP_SERVER_HOST=127.0.0.1
 BACKEND_FLAGS=${PENPOT_FLAGS:-}
 FRONTEND_FLAGS=${PENPOT_FRONTEND_FLAGS:-$BACKEND_FLAGS}
 
+# Other Taskclan Cloud hostnames for this app (the default <app>.taskclan.app)
+# redirect to PENPOT_PUBLIC_URI. The frontend calls the API at the public
+# URI, so a page loaded from another host would make cross-origin calls the
+# browser blocks. /readyz stays on any host for the platform's health check.
+public_host=$(python3 -c 'import os; from urllib.parse import urlsplit; print(urlsplit(os.environ["PENPOT_PUBLIC_URI"]).hostname or "")')
+public_origin=${PENPOT_PUBLIC_URI%/}
+if [[ -n "$public_host" && "$public_host" != *.taskclan.app ]]; then
+  cat > /etc/nginx/overrides/server.d/canonical-host.conf <<NGINX
+set \$ostrae_redirect "";
+if (\$host ~* "\\.taskclan\\.app\$") { set \$ostrae_redirect "1"; }
+if (\$uri = /readyz) { set \$ostrae_redirect ""; }
+if (\$ostrae_redirect) { return 301 ${public_origin}\$request_uri; }
+NGINX
+else
+  rm -f /etc/nginx/overrides/server.d/canonical-host.conf
+fi
+
 pids=()
 
 (cd /opt/penpot/backend && exec ./run.sh) &
