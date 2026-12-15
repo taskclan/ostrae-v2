@@ -95,3 +95,33 @@
 
     (t/testing "Returns nil when the shape is missing from parent ordering"
       (t/is (nil? (cfh/get-prev-sibling objects orphan-id))))))
+
+(t/deftest relink-refs-relinks-the-metadata-image-of-any-shape
+  (let [old-id  (uuid/custom 1 1)
+        new-id  (uuid/custom 2 2)
+        other   (uuid/custom 3 3)
+        lookup  #(if (= % old-id) new-id %)
+        image   {:id (uuid/custom 0 1) :type :image
+                 :metadata {:id old-id :width 10 :height 10 :mtype "image/png"}}
+        rect    {:id (uuid/custom 0 2) :type :rect
+                 :metadata {:id old-id :width 10 :height 10 :mtype "image/png"}}
+        stray   {:id (uuid/custom 0 3) :type :rect :metadata {:id other}}
+        data    {:pages-index {(uuid/custom 9 9)
+                               {:objects {(:id image) image
+                                          (:id rect)  rect
+                                          (:id stray) stray}}}}
+        objects (-> (cfh/relink-refs data lookup)
+                    (get-in [:pages-index (uuid/custom 9 9) :objects]))]
+
+    (t/testing "an image shape gets the new media id"
+      (t/is (= new-id (get-in objects [(:id image) :metadata :id]))))
+
+    (t/testing "a rect that still carries image metadata gets it too"
+      (t/is (= new-id (get-in objects [(:id rect) :metadata :id]))))
+
+    (t/testing "ids the lookup does not know are left alone"
+      (t/is (= other (get-in objects [(:id stray) :metadata :id]))))
+
+    (t/testing "every reference the export collects is relinked"
+      (t/is (= #{new-id other}
+               (into #{} (mapcat cfh/collect-shape-media-refs) (vals objects)))))))
