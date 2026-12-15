@@ -7,6 +7,7 @@
 (ns app.main.ui.dashboard.templates
   (:require-macros [app.main.style :as stl])
   (:require
+   [app.common.data :as d]
    [app.common.data.macros :as dm]
    [app.common.uri :as u]
    [app.config :as cf]
@@ -15,9 +16,13 @@
    [app.main.data.event :as ev]
    [app.main.data.modal :as modal]
    [app.main.data.project :as dpj]
+   [app.main.data.team :as dtm]
    [app.main.refs :as refs]
    [app.main.store :as st]
    [app.main.ui.ds.foundations.assets.icon :refer [icon*] :as i]
+   [app.main.ui.ds.foundations.typography :as t]
+   [app.main.ui.ds.foundations.typography.heading :refer [heading*]]
+   [app.main.ui.ds.foundations.typography.text :refer [text*]]
    [app.util.dom :as dom]
    [app.util.dom.normalize-wheel :as nw]
    [app.util.i18n :refer [tr]]
@@ -29,6 +34,13 @@
 (def builtin-templates
   (l/derived :builtin-templates st/state))
 
+(defn- remove-onboarding-templates
+  "Leaves out the templates that only the onboarding uses."
+  [templates]
+  (filterv #(and (not= (:id %) "welcome")
+                 (not= (:id %) "tutorial-for-beginners"))
+           templates))
+
 (defn- import-template!
   [template team-id project-id default-project-id section]
   (letfn [(on-finish []
@@ -37,6 +49,9 @@
              ;; Also refreshes the project's file count, which the files
              ;; page compares with the files it has.
              (dpj/fetch-files (or project-id default-project-id))
+             ;; The template arrives as a shared file, which the libraries
+             ;; page lists.
+             (dtm/fetch-shared-files team-id)
              (ev/event {::ev/name "import-template-finish"
                         ::ev/origin "dashboard"
                         :template (:name template)
@@ -131,13 +146,53 @@
        [:> icon* {:icon-id i/add
                   :class (stl/css :download-icon)}]]]]))
 
+(mf/defc library-catalog*
+  "All the built-in libraries, for the libraries page. The team's own
+  libraries are the files it shares, so a new team has none to list."
+  [{:keys [team-id default-project-id]}]
+  (let [templates (mf/deref builtin-templates)
+        templates (mf/with-memo [templates]
+                    (remove-onboarding-templates templates))
+
+        on-import
+        (mf/use-fn
+         (mf/deps team-id default-project-id)
+         (fn [template _event]
+           ;; Naming the project keeps the user on the libraries page when
+           ;; the import ends.
+           (import-template! template team-id default-project-id default-project-id
+                             "dashboard-libraries")))]
+
+    (mf/with-effect []
+      (st/emit! (dd/fetch-builtin-templates)))
+
+    (when (seq templates)
+      [:section {:class (stl/css :library-catalog)
+                 :aria-labelledby "library-catalog-title"
+                 :data-testid "library-catalog"}
+       [:> heading* {:level 2
+                     :id "library-catalog-title"
+                     :typography t/title-medium
+                     :class (stl/css :library-catalog-title)}
+        (tr "dashboard.libraries-and-templates")]
+       [:> text* {:as "p"
+                  :typography t/body-medium
+                  :class (stl/css :library-catalog-description)}
+        (tr "dashboard.libraries-and-templates.description")]
+       [:div {:class (stl/css :library-catalog-grid)}
+        (for [[index item] (d/enumerate templates)]
+          [:> card-item* {:key (:id item)
+                          :item item
+                          :index index
+                          :is-visible true
+                          :collapsed false
+                          :on-import on-import}])]])))
+
 (mf/defc templates-section*
   [{:keys [default-project-id profile project-id team-id]}]
   (let [templates   (mf/deref builtin-templates)
         templates   (mf/with-memo [templates]
-                      (filterv #(and
-                                 (not= (:id %) "welcome")
-                                 (not= (:id %) "tutorial-for-beginners")) templates))
+                      (remove-onboarding-templates templates))
 
         route       (mf/deref refs/route)
         route-name  (get-in route [:data :name])

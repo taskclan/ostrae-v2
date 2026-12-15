@@ -141,7 +141,8 @@
 
        :dashboard-libraries
        [:> libraries-page* {:team team
-                            :default-project default-project}]
+                            :default-project default-project
+                            :show-templates show-templates?}]
 
        :dashboard-members
        [:> team-members-page* {:team team :profile profile}]

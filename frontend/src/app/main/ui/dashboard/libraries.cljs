@@ -13,6 +13,7 @@
    [app.main.refs :as refs]
    [app.main.store :as st]
    [app.main.ui.dashboard.grid :refer [grid*]]
+   [app.main.ui.dashboard.templates :refer [library-catalog*]]
    [app.main.ui.ds.foundations.typography :as t]
    [app.main.ui.ds.foundations.typography.heading :refer [heading*]]
    [app.main.ui.hooks :as hooks]
@@ -29,7 +30,7 @@
              st/state))
 
 (mf/defc libraries-page*
-  [{:keys [team default-project]}]
+  [{:keys [team default-project show-templates]}]
   (let [files
         (mf/deref refs/shared-files)
 
@@ -77,10 +78,16 @@
 
      [:section {:class (stl/css :dashboard-container :no-bg :dashboard-shared)
                 :ref rowref}
-      [:> grid* {:files files
-                 :selected-files selected-files
-                 :project default-project
-                 :origin :libraries
-                 :limit limit
-                 :can-edit can-edit}]]]))
+      [:div {:class (stl/css-case :team-libraries true
+                                  :is-followed show-templates)}
+       [:> grid* {:files files
+                  :selected-files selected-files
+                  :project default-project
+                  :origin :libraries
+                  :limit limit
+                  :can-edit can-edit}]]
+
+      (when ^boolean show-templates
+        [:> library-catalog* {:team-id team-id
+                              :default-project-id (:id default-project)}])]]))
 
