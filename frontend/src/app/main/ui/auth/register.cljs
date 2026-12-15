@@ -203,13 +203,16 @@
 
 (mf/defc register-methods*
   [{:keys [params hide-separator on-success-callback]}]
-  [:*
-   (when login/show-sso-login-buttons?
-     [:> login/sso-buttons* {:params params}])
-   (when (or login/show-sso-login-buttons? (false? hide-separator))
-     [:hr {:class (stl/css :separator)}])
-   (when (contains? cf/flags :login-with-password)
-     [:> register-form* {:params params :on-success-callback on-success-callback}])])
+  (let [[pending set-pending] (login/use-pending-login)]
+    [:*
+     (when login/show-sso-login-buttons?
+       [:> login/sso-buttons* {:params params
+                               :pending pending
+                               :on-pending-change set-pending}])
+     (when (or login/show-sso-login-buttons? (false? hide-separator))
+       [:hr {:class (stl/css :separator)}])
+     (when (contains? cf/flags :login-with-password)
+       [:> register-form* {:params params :on-success-callback on-success-callback}])]))
 
 (mf/defc register-page*
   [{:keys [params]}]

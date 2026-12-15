@@ -21,11 +21,14 @@
    [app.main.ui.components.link :as lk]
    [app.main.ui.ds.foundations.assets.raw-svg :refer [raw-svg*] :as raw-icons]
    [app.main.ui.ds.notifications.context-notification :refer [context-notification*]]
+   [app.main.ui.ds.product.loader :refer [loader*]]
    [app.util.dom :as dom]
    [app.util.i18n :refer [tr]]
    [app.util.storage :as s]
+   [app.util.timers :as ts]
    [beicon.v2.core :as rx]
    [cuerdas.core :as str]
+   [goog.events :as events]
    [rumext.v2 :as mf]))
 
 (def ^:const show-sso-login-buttons?
@@ -58,10 +61,60 @@
   (binding [s/*sync* true]
     (swap! s/session dissoc :login-redirect)))
 
+(def ^:private login-timeout
+  "Milliseconds after which the login buttons can be used again, for the
+  failures that don't reach the form: the requests that follow a correct
+  login report their errors on their own."
+  30000)
+
+(defn use-pending-login
+  "State of the login in progress, as `[pending set-pending]`. `pending`
+  is the method the user chose (\"password\", \"ldap\" or the SSO provider)
+  and nil when there is none."
+  []
+  (let [pending*    (mf/use-state nil)
+        pending     (deref pending*)
+        set-pending (mf/use-fn #(reset! pending* %))]
+
+    (mf/with-effect [pending]
+      (when (some? pending)
+        (let [timer (ts/schedule login-timeout #(reset! pending* nil))]
+          (partial ts/dispose! timer))))
+
+    ;; The browser can restore the page as it was when the user comes back
+    ;; from the SSO provider.
+    (mf/with-effect []
+      (let [key (events/listen js/window "pageshow" #(reset! pending* nil))]
+        (partial events/unlistenByKey key)))
+
+    [pending set-pending]))
+
 (defn- login-with-sso
-  [provider params]
-  (let [params (assoc params :provider provider)]
+  [provider params on-pending-change]
+  (let [params (-> (assoc params :provider provider)
+                   (with-meta {:on-error #(on-pending-change nil)}))]
+    (on-pending-change provider)
     (st/emit! (da/login-with-sso params))))
+
+(mf/defc login-loader*
+  "Decorative: the button label already says that the login is running."
+  {::mf/private true}
+  []
+  [:span {:aria-hidden true
+          :class (stl/css :login-loader)}
+   [:> loader* {:width 20}]])
+
+(mf/defc login-button*
+  {::mf/private true}
+  [{:keys [label ^boolean loading] :rest props}]
+  (let [props (mf/spread-props props {:label label
+                                      :aria-busy (when loading true)
+                                      :class (stl/css :form-submit-btn)})]
+    [:> fm/submit-button* props
+     (when loading
+       [:span {:class (stl/css :login-progress)}
+        [:> login-loader*]
+        (tr "auth.logging-in")])]))
 
 (def ^:private schema:login-form
   [:map {:title "LoginForm"}
@@ -71,7 +124,8 @@
     [:string {:min 1}]]])
 
 (mf/defc login-form*
-  [{:keys [params handle-redirect on-success-callback on-recovery-request origin hide-recovery-link] :as props}]
+  [{:keys [params handle-redirect on-success-callback on-recovery-request origin hide-recovery-link
+           pending on-pending-change]}]
   (let [initial (mf/with-memo [params] params)
 
         form    (fm/use-form :schema schema:login-form
@@ -86,6 +140,7 @@
 
         on-error
         (fn [cause]
+          (on-pending-change nil)
           (let [cause (ex-data cause)]
             (cond
               (and (= :restriction (:type cause))
@@ -135,9 +190,10 @@
 
         on-submit
         (mf/use-fn
-         (mf/deps show-password-field? params)
+         (mf/deps show-password-field? params on-pending-change)
          (fn [form _event]
            (reset! error nil)
+           (on-pending-change "password")
 
            (let [data (:clean-data @form)]
              (if show-password-field?
@@ -155,18 +211,21 @@
                                   (rx/of nil)))
                       (rx/subs! (fn [sso-provider-id]
                                   (if sso-provider-id
-                                    (let [params {:provider sso-provider-id}]
-                                      (st/emit! (da/login-with-sso params)))
-                                    (reset! show-password-field* true))))))))))
+                                    (login-with-sso sso-provider-id {}
+                                                    #(on-pending-change (when % "password")))
+                                    (do
+                                      (on-pending-change nil)
+                                      (reset! show-password-field* true)))))))))))
 
         on-submit-ldap
         (mf/use-fn
-         (mf/deps form)
+         (mf/deps form on-pending-change)
          (fn [event]
            (dom/prevent-default event)
            (dom/stop-propagation event)
 
            (reset! error nil)
+           (on-pending-change "ldap")
            (let [params (:clean-data @form)
                  params (with-meta params
                           {:on-error on-error
@@ -219,14 +278,16 @@
       [:div {:class (stl/css :form-submit-buttons)}
        (when (or (contains? cf/flags :login)
                  (contains? cf/flags :login-with-password))
-         [:> fm/submit-button* {:label (tr "labels.continue")
-                                :data-testid "login-submit"
-                                :class (stl/css :form-submit-btn)}])
+         [:> login-button* {:label (tr "labels.continue")
+                            :data-testid "login-submit"
+                            :disabled (some? pending)
+                            :loading (= pending "password")}])
 
        (when (contains? cf/flags :login-with-ldap)
-         [:> fm/submit-button* {:label (tr "auth.login-with-ldap-submit")
-                                :class (stl/css :form-submit-btn)
-                                :on-click on-submit-ldap}])]]]))
+         [:> login-button* {:label (tr "auth.login-with-ldap-submit")
+                            :disabled (some? pending)
+                            :loading (= pending "ldap")
+                            :on-click on-submit-ldap}])]]]))
 
 (defn- taskclan-oidc?
   "Check if the configured OIDC provider is Taskclan, by its label."
@@ -240,71 +301,80 @@
   (mf/html
    [:> raw-svg* {:id id :class (stl/css :sso-icon)}]))
 
+(mf/defc sso-button*
+  {::mf/private true}
+  [{:keys [provider icon label params pending on-pending-change]}]
+  (let [loading  (= pending provider)
+        on-click (mf/use-fn
+                  (mf/deps provider params on-pending-change)
+                  #(login-with-sso provider params on-pending-change))]
+    [:> bl/button-link* {:on-click on-click
+                         :icon (if loading
+                                 (mf/html [:> login-loader*])
+                                 (raw-icon icon))
+                         :label (if loading (tr "auth.logging-in") label)
+                         :disabled (some? pending)
+                         :loading loading
+                         :class (stl/css :sso-btn)}]))
+
 (mf/defc sso-buttons*
-  [{:keys [params] :as props}]
-  (let [login-with-google
-        (mf/use-fn
-         (mf/deps params)
-         #(login-with-sso "google" params))
+  "`pending` and `on-pending-change` come from `use-pending-login`."
+  [{:keys [params pending on-pending-change]}]
+  [:div {:class (stl/css :sso-row)}
+   (when (contains? cf/flags :login-with-google)
+     [:> sso-button* {:provider "google"
+                      :icon raw-icons/brand-google
+                      :label (tr "auth.login-with-google-submit")
+                      :params params
+                      :pending pending
+                      :on-pending-change on-pending-change}])
 
-        login-with-github
-        (mf/use-fn
-         (mf/deps params)
-         #(login-with-sso "github" params))
+   (when (contains? cf/flags :login-with-github)
+     [:> sso-button* {:provider "github"
+                      :icon raw-icons/brand-github
+                      :label (tr "auth.login-with-github-submit")
+                      :params params
+                      :pending pending
+                      :on-pending-change on-pending-change}])
 
-        login-with-gitlab
-        (mf/use-fn
-         (mf/deps params)
-         #(login-with-sso "gitlab" params))
+   (when (contains? cf/flags :login-with-gitlab)
+     [:> sso-button* {:provider "gitlab"
+                      :icon raw-icons/brand-gitlab
+                      :label (tr "auth.login-with-gitlab-submit")
+                      :params params
+                      :pending pending
+                      :on-pending-change on-pending-change}])
 
-        login-with-oidc
-        (mf/use-fn
-         (mf/deps params)
-         #(login-with-sso "oidc" params))]
-
-    [:div {:class (stl/css :sso-row)}
-     (when (contains? cf/flags :login-with-google)
-       [:> bl/button-link* {:on-click login-with-google
-                            :icon (raw-icon raw-icons/brand-google)
-                            :label (tr "auth.login-with-google-submit")
-                            :class (stl/css :sso-btn)}])
-
-     (when (contains? cf/flags :login-with-github)
-       [:> bl/button-link* {:on-click login-with-github
-                            :icon (raw-icon raw-icons/brand-github)
-                            :label (tr "auth.login-with-github-submit")
-                            :class (stl/css :sso-btn)}])
-
-     (when (contains? cf/flags :login-with-gitlab)
-       [:> bl/button-link* {:on-click login-with-gitlab
-                            :icon (raw-icon raw-icons/brand-gitlab)
-                            :label (tr "auth.login-with-gitlab-submit")
-                            :class (stl/css :sso-btn)}])
-
-     (when (contains? cf/flags :login-with-oidc)
-       [:> bl/button-link* {:on-click login-with-oidc
-                            :icon (raw-icon (if (taskclan-oidc?)
-                                              raw-icons/brand-taskclan
-                                              raw-icons/brand-openid))
-                            :label (or (not-empty cf/oidc-name) (tr "auth.login-with-oidc-submit"))
-                            :class (stl/css :sso-btn)}])]))
+   (when (contains? cf/flags :login-with-oidc)
+     [:> sso-button* {:provider "oidc"
+                      :icon (if (taskclan-oidc?)
+                              raw-icons/brand-taskclan
+                              raw-icons/brand-openid)
+                      :label (or (not-empty cf/oidc-name) (tr "auth.login-with-oidc-submit"))
+                      :params params
+                      :pending pending
+                      :on-pending-change on-pending-change}])])
 
 (mf/defc login-dialog*
   [{:keys [params] :as props}]
-  [:*
-   (when show-sso-login-buttons?
-     [:*
-      [:> sso-buttons* {:params params}]
+  (let [[pending set-pending] (use-pending-login)]
+    [:*
+     (when show-sso-login-buttons?
+       [:*
+        [:> sso-buttons* {:params params
+                          :pending pending
+                          :on-pending-change set-pending}]
 
-      (when (or (contains? cf/flags :login)
-                (contains? cf/flags :login-with-password)
-                (contains? cf/flags :login-with-ldap))
-        [:hr {:class (stl/css :separator)}])])
+        (when (or (contains? cf/flags :login)
+                  (contains? cf/flags :login-with-password)
+                  (contains? cf/flags :login-with-ldap))
+          [:hr {:class (stl/css :separator)}])])
 
-   (when (or (contains? cf/flags :login)
-             (contains? cf/flags :login-with-password)
-             (contains? cf/flags :login-with-ldap))
-     [:> login-form* props])])
+     (when (or (contains? cf/flags :login)
+               (contains? cf/flags :login-with-password)
+               (contains? cf/flags :login-with-ldap))
+       [:> login-form* (mf/spread-props props {:pending pending
+                                               :on-pending-change set-pending})])]))
 
 (mf/defc login-page*
   [{:keys [params]}]
