@@ -122,6 +122,8 @@ COPY --from=build --chown=penpot:penpot /home/penpot/dist-backend /opt/penpot/ba
 COPY --from=build --chown=penpot:penpot /home/penpot/dist-exporter /opt/penpot/exporter/
 COPY --from=build --chown=penpot:penpot /home/penpot/dist-mcp /opt/penpot/mcp/
 COPY docker/cloud/start.sh /opt/penpot/start.sh
+# The marketing landing page, served on OSTRAE_LANDING_HOST (see start.sh).
+COPY landing /opt/penpot/landing
 
 # Production dependencies of the exporter (with its Chromium) and the MCP
 # server, installed with the pnpm the build used. The copied app files are
