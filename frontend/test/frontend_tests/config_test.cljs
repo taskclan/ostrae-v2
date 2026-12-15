@@ -12,6 +12,7 @@
 
 (def ^:private apply-devenv-defaults @#'cf/apply-devenv-defaults)
 (def ^:private resolve-public-uri @#'cf/resolve-public-uri)
+(def ^:private parse-zendesk-widget-key @#'cf/parse-zendesk-widget-key)
 
 (t/deftest public-uri-uses-only-a-configured-alternate-origin
   (let [base    "https://primary.example:8443/penpot"
@@ -78,3 +79,13 @@
   (t/testing "outside devenv, no default is injected and the flags defaults apply"
     (t/is (contains? (flags/parse flags/default (apply-devenv-defaults false []))
                      :admin-console))))
+
+(t/deftest zendesk-widget-key-is-read-from-the-global-config
+  (t/is (= "widget-key"
+           (parse-zendesk-widget-key #js {:penpotZendeskWidgetKey " widget-key "}))))
+
+(t/deftest zendesk-widget-key-is-nil-when-missing
+  (t/is (nil? (parse-zendesk-widget-key #js {}))))
+
+(t/deftest zendesk-widget-key-is-nil-when-blank
+  (t/is (nil? (parse-zendesk-widget-key #js {:penpotZendeskWidgetKey "  "}))))

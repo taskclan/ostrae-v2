@@ -206,6 +206,7 @@
    [frontend-tests.ui.kin-panel-events-test]
    [frontend-tests.ui.layout-container-multiple-test]
    [frontend-tests.ui.layout-item-sizing-test]
+   [frontend-tests.ui.library-catalog-test]
    [frontend-tests.ui.login-test]
    [frontend-tests.ui.mcp-authorize-test]
    [frontend-tests.ui.measurements-test]
@@ -225,6 +226,7 @@
    [frontend-tests.ui.stroke-menu-test]
    [frontend-tests.ui.subscription-dashboard-test]
    [frontend-tests.ui.subscription-test]
+   [frontend-tests.ui.support-chat-test]
    [frontend-tests.ui.team-container-test]
    [frontend-tests.ui.template-gallery-test]
    [frontend-tests.ui.text-attrs-multiple-test]
@@ -478,6 +480,7 @@
    'frontend-tests.ui.jobs-progress-test
    'frontend-tests.ui.layout-container-multiple-test
    'frontend-tests.ui.layout-item-sizing-test
+   'frontend-tests.ui.library-catalog-test
    'frontend-tests.ui.login-test
    'frontend-tests.ui.measurements-test
    'frontend-tests.ui.measures-menu-props-test
@@ -499,6 +502,7 @@
    'frontend-tests.ui.stroke-menu-test
    'frontend-tests.ui.subscription-dashboard-test
    'frontend-tests.ui.subscription-test
+   'frontend-tests.ui.support-chat-test
    'frontend-tests.ui.team-container-test
    'frontend-tests.ui.text-attrs-multiple-test
    'frontend-tests.ui.text-styles-test

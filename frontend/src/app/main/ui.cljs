@@ -26,6 +26,7 @@
    [app.main.ui.onboarding.questions :refer [questions-modal]]
    [app.main.ui.onboarding.team-choice :refer [onboarding-team-modal*]]
    [app.main.ui.static :as static]
+   [app.main.ui.support-chat :refer [support-chat*]]
    [app.util.dom :as dom]
    [app.util.modules :as mod]
    [app.util.theme :as theme]
@@ -236,6 +237,7 @@
 
     [:& (mf/provider ctx/current-route) {:value route}
      [:& (mf/provider ctx/current-profile) {:value profile}
+      [:> support-chat* {:route route}]
       (if edata
         [:> static/exception-page* {:data edata :route route}]
         [:> error-boundary* {:fallback static/exception-page*}

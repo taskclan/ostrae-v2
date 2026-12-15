@@ -14,3 +14,13 @@
   inline-size: 100%;
   border-block-start: $b-1 solid var(--color-background-quaternary);
 }
+
+.team-libraries {
+  block-size: 100%;
+
+  // The grid fills the height of its parent. With the catalog after it, it
+  // takes only the height of its files, so the catalog stays in view.
+  &.is-followed {
+    block-size: auto;
+  }
+}
