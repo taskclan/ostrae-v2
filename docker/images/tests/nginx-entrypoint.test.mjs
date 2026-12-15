@@ -31,6 +31,7 @@ function renderFiles(t, extraEnv = {}) {
   return {
     config: readFileSync(configPath, "utf8"),
     nginx: readFileSync(join(root, "etc/nginx/nginx.conf"), "utf8"),
+    headers: readFileSync(join(root, "etc/nginx/nginx-security-headers.conf"), "utf8"),
   };
 }
 
@@ -83,3 +84,24 @@ test("an unknown asset redirect mode stops the container", (t) => {
   assert.throws(() => renderFiles(t, { PENPOT_ASSETS_REDIRECT_MODE: "direct" }),
                 (error) => error.status === 1 && /invalid PENPOT_ASSETS_REDIRECT_MODE 'direct'/.test(String(error.stderr)));
 });
+
+const zendeskOrigin = /zendesk|zdassets/;
+
+test("config.js stores the Zendesk widget key", (t) => {
+  const result = renderFiles(t, { PENPOT_ZENDESK_WIDGET_KEY: "widget-key" });
+  assert.equal(result.config, `${config}var penpotZendeskWidgetKey = "widget-key";\n`);
+});
+
+test("the content policy allows Zendesk when the widget key is set", (t) => {
+  const { headers } = renderFiles(t, { PENPOT_ZENDESK_WIDGET_KEY: "widget-key" });
+  assert.match(headers, /script-src [^;]*https:\/\/static\.zdassets\.com https:\/\/\*\.zendesk\.com/);
+  assert.match(headers, /connect-src [^;]*wss:\/\/\*\.zendesk\.com/);
+});
+
+for (const [name, env] of [["unset", {}], ["empty", { PENPOT_ZENDESK_WIDGET_KEY: "" }]]) {
+  test(`Zendesk is absent from the config and the content policy when the key is ${name}`, (t) => {
+    const result = renderFiles(t, env);
+    assert.equal(result.config, config);
+    assert.doesNotMatch(result.headers, zendeskOrigin);
+  });
+}
