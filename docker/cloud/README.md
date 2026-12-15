@@ -29,6 +29,7 @@ uploaded files must live outside it.
 | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | The R2 bucket's S3 API token. |
 | `PENPOT_ADMIN_CONSOLE_URI`, `PENPOT_ADMIN_CONSOLE_SHARED_KEY` | The engine's Nitrate API, `<engine>/api/ostrae-v2/nitrate/`, and its shared key (= the engine's `OSTRAE_V2_ADMIN_CONSOLE_SHARED_KEY`). |
 | `PENPOT_OIDC_BASE_URI`, `PENPOT_OIDC_CLIENT_ID`, `PENPOT_OIDC_CLIENT_SECRET`, `PENPOT_OIDC_NAME` | Sign in with Taskclan. The base URI is the engine's issuer **with a trailing slash**, `<engine>/api/ostrae-v2/oidc/`: without it the discovery URL loses `oidc` and the provider is not configured. Name it `Taskclan`. |
+| `OSTRAE_LANDING_HOST` | Optional host for the landing page (`landing/`), e.g. `ostrae.ai` with the app at `app.ostrae.ai`. Other paths on it redirect to `PENPOT_PUBLIC_URI`. Requests to `*.taskclan.app` redirect there too when the public host is a custom domain. |
 | `PENPOT_VIDEO_ML_RUNPOD_*` | Optional GPU cut-outs; see `experiments/video/gpu-worker/README.md`. |
 
 The `/admin-console` location in Penpot's nginx config is removed at start:
