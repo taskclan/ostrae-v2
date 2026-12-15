@@ -23,6 +23,10 @@
   transition: all 0.4s;
   text-decoration: none !important;
   block-size: $sz-40;
+
+  &[aria-disabled="true"] {
+    cursor: default;
+  }
 }
 
 .logo {

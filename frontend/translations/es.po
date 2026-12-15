@@ -41,6 +41,10 @@ msgstr "¿Olvidaste tu contraseña?"
 msgid "auth.fullname"
 msgstr "Nombre completo"
 
+#: src/app/main/ui/auth/login.cljs
+msgid "auth.logging-in"
+msgstr "Iniciando sesión…"
+
 #: src/app/main/ui/auth/login.cljs:295
 msgid "auth.login-account-title"
 msgstr "Entrar en mi cuenta"

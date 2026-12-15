@@ -11,8 +11,9 @@
    [rumext.v2 :as mf]))
 
 (mf/defc button-link*
-  [{:keys [on-click icon label class]}]
-  (let [on-key-down (mf/use-fn
+  [{:keys [on-click icon label class ^boolean disabled ^boolean loading]}]
+  (let [on-click    (when-not disabled on-click)
+        on-key-down (mf/use-fn
                      (mf/deps on-click)
                      (fn [event]
                        (when (kbd/enter? event)
@@ -20,7 +21,9 @@
                            (on-click event)))))]
     [:a
      {:class [class  (stl/css :button)]
-      :tab-index "0"
+      :tab-index (if disabled "-1" "0")
+      :aria-disabled (when disabled true)
+      :aria-busy (when loading true)
       :on-click on-click
       :on-key-down on-key-down}
      icon

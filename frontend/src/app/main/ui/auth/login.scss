@@ -34,6 +34,17 @@
   gap: var(--sp-s);
 }
 
+.login-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-s);
+}
+
+.login-loader {
+  display: inline-flex;
+  line-height: 0; // the svg is inline: without this it sits above the center
+}
+
 .sso-icon {
   max-inline-size: px2rem(26);
   max-block-size: px2rem(26);
@@ -62,6 +73,23 @@
     --button-bg-color: var(--color-background-quaternary);
     --button-fg-color: var(--color-foreground-primary);
   }
+
+  &[aria-disabled="true"] {
+    --button-bg-color: var(--color-background-quaternary);
+    --button-fg-color: var(--color-foreground-disabled);
+  }
+
+  &[aria-busy="true"] {
+    --button-fg-color: var(--color-foreground-primary);
+  }
+}
+
+.sso-btn[aria-disabled="true"] .sso-icon {
+  opacity: 0.4;
+}
+
+.form-submit-btn[aria-busy="true"] {
+  --button-fg-color: var(--color-foreground-primary);
 }
 
 .register-row {

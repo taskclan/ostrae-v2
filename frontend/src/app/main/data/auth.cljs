@@ -229,7 +229,9 @@
    [:provider [:or :string ::sm/uuid]]])
 
 (defn login-with-sso
-  "Start the SSO flow"
+  "Start the SSO flow. An `:on-error` function in the metadata of
+  `params` is called with the cause when the flow can't start; the error
+  is reported to the user here in any case."
   [params]
   (assert (sm/check schema:login-with-sso params))
   (ptk/reify ::login-with-sso
@@ -244,6 +246,8 @@
                                  :hint "unexpected response from OIDC method"
                                  :resp (pr-str rsp)))))
            (rx/catch (fn [cause]
+                       (when-let [on-error (:on-error (meta params))]
+                         (on-error cause))
                        (let [{:keys [type code] :as error} (ex-data cause)]
                          (if (and (= type :restriction)
                                   (= code :provider-not-configured))
