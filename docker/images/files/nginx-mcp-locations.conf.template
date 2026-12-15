@@ -13,11 +13,16 @@ location /mcp/stream {
 }
 
 # Kin panel: chat turns stream back as server-sent events, so no buffering.
-location ~ ^/mcp/kin/(status|chat)$ {
-    set $mcp_kin_backend $PENPOT_MCP_URI/kin/$1;
-    proxy_pass $mcp_kin_backend;
-    proxy_http_version 1.1;
-    proxy_buffering off;
-    proxy_cache off;
-    proxy_read_timeout 600s;
+# A `^~` prefix location, so the frontend's nested catch-all regex in
+# `location /` (which redirects unknown two-segment paths to /404) never wins.
+location ^~ /mcp/kin/ {
+    location ~ ^/mcp/kin/(status|chat|templates|templates/use)$ {
+        set $mcp_kin_backend $PENPOT_MCP_URI/kin/$1;
+        proxy_pass $mcp_kin_backend;
+        proxy_http_version 1.1;
+        proxy_buffering off;
+        proxy_cache off;
+        proxy_read_timeout 600s;
+    }
+    return 404;
 }
