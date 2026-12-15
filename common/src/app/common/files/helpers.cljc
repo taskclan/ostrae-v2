@@ -673,9 +673,13 @@
   [data lookup-index]
   (letfn [(process-map-form [form]
             (cond-> form
-              ;; Relink image shapes
+              ;; Relink the image of a shape's metadata: image shapes, and
+              ;; any other shape that still carries one (the same set that
+              ;; `collect-shape-media-refs` exports), so an imported file
+              ;; does not keep the ids of the file it was exported from
               (and (map? (:metadata form))
-                   (= :image (:type form)))
+                   (some? (:type form))
+                   (uuid? (get-in form [:metadata :id])))
               (update-in [:metadata :id] lookup-index)
 
               ;; Relink paths with fill image
