@@ -166,6 +166,28 @@
   visibility: visible;
 }
 
+.library-catalog {
+  padding: var(--sp-xxl) var(--sp-xl);
+}
+
+.library-catalog-title,
+.library-catalog-description {
+  color: var(--color-foreground-primary);
+  margin: 0;
+}
+
+.library-catalog-description {
+  margin-block-start: var(--sp-s);
+}
+
+.library-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, px2rem(276));
+
+  // The cards center their content: line the first one up with the title.
+  margin-inline-start: calc(-1 * var(--sp-l));
+}
+
 .card-container {
   width: px2rem(276);
   margin-block-start: var(--sp-xl);
