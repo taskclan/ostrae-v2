@@ -91,6 +91,23 @@ else
   rm -f /etc/nginx/overrides/server.d/landing-host.conf
 fi
 
+# Stored files. Taskclan Cloud runs on Cloudflare, which refuses requests
+# from inside its network to R2's S3 API endpoint (error 1000), so nginx
+# cannot stream them: the browser follows the backend's redirect and fetches
+# them from R2 itself. That needs the R2 bucket's CORS policy to allow GET
+# from PENPOT_PUBLIC_URI, and the endpoint's origin in the CSP.
+if [[ "${PENPOT_OBJECTS_STORAGE_BACKEND:-}" == "s3" ]]; then
+  export PENPOT_ASSETS_REDIRECT_MODE=${PENPOT_ASSETS_REDIRECT_MODE:-client}
+fi
+if [[ "${PENPOT_ASSETS_REDIRECT_MODE:-}" == "client" && -n "${PENPOT_OBJECTS_STORAGE_S3_ENDPOINT:-}" ]]; then
+  storage_origin=$(python3 -c 'import os; from urllib.parse import urlsplit; u = urlsplit(os.environ["PENPOT_OBJECTS_STORAGE_S3_ENDPOINT"]); print(f"{u.scheme}://{u.netloc}" if u.scheme and u.netloc else "")')
+  if [[ -n "$storage_origin" ]]; then
+    export PENPOT_CSP_IMG_SRC_EXTRA="${PENPOT_CSP_IMG_SRC_EXTRA:+$PENPOT_CSP_IMG_SRC_EXTRA }$storage_origin"
+    export PENPOT_CSP_CONNECT_SRC_EXTRA="${PENPOT_CSP_CONNECT_SRC_EXTRA:+$PENPOT_CSP_CONNECT_SRC_EXTRA }$storage_origin"
+    export PENPOT_CSP_FONT_SRC_EXTRA="${PENPOT_CSP_FONT_SRC_EXTRA:+$PENPOT_CSP_FONT_SRC_EXTRA }$storage_origin"
+  fi
+fi
+
 pids=()
 
 (cd /opt/penpot/backend && exec ./run.sh) &

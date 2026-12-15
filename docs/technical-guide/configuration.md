@@ -991,6 +991,23 @@ PENPOT_OBJECTS_STORAGE_S3_ENDPOINT: <endpoint-uri>
 These settings are equally useful if you have a Minio storage system.
 </p>
 
+By default the frontend's nginx follows the backend's redirect to a signed
+URL of the bucket and streams the file, so the browser only talks to Penpot.
+When nginx cannot reach the bucket (a deployment running on Cloudflare
+cannot fetch the S3 API endpoint of R2, for instance), let the browser fetch
+the file itself:
+
+```bash
+# Frontend
+PENPOT_ASSETS_REDIRECT_MODE: client   # proxy (default) | client
+PENPOT_CSP_IMG_SRC_EXTRA: <bucket-origin>
+PENPOT_CSP_CONNECT_SRC_EXTRA: <bucket-origin>
+PENPOT_CSP_FONT_SRC_EXTRA: <bucket-origin>
+```
+
+The bucket then needs a CORS rule allowing `GET` and `HEAD` from the origin
+of `PENPOT_PUBLIC_URI`; without it images and fonts fail to load.
+
 ### File Data Storage
 
 __Since version 2.11.0__

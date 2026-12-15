@@ -8,7 +8,9 @@
   "The file exportation API and events"
   (:require
    [app.common.data :as d]
+   [app.common.media :as cm]
    [app.common.schema :as sm]
+   [app.common.uri :as u]
    [app.main.data.event :as ev]
    [app.main.data.jobs :as dj]
    [app.main.data.modal :as modal]
@@ -78,6 +80,14 @@
                  (rx/reduce conj [])
                  (rx/map (partial show-export-dialog team-id))))))))))
 
+(defn- download-uri
+  "The artifact uri asking the backend to name the download after the
+  file: the artifact is served from the object store, another origin,
+  where the browser ignores the name the download link gives it."
+  [uri file]
+  (let [filename (str (:name file) (cm/mtype->extension "application/penpot"))]
+    (some-> uri (u/add-query-param :filename filename) str)))
+
 (defn- export-file
   "One file, one job: the file is exported on its own, so a failure does
   not touch the others, and the artifact is read from the result of the
@@ -104,7 +114,7 @@
                                       (cond
                                         (= "completed" status)
                                         (rx/of {:file-id  (:id file)
-                                                :uri      (:resource-uri result)
+                                                :uri      (download-uri (:resource-uri result) file)
                                                 :filename (:name file)
                                                 :size     (:size result)})
 
