@@ -67,6 +67,30 @@ else
   rm -f /etc/nginx/overrides/server.d/canonical-host.conf
 fi
 
+# The landing page (landing/ in the repo) on its own host, e.g. ostrae.ai
+# while the app is at app.ostrae.ai. On that host only the page and its
+# files are served; any other path (an old app link, the API) redirects to
+# the same path on PENPOT_PUBLIC_URI. Unset: no landing page.
+if [[ -n "${OSTRAE_LANDING_HOST:-}" ]]; then
+  cat > /etc/nginx/overrides/server.d/landing-host.conf <<NGINX
+set \$ostrae_landing "";
+if (\$host = "${OSTRAE_LANDING_HOST}") { set \$ostrae_landing "1"; }
+if (\$uri = /readyz) { set \$ostrae_landing ""; }
+set \$ostrae_landing_req "\$ostrae_landing:\$uri:\$args";
+if (\$ostrae_landing_req ~ "^1:/(index\\.html)?:\$") { rewrite ^ /__landing/index.html last; }
+if (\$ostrae_landing_req ~ "^1:/(styles\\.css|assets/[A-Za-z0-9._-]+):") { rewrite ^/(.*)\$ /__landing/\$1 last; }
+if (\$ostrae_landing = "1") { return 301 ${public_origin}\$request_uri; }
+
+location ^~ /__landing/ {
+    internal;
+    alias /opt/penpot/landing/;
+    include /etc/nginx/nginx-security-headers.conf;
+}
+NGINX
+else
+  rm -f /etc/nginx/overrides/server.d/landing-host.conf
+fi
+
 pids=()
 
 (cd /opt/penpot/backend && exec ./run.sh) &
