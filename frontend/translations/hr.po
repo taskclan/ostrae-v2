@@ -5593,7 +5593,7 @@ msgstr "Otvori izbornik verzije"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr "Ako želite povećati ovo ograničenje, pišite nam na [support@ostrae.ai](%s)"
+msgstr "Ako želite povećati ovo ograničenje, pišite nam na [support@taskclan.com](%s)"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"

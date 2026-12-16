@@ -7842,7 +7842,7 @@ msgstr "פתיחת תפריט גרסאות"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr "כדי להגדיל את המגבלה הזאת, נא לכתוב אלינו לכתובת [support@ostrae.ai](%s)"
+msgstr "כדי להגדיל את המגבלה הזאת, נא לכתוב אלינו לכתובת [support@taskclan.com](%s)"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"

@@ -4925,7 +4925,7 @@ msgstr "Abrir menu de versão"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr "Se você gostaria de aumentar esse limite, nos envie um email para [support@ostrae.ai](%s)"
+msgstr "Se você gostaria de aumentar esse limite, nos envie um email para [support@taskclan.com](%s)"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"

@@ -9482,7 +9482,7 @@ msgstr "Öppna versionsmenyn"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr "Om du vill höja denna gräns kan du skriva till oss på [support@ostrae.ai](%s)"
+msgstr "Om du vill höja denna gräns kan du skriva till oss på [support@taskclan.com](%s)"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"

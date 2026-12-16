@@ -7025,7 +7025,7 @@ msgstr "버전 메뉴 열기"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr "이 제한을 늘리고 싶으시면, [support@ostrae.ai](%s)으로 문의하세요"
+msgstr "이 제한을 늘리고 싶으시면, [support@taskclan.com](%s)으로 문의하세요"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"

@@ -9411,7 +9411,7 @@ msgstr "Открыть версии"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr "Если вы хотите увеличить этот лимит, напишите нам на [support@ostrae.ai](%s)"
+msgstr "Если вы хотите увеличить этот лимит, напишите нам на [support@taskclan.com](%s)"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"

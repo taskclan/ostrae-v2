@@ -9540,7 +9540,7 @@ msgstr "Versie-menu openen"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr "Als je deze limiet wilt verhogen, schrijf ons dan op [support@ostrae.ai](%s)"
+msgstr "Als je deze limiet wilt verhogen, schrijf ons dan op [support@taskclan.com](%s)"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"

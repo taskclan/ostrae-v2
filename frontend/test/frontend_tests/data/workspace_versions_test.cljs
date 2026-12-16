@@ -18,6 +18,7 @@
    [app.main.refs :as refs]
    [app.main.repo :as rp]
    [app.main.ui.workspace.sidebar.versions :as versions-ui]
+   [app.util.i18n :as i18n]
    [app.util.timers :as tm]
    [beicon.v2.core :as rx]
    [cljs.test :as t :include-macros true]
@@ -369,3 +370,9 @@
     (t/is (= :update-file-snapshot cmd))
     (t/is (= version-id (:id params)))
     (t/is (= file-id (:file-id params)))))
+
+(t/deftest limit-notice-links-to-an-email-for-support
+  (with-redefs [cf/flags (disj cf/flags :subscriptions)
+                i18n/tr  (fn ([code] [code]) ([code & args] (into [code] args)))]
+    (t/is (= ["workspace.versions.warning.subtext" "mailto:support@taskclan.com"]
+             (@#'versions-ui/get-versions-warning-subtext {})))))

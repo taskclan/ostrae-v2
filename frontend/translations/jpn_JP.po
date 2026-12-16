@@ -9127,7 +9127,7 @@ msgstr "バージョンメニューを開く"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr "この上限を引き上げたい場合は、[support@ostrae.ai](%s)までご連絡ください"
+msgstr "この上限を引き上げたい場合は、[support@taskclan.com](%s)までご連絡ください"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"
