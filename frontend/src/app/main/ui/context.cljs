@@ -22,6 +22,13 @@
 (def active-frames        (mf/create-context nil))
 (def render-thumbnails    (mf/create-context nil))
 
+(def cors-images
+  "True when the SVG images of the shapes below must be requested with CORS.
+  The WASM renderer fetches the same URLs with CORS, and a copy cached
+  without it is useless to the renderer. Leave it unset for markup that
+  leaves the app (exports, copied code)."
+  (mf/create-context false))
+
 (def libraries            (mf/create-context nil))
 (def design-tokens        (mf/create-context nil))
 (def token-inputs         (mf/create-context nil))

@@ -134,6 +134,7 @@
    [frontend-tests.render-dimensions-test]
    [frontend-tests.render-export-images-test]
    [frontend-tests.render-wasm.call-test]
+   [frontend-tests.render-wasm.fetch-image-test]
    [frontend-tests.render-wasm.fonts-test]
    [frontend-tests.render-wasm.modifiers-test]
    [frontend-tests.render-wasm.pending-faces-test]
@@ -227,6 +228,7 @@
    [frontend-tests.ui.subscription-dashboard-test]
    [frontend-tests.ui.subscription-test]
    [frontend-tests.ui.support-chat-test]
+   [frontend-tests.ui.svg-image-test]
    [frontend-tests.ui.team-container-test]
    [frontend-tests.ui.template-gallery-test]
    [frontend-tests.ui.text-attrs-multiple-test]
@@ -407,6 +409,7 @@
    'frontend-tests.plugins.wait-for-save-test
    'frontend-tests.render-wasm.call-test
    'frontend-tests.render-wasm.modifiers-test
+   'frontend-tests.render-wasm.fetch-image-test
    'frontend-tests.render-wasm.fonts-test
    'frontend-tests.render-wasm.process-objects-test
    'frontend-tests.render-wasm.pending-faces-test
@@ -503,6 +506,7 @@
    'frontend-tests.ui.subscription-dashboard-test
    'frontend-tests.ui.subscription-test
    'frontend-tests.ui.support-chat-test
+   'frontend-tests.ui.svg-image-test
    'frontend-tests.ui.team-container-test
    'frontend-tests.ui.text-attrs-multiple-test
    'frontend-tests.ui.text-styles-test

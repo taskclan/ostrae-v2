@@ -975,6 +975,17 @@
       (h/call wasm/internal-module "_store_image_from_texture")
       true)))
 
+(defn- fetch-image-blob
+  "Fetches the bytes of a stored image. When the asset redirects to another
+   origin (S3, R2), the browser may hold a copy that an `<img>` or an SVG
+   `<image>` loaded without CORS. Chromium reuses that copy for this request
+   and rejects it for lacking the CORS header, so a failed request is sent
+   once more past the cache, which also replaces the bad copy."
+  [url]
+  (-> (js/fetch url)
+      (p/catch (fn [_cause] (js/fetch url #js {:cache "reload"})))
+      (p/then (fn [^js response] (.blob response)))))
+
 (defn- fetch-image
   "Loads an image and hands it to WASM. Raster images are decoded by the
    browser and shared as a WebGL texture; SVG images are sent as raw bytes
@@ -986,8 +997,7 @@
      :thumbnail? thumbnail?
      :callback
      (fn []
-       (->> (rx/from (-> (js/fetch url)
-                         (p/then (fn [^js response] (.blob response)))))
+       (->> (rx/from (fetch-image-blob url))
             (rx/mapcat
              (fn [^js blob]
                (rx/from

@@ -16,6 +16,7 @@
    [app.main.ui.shapes.attrs :as attrs]
    [app.main.ui.shapes.embed :as embed]
    [app.main.ui.shapes.gradients :as grad]
+   [app.main.ui.shapes.svg-image :refer [svg-image*]]
    [app.util.object :as obj]
    [rumext.v2 :as mf]))
 
@@ -134,7 +135,7 @@
                                         :height img-h
                                         :key (dm/str fill-index)
                                         :opacity (:fill-opacity value)}]
-                   [:> :image image-props])
+                   [:> svg-image* image-props])
                  [:> :rect props])))
 
            (when (some? uri)
@@ -154,12 +155,12 @@
                         :width (* width no-repeat-padding)
                         :height (* height no-repeat-padding)
                         :fill "none"}]
-                [:image {:href (get embed uri uri)
-                         :preserveAspectRatio "none"
-                         :x img-x
-                         :y img-y
-                         :width img-w
-                         :height img-h}]]))]])])))
+                [:> svg-image* {:href (get embed uri uri)
+                                :preserveAspectRatio "none"
+                                :x img-x
+                                :y img-y
+                                :width img-w
+                                :height img-h}]]))]])])))
 
 (mf/defc fills
   {::mf/wrap-props false}
