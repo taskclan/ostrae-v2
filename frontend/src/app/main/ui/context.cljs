@@ -29,6 +29,11 @@
   leaves the app (exports, copied code)."
   (mf/create-context false))
 
+(def direct-image-fills
+  "True when boards must draw their image fills as plain images instead of
+  patterns. Leave it unset for markup that leaves the app."
+  (mf/create-context false))
+
 (def libraries            (mf/create-context nil))
 (def design-tokens        (mf/create-context nil))
 (def token-inputs         (mf/create-context nil))

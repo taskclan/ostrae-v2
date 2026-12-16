@@ -162,6 +162,47 @@
                                 :width img-w
                                 :height img-h}]]))]])])))
 
+(defn direct-fills?
+  "True when `direct-fills*` draws the fills of a board like the pattern does:
+  its content is clipped, and it has images and no gradients."
+  [shape]
+  (let [fills (:fills shape)]
+    (and (cfh/frame-shape? shape)
+         (not (:show-content shape))
+         (nil? (:fill-image shape))
+         (nil? (:metadata shape))
+         (some :fill-image fills)
+         (not-any? :fill-color-gradient fills))))
+
+(mf/defc direct-fills*
+  "The fills of a board as plain elements. Chromium paints a `<pattern>`
+  through a tile of about 4 million pixels at most, so the image of a long web
+  page turns blurry there. The caller clips it to the board."
+  [{:keys [shape render-id]}]
+  (let [selrect (dm/get-prop shape :selrect)
+        x       (dm/get-prop selrect :x)
+        y       (dm/get-prop selrect :y)
+        width   (dm/get-prop selrect :width)
+        height  (dm/get-prop selrect :height)]
+    [:g {:transform (gsh/transform-str shape)}
+     (for [[fill-index value] (reverse (d/enumerate (:fills shape)))]
+       (if-let [image (:fill-image value)]
+         (let [tf (:transform image)]
+           [:> svg-image* {:key (dm/str fill-index)
+                           :href (cf/resolve-file-media image)
+                           :preserveAspectRatio (if (:keep-aspect-ratio image) "xMidYMid slice" "none")
+                           :x (+ x (* (get tf :x 0) width))
+                           :y (+ y (* (get tf :y 0) height))
+                           :width (* (get tf :width 1) width)
+                           :height (* (get tf :height 1) height)
+                           :opacity (:fill-opacity value)}])
+         [:rect {:key (dm/str fill-index)
+                 :x x
+                 :y y
+                 :width width
+                 :height height
+                 :style (attrs/get-fill-style value fill-index render-id :frame)}]))]))
+
 (mf/defc fills
   {::mf/wrap-props false}
   [props]

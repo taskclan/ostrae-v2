@@ -650,7 +650,8 @@
        ;; The thumbnails draw as SVG the images the viewport renders with
        ;; WASM, so both must request them the same way.
        [:& (mf/provider ctx/cors-images) {:value true}
-        [:> viewer-content* props]]])
+        [:& (mf/provider ctx/direct-image-fills) {:value true}
+         [:> viewer-content* props]]]])
 
     [:> loader*  {:title (tr "labels.loading")
                   :overlay true}]))
