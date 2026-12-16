@@ -647,7 +647,10 @@
     (let [props (obj/merge props #js {:data data :key (dm/str file-id)})]
       [:*
        [:> modal-container*]
-       [:> viewer-content* props]])
+       ;; The thumbnails draw as SVG the images the viewport renders with
+       ;; WASM, so both must request them the same way.
+       [:& (mf/provider ctx/cors-images) {:value true}
+        [:> viewer-content* props]]])
 
     [:> loader*  {:title (tr "labels.loading")
                   :overlay true}]))
