@@ -133,6 +133,11 @@
         on-close  #(st/emit! dv/toggle-thumbnails-panel)
         selected  (mf/use-var false)
 
+        ;; Each thumbnail downloads the images of its board, so nothing is
+        ;; drawn until the panel is first shown. After that it stays mounted.
+        opened*   (mf/use-state show)
+        opened    (or show (deref opened*))
+
         on-item-click
         (mf/use-fn
          (mf/deps expanded?)
@@ -145,6 +150,11 @@
         toggle-expand
         (mf/use-fn
          #(swap! expanded-state not))]
+
+    (mf/with-effect [show]
+      (when show
+        (reset! opened* true)))
+
     [:section {:class (stl/css-case :viewer-thumbnails true
                                     :expanded expanded?)
                ;; This is better as an inline-style so it won't make a reflow of every frame inside
@@ -157,12 +167,13 @@
                               :total (count frames)}]
      [:> thumbnails-content* {:is-expanded expanded?
                               :total (count frames)}
-      (for [[i frame] (d/enumerate frames)]
-        [:> thumbnail-item* {:index i
-                             :key (dm/str (:id frame) "-" i)
-                             :frame frame
-                             :page-id (:id page)
-                             :objects objects
-                             :on-click on-item-click
-                             :is-selected (= i index)
-                             :thumbnail-data thumbnail-data}])]]))
+      (when ^boolean opened
+        (for [[i frame] (d/enumerate frames)]
+          [:> thumbnail-item* {:index i
+                               :key (dm/str (:id frame) "-" i)
+                               :frame frame
+                               :page-id (:id page)
+                               :objects objects
+                               :on-click on-item-click
+                               :is-selected (= i index)
+                               :thumbnail-data thumbnail-data}]))]]))

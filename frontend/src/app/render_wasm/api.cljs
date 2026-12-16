@@ -994,6 +994,7 @@
   (let [url (cf/resolve-file-media {:id image-id} thumbnail?)]
     (store-image-url! image-id url)
     {:key url
+     :image-id image-id
      :thumbnail? thumbnail?
      :callback
      (fn []
@@ -2029,8 +2030,9 @@
     (process-pending-no-sideffects thumbnails full set-objects-cb)))
 
 (defn- set-objects-sync
-  "Synchronously process all shapes (for small shape counts)."
-  [shapes render-callback on-shapes-ready]
+  "Synchronously process all shapes (for small shape counts). With
+  `skip-images` only the fonts are loaded; see `fetch-shape-images`."
+  [shapes render-callback on-shapes-ready skip-images]
   (let [prepared     (serialize-shape/serialize-shapes-batch
                       shapes
                       {:include-layout? true
@@ -2054,7 +2056,8 @@
                                           pending-font-face-keys)))
             {:thumbnails (persistent! thumbnails-acc)
              :full (persistent! full-acc)
-             :text-font-state font-state-acc}))]
+             :text-font-state font-state-acc}))
+        skip-image   (if skip-images (partial remove :image-id) identity)]
     (perf/end-measure "set-objects")
     (when on-shapes-ready (on-shapes-ready))
     (when (wasm/live?)
@@ -2062,7 +2065,7 @@
       ;; map to which tiles after a page switch.
       (h/call wasm/internal-module "_set_view_end")
       (reset! view-interaction-active? false)
-      (process-pending shapes thumbnails full text-font-state
+      (process-pending shapes (skip-image thumbnails) (skip-image full) text-font-state
                        (fn []
                          (if render-callback
                            (render-callback)
@@ -2108,18 +2111,23 @@
    on-shapes-ready is an optional callback invoked right after shapes are
    loaded into WASM (and tiles rebuilt for async). It fires before image
    loading begins, allowing callers to reveal the page content during
-   transitions."
+   transitions.
+
+   `skip-images` leaves the images out, so `render-callback` does not wait for
+   them. Only the synchronous path supports it."
   ([objects]
    (set-objects objects nil nil false))
   ([objects render-callback]
    (set-objects objects render-callback nil false))
   ([objects render-callback on-shapes-ready force-sync]
+   (set-objects objects render-callback on-shapes-ready force-sync false))
+  ([objects render-callback on-shapes-ready force-sync skip-images]
    (when (wasm/live?)
      (perf/begin-measure "set-objects")
      (let [shapes (shapes-in-tree-order objects)
            total-shapes (count shapes)]
        (if (or force-sync (< total-shapes ASYNC_THRESHOLD))
-         (set-objects-sync shapes render-callback on-shapes-ready)
+         (set-objects-sync shapes render-callback on-shapes-ready skip-images)
          (do
            (begin-shapes-loading!)
            (h/call wasm/internal-module "_begin_loading")
@@ -2262,7 +2270,7 @@
 
 (defn initialize-viewport
   [base-objects zoom vbox &
-   {:keys [background background-opacity on-render on-shapes-ready force-sync]
+   {:keys [background background-opacity on-render on-shapes-ready force-sync skip-images]
     :or {background-opacity 1}}]
   (when (wasm/live?)
     (let [rgba (when background (sr-clr/hex->u32argb background background-opacity))
@@ -2273,7 +2281,7 @@
       (when rgba (h/call wasm/internal-module "_set_canvas_background" rgba))
       (h/call wasm/internal-module "_set_view" zoom (- (:x vbox)) (- (:y vbox)))
       (h/call wasm/internal-module "_init_shapes_pool" total-shapes)
-      (set-objects base-objects on-render on-shapes-ready force-sync))))
+      (set-objects base-objects on-render on-shapes-ready force-sync skip-images))))
 
 (defn- run-resource-callbacks!
   [entries]
@@ -2287,6 +2295,40 @@
                       (fn [_cause] (resolve nil))
                       (fn [] (resolve nil))))))
     (p/resolved nil)))
+
+;; --- Images on demand
+;;
+;; The viewer draws one board at a time, so it loads the shapes of the page
+;; with `skip-images` and asks for the images of each board when it draws it.
+
+(defn- get-shape-image-requests
+  "The full-size images of `shape` that the renderer does not hold yet."
+  [shape]
+  (let [id (dm/get-prop shape :id)]
+    (concat
+     (when (cfh/text-shape? shape)
+       (set-shape-text-images id (ensure-text-content (:content shape)) false))
+     (set-shape-fills id (:fills shape) false false)
+     (when-not (cfh/group-shape? shape)
+       (set-shape-strokes id (:strokes shape) false false)))))
+
+(defn fetch-shape-images
+  "Loads into the renderer the images that `shapes` need, all at once. Returns
+  a promise that resolves when they are ready to draw. An image that fails to
+  load is logged and does not stop the rest."
+  [shapes]
+  (run-resource-callbacks! (into [] (comp (mapcat get-shape-image-requests)
+                                          (filter some?))
+                                 shapes)))
+
+(defn prefetch-image
+  "Leaves a stored image in the browser cache, so that a later
+  `fetch-shape-images` finds it there. A failure is ignored: the later request
+  reports it."
+  [image-id]
+  (-> (js/fetch (cf/resolve-file-media {:id image-id} false))
+      (p/then (fn [^js response] (.blob response)))
+      (p/catch (constantly nil))))
 
 (defn- replay-font-resources!
   [fonts]
