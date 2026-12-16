@@ -140,6 +140,7 @@
    [frontend-tests.render-wasm.process-objects-test]
    [frontend-tests.render-wasm.serialization-test]
    [frontend-tests.render-wasm.set-objects-async-test]
+   [frontend-tests.render-wasm.shape-images-test]
    [frontend-tests.render-wasm.shape-proxy-test]
    [frontend-tests.render-wasm.stale-text-selrects-test]
    [frontend-tests.render-wasm.store-svg-image-test]
@@ -234,6 +235,7 @@
    [frontend-tests.ui.truncated-text-test]
    [frontend-tests.ui.video-overlay-test]
    [frontend-tests.ui.video-sound-library-test]
+   [frontend-tests.ui.viewer-thumbnails-test]
    [frontend-tests.ui.viewport-texts-html-test]
    [frontend-tests.ui.viewport-top-bar-test]
    [frontend-tests.ui.workspace-libraries-test]
@@ -412,6 +414,7 @@
    'frontend-tests.render-wasm.pending-faces-test
    'frontend-tests.render-wasm.serialization-test
    'frontend-tests.render-wasm.set-objects-async-test
+   'frontend-tests.render-wasm.shape-images-test
    'frontend-tests.render-wasm.shape-proxy-test
    'frontend-tests.render-wasm.text-serialization-test
    'frontend-tests.render-wasm.stale-text-selrects-test
@@ -509,6 +512,7 @@
    'frontend-tests.ui.truncated-text-test
    'frontend-tests.ui.video-overlay-test
    'frontend-tests.ui.video-sound-library-test
+   'frontend-tests.ui.viewer-thumbnails-test
    'frontend-tests.ui.viewport-texts-html-test
    'frontend-tests.ui.viewport-top-bar-test
    'frontend-tests.ui.workspace-libraries-test

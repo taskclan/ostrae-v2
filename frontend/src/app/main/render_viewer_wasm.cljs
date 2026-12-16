@@ -9,6 +9,7 @@
   (:require
    [app.common.data.macros :as dm]
    [app.common.exceptions :as ex]
+   [app.common.files.helpers :as cfh]
    [app.common.render-wasm.api.select :as wselect]
    [app.common.render-wasm.wasm :as wasm]
    [app.render-wasm.api :as wasm.api]
@@ -43,6 +44,33 @@
            :canvas-w 0
            :canvas-h 0
            :dpr 1}))
+
+(defn- get-frame-shapes
+  [objects frame-id]
+  (into [] (keep #(get objects %)) (cfh/get-children-ids-with-self objects frame-id)))
+
+(defn get-linked-image-ids
+  "Ids of the images in the boards that the interactions of `frame-id` open."
+  [objects frame-id]
+  (into #{}
+        (comp (mapcat :interactions)
+              (keep :destination)
+              (distinct)
+              (remove #(= frame-id %))
+              (filter #(contains? objects %))
+              (mapcat #(get-frame-shapes objects %))
+              (mapcat cfh/collect-shape-media-refs))
+        (get-frame-shapes objects frame-id)))
+
+(defonce ^:private prefetched-image-ids (atom #{}))
+
+(defn prefetch-linked-images
+  "Downloads ahead the images of the boards one click away from `frame-id`, so
+  that following a link does not wait for the network."
+  [objects frame-id]
+  (doseq [image-id (remove @prefetched-image-ids (get-linked-image-ids objects frame-id))]
+    (swap! prefetched-image-ids conj image-id)
+    (wasm.api/prefetch-image image-id)))
 
 (defn- draw-bitmap!
   "Blit the rendered OffscreenCanvas onto the visible 2D `canvas`. Firefox+NVIDIA
@@ -163,10 +191,21 @@
                              (= vis-h (:canvas-h snap))
                              (= dpr (:dpr snap)))
            os           (:os-canvas snap)
+           ;; The images of the other boards of the page are not loaded here:
+           ;; a prototype can have hundreds, and the first board must not wait
+           ;; for them.
            do-render!   (fn [os-canvas]
-                          (viewer-do-render! page-objects canvas os-canvas object-id
-                                             vis-w vis-h scale size include-ids
-                                             clear-fills-ids finish))]
+                          (-> (wasm.api/fetch-shape-images (get-frame-shapes page-objects object-id))
+                              (p/then (fn [_]
+                                        ;; The GL context may be lost while the images load.
+                                        (if (wasm.api/initialized?)
+                                          (viewer-do-render! page-objects canvas os-canvas object-id
+                                                             vis-w vis-h scale size include-ids
+                                                             clear-fills-ids finish)
+                                          (finish))))
+                              (p/catch (fn [cause]
+                                         (js/console.error "viewer-snapshot: render error" cause)
+                                         (finish)))))]
 
        (reset! wasm/disable-request-render? true)
 
@@ -192,6 +231,7 @@
                   page-objects scale size
                   :background-opacity 0
                   :force-sync true
+                  :skip-images true
                   :on-render #(do-render! os-canvas)))
                (finish))))
          (catch :default e
@@ -272,7 +312,9 @@
                                                                    canvas render-size scale frame-id
                                                                    nil opts)))
                                   (p/resolved nil)
-                                  passes))))))))))))))
+                                  passes)))
+                       (enqueue-wasm-render!
+                        #(prefetch-linked-images page-objects frame-id)))))))))))))
 
 (defn use-viewer-wasm-viewport!
   "WASM render passes and fixed-scroll DOM sync for the viewer viewport."
