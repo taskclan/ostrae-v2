@@ -6702,7 +6702,7 @@ msgstr "Atvērt versiju izvēlni"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr "Ja ir vēlēšanās palielināt šo ierobežojumu, jāraksta mums uz [support@ostrae.ai](%s)"
+msgstr "Ja ir vēlēšanās palielināt šo ierobežojumu, jāraksta mums uz [support@taskclan.com](%s)"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"

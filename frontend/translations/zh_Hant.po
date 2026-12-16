@@ -8940,7 +8940,7 @@ msgstr "開啟版本選單"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr "如需提高此上限，請來信至 [support@ostrae.ai](%s)"
+msgstr "如需提高此上限，請來信至 [support@taskclan.com](%s)"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"

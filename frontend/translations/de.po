@@ -7953,7 +7953,7 @@ msgstr "Version-Menü öffnen"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr "Wenn Sie diese Grenze erhöhen möchten, schreiben Sie uns an [support@ostrae.ai](%s)"
+msgstr "Wenn Sie diese Grenze erhöhen möchten, schreiben Sie uns an [support@taskclan.com](%s)"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"

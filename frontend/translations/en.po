@@ -10361,7 +10361,7 @@ msgstr "Open version menu"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr "If you'd like to increase this limit, write to us at [support@ostrae.ai](%s)"
+msgstr "If you'd like to increase this limit, write to us at [support@taskclan.com](%s)"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:470
 msgid "workspace.versions.warning.text"

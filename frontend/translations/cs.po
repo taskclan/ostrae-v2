@@ -5569,7 +5569,7 @@ msgstr "Otevřít nabídku verzí"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr "Pokud byste chtěli tento limit zvýšit, napište nám na [support@ostrae.ai](%s)"
+msgstr "Pokud byste chtěli tento limit zvýšit, napište nám na [support@taskclan.com](%s)"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"
