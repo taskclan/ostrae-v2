@@ -134,12 +134,14 @@
    [frontend-tests.render-dimensions-test]
    [frontend-tests.render-export-images-test]
    [frontend-tests.render-wasm.call-test]
+   [frontend-tests.render-wasm.fetch-image-test]
    [frontend-tests.render-wasm.fonts-test]
    [frontend-tests.render-wasm.modifiers-test]
    [frontend-tests.render-wasm.pending-faces-test]
    [frontend-tests.render-wasm.process-objects-test]
    [frontend-tests.render-wasm.serialization-test]
    [frontend-tests.render-wasm.set-objects-async-test]
+   [frontend-tests.render-wasm.shape-images-test]
    [frontend-tests.render-wasm.shape-proxy-test]
    [frontend-tests.render-wasm.stale-text-selrects-test]
    [frontend-tests.render-wasm.store-svg-image-test]
@@ -148,6 +150,7 @@
    [frontend-tests.render-wasm.text-editor-content-range-test]
    [frontend-tests.render-wasm.text-paste-test]
    [frontend-tests.render-wasm.text-serialization-test]
+   [frontend-tests.render-wasm.viewer-canvas-test]
    [frontend-tests.render-wasm.webgl-test]
    [frontend-tests.router-test]
    [frontend-tests.svg-fills-test]
@@ -180,6 +183,7 @@
    [frontend-tests.tokens.tokenscript-test]
    [frontend-tests.tokens.typography-form-test]
    [frontend-tests.tokens.workspace-tokens-remap-test]
+   [frontend-tests.ui.board-fills-test]
    [frontend-tests.ui.check-updates-test]
    [frontend-tests.ui.color-selection-test]
    [frontend-tests.ui.color-token-position-test]
@@ -206,6 +210,8 @@
    [frontend-tests.ui.kin-panel-events-test]
    [frontend-tests.ui.layout-container-multiple-test]
    [frontend-tests.ui.layout-item-sizing-test]
+   [frontend-tests.ui.library-catalog-test]
+   [frontend-tests.ui.login-test]
    [frontend-tests.ui.mcp-authorize-test]
    [frontend-tests.ui.measurements-test]
    [frontend-tests.ui.measures-menu-props-test]
@@ -224,6 +230,8 @@
    [frontend-tests.ui.stroke-menu-test]
    [frontend-tests.ui.subscription-dashboard-test]
    [frontend-tests.ui.subscription-test]
+   [frontend-tests.ui.support-chat-test]
+   [frontend-tests.ui.svg-image-test]
    [frontend-tests.ui.team-container-test]
    [frontend-tests.ui.template-gallery-test]
    [frontend-tests.ui.text-attrs-multiple-test]
@@ -231,6 +239,7 @@
    [frontend-tests.ui.truncated-text-test]
    [frontend-tests.ui.video-overlay-test]
    [frontend-tests.ui.video-sound-library-test]
+   [frontend-tests.ui.viewer-thumbnails-test]
    [frontend-tests.ui.viewport-texts-html-test]
    [frontend-tests.ui.viewport-top-bar-test]
    [frontend-tests.ui.workspace-libraries-test]
@@ -404,11 +413,13 @@
    'frontend-tests.plugins.wait-for-save-test
    'frontend-tests.render-wasm.call-test
    'frontend-tests.render-wasm.modifiers-test
+   'frontend-tests.render-wasm.fetch-image-test
    'frontend-tests.render-wasm.fonts-test
    'frontend-tests.render-wasm.process-objects-test
    'frontend-tests.render-wasm.pending-faces-test
    'frontend-tests.render-wasm.serialization-test
    'frontend-tests.render-wasm.set-objects-async-test
+   'frontend-tests.render-wasm.shape-images-test
    'frontend-tests.render-wasm.shape-proxy-test
    'frontend-tests.render-wasm.text-serialization-test
    'frontend-tests.render-wasm.stale-text-selrects-test
@@ -417,6 +428,7 @@
    'frontend-tests.render-wasm.text-editor-caret-color-test
    'frontend-tests.render-wasm.text-editor-content-range-test
    'frontend-tests.render-wasm.text-paste-test
+   'frontend-tests.render-wasm.viewer-canvas-test
    'frontend-tests.render-wasm.webgl-test
    'frontend-tests.browser-history-test
    'frontend-tests.router-test
@@ -449,6 +461,7 @@
    'frontend-tests.tokens.logic.tokens-source-test
    'frontend-tests.tokens.logic.tokens-status-test
    'frontend-tests.tokens.workspace-tokens-remap-test
+   'frontend-tests.ui.board-fills-test
    'frontend-tests.ui.check-updates-test
    'frontend-tests.ui.kin-panel-events-test
    'frontend-tests.ui.pending-template-test
@@ -477,6 +490,8 @@
    'frontend-tests.ui.jobs-progress-test
    'frontend-tests.ui.layout-container-multiple-test
    'frontend-tests.ui.layout-item-sizing-test
+   'frontend-tests.ui.library-catalog-test
+   'frontend-tests.ui.login-test
    'frontend-tests.ui.measurements-test
    'frontend-tests.ui.measures-menu-props-test
    'frontend-tests.ui.options-path-editing-test
@@ -497,12 +512,15 @@
    'frontend-tests.ui.stroke-menu-test
    'frontend-tests.ui.subscription-dashboard-test
    'frontend-tests.ui.subscription-test
+   'frontend-tests.ui.support-chat-test
+   'frontend-tests.ui.svg-image-test
    'frontend-tests.ui.team-container-test
    'frontend-tests.ui.text-attrs-multiple-test
    'frontend-tests.ui.text-styles-test
    'frontend-tests.ui.truncated-text-test
    'frontend-tests.ui.video-overlay-test
    'frontend-tests.ui.video-sound-library-test
+   'frontend-tests.ui.viewer-thumbnails-test
    'frontend-tests.ui.viewport-texts-html-test
    'frontend-tests.ui.viewport-top-bar-test
    'frontend-tests.ui.workspace-libraries-test

@@ -57,9 +57,17 @@ update_trusted_origins() {
   fi
 }
 
+# The support chat. Its key is public: Zendesk serves it to every visitor.
+update_zendesk_widget_key() {
+  if [ -n "${PENPOT_ZENDESK_WIDGET_KEY:-}" ]; then
+    printf 'var penpotZendeskWidgetKey = "%s";\n' "$PENPOT_ZENDESK_WIDGET_KEY" >> "$1"
+  fi
+}
+
 update_flags /var/www/app/js/config.js
 update_oidc_name /var/www/app/js/config.js
 update_trusted_origins /var/www/app/js/config.js || exit 1
+update_zendesk_widget_key /var/www/app/js/config.js
 
 #########################################
 ## Nginx Config
@@ -125,7 +133,38 @@ export PENPOT_IPV6_LISTEN_DIRECTIVE=${PENPOT_IPV6_LISTEN_DIRECTIVE:-"listen [::]
 if is_truthy "${PENPOT_DISABLE_IPV6_LISTEN:-}"; then
   export PENPOT_IPV6_LISTEN_DIRECTIVE=""
 fi
-envsubst "\$PENPOT_HTTP_SERVER_WORKER_PROCESSES,\$PENPOT_HTTP_SERVER_WORKER_CONNECTIONS,\$PENPOT_BACKEND_URI,\$PENPOT_EXPORTER_URI,\$PENPOT_HTTP_SERVER_MAX_BODY_SIZE,\$PENPOT_IPV6_LISTEN_DIRECTIVE,\$PENPOT_PUBLIC_PATH,\$PENPOT_PUBLIC_PATH_DIRECTIVES" \
+# How a stored file served from the object store reaches the browser. The
+# backend answers an asset request with a redirect to a signed URL of the
+# object store:
+#
+# - proxy (default): this server follows the redirect itself and streams the
+#   file, so the browser only ever talks to this origin.
+# - client: the redirect goes to the browser, which fetches the file from the
+#   object store directly. Use it when this server cannot reach the object
+#   store, e.g. a deployment running on Cloudflare cannot fetch the S3 API
+#   endpoint of R2 (Cloudflare error 1000). The bucket then needs a CORS rule
+#   allowing GET from PENPOT_PUBLIC_URI, and the CSP needs the object store
+#   origin in PENPOT_CSP_IMG_SRC_EXTRA and PENPOT_CSP_CONNECT_SRC_EXTRA.
+#
+# Files kept on the filesystem are served by this server in both modes.
+export PENPOT_ASSETS_REDIRECT_MODE=${PENPOT_ASSETS_REDIRECT_MODE:-proxy}
+
+case "${PENPOT_ASSETS_REDIRECT_MODE}" in
+    proxy)
+        export PENPOT_ASSETS_REDIRECT_DIRECTIVES="recursive_error_pages on;
+            proxy_intercept_errors on;
+            error_page 301 302 307 = @handle_redirect;"
+        ;;
+    client)
+        export PENPOT_ASSETS_REDIRECT_DIRECTIVES=""
+        ;;
+    *)
+        echo "penpot: invalid PENPOT_ASSETS_REDIRECT_MODE '${PENPOT_ASSETS_REDIRECT_MODE}'; expected one of: proxy, client" >&2
+        exit 1
+        ;;
+esac
+
+envsubst "\$PENPOT_HTTP_SERVER_WORKER_PROCESSES,\$PENPOT_HTTP_SERVER_WORKER_CONNECTIONS,\$PENPOT_BACKEND_URI,\$PENPOT_EXPORTER_URI,\$PENPOT_HTTP_SERVER_MAX_BODY_SIZE,\$PENPOT_IPV6_LISTEN_DIRECTIVE,\$PENPOT_PUBLIC_PATH,\$PENPOT_PUBLIC_PATH_DIRECTIVES,\$PENPOT_ASSETS_REDIRECT_DIRECTIVES" \
         < /tmp/nginx.conf.template > /etc/nginx/nginx.conf
 
 if [[ " $PENPOT_FLAGS " != *" disable-admin-console "* ]]; then
@@ -186,6 +225,20 @@ else
     PENPOT_CSP_POLICY_IS_CUSTOM="false"
 fi
 
+# Origins of the Zendesk support chat, allowed only when the chat is on. The
+# widget loads from static.zdassets.com and opens its message channel with a
+# script of *.zendesk.com; the image origins hold avatars and attachments.
+ZENDESK_SCRIPT_SRC=""
+ZENDESK_IMG_SRC=""
+ZENDESK_CONNECT_SRC=""
+ZENDESK_MEDIA_SRC=""
+if [ -n "${PENPOT_ZENDESK_WIDGET_KEY:-}" ]; then
+    ZENDESK_SCRIPT_SRC=" https://static.zdassets.com https://*.zendesk.com"
+    ZENDESK_IMG_SRC=" https://static.zdassets.com https://*.zendesk.com https://*.zdusercontent.com https://media.smooch.io https://www.gravatar.com"
+    ZENDESK_CONNECT_SRC=" https://*.zdassets.com https://*.zendesk.com wss://*.zendesk.com"
+    ZENDESK_MEDIA_SRC=" https://static.zdassets.com"
+fi
+
 # Directives a deployment may extend. The default policy carries hashes that
 # change on every build, so a deployment that needs an extra origin cannot
 # hardcode the whole policy without recomputing them at each release. These
@@ -202,14 +255,14 @@ if [ "${PENPOT_CSP_POLICY_IS_CUSTOM}" = "false" ]; then
 ; frame-ancestors 'self'\
 ; form-action 'self'\
 ; manifest-src 'self'\
-; script-src 'self' 'wasm-unsafe-eval'${PENPOT_CSP_SCRIPT_HASHES}${PENPOT_CSP_SCRIPT_SRC_EXTRA:+ ${PENPOT_CSP_SCRIPT_SRC_EXTRA}}\
+; script-src 'self' 'wasm-unsafe-eval'${PENPOT_CSP_SCRIPT_HASHES}${ZENDESK_SCRIPT_SRC}${PENPOT_CSP_SCRIPT_SRC_EXTRA:+ ${PENPOT_CSP_SCRIPT_SRC_EXTRA}}\
 ; style-src 'self' 'unsafe-inline'${PENPOT_CSP_STYLE_SRC_EXTRA:+ ${PENPOT_CSP_STYLE_SRC_EXTRA}}\
-; img-src 'self' data: blob:${PENPOT_CSP_IMG_SRC_EXTRA:+ ${PENPOT_CSP_IMG_SRC_EXTRA}}\
+; img-src 'self' data: blob:${ZENDESK_IMG_SRC}${PENPOT_CSP_IMG_SRC_EXTRA:+ ${PENPOT_CSP_IMG_SRC_EXTRA}}\
 ; font-src 'self'${PENPOT_CSP_FONT_SRC_EXTRA:+ ${PENPOT_CSP_FONT_SRC_EXTRA}}\
-; connect-src 'self' blob: data:${PENPOT_CSP_CONNECT_SRC_EXTRA:+ ${PENPOT_CSP_CONNECT_SRC_EXTRA}}\
+; connect-src 'self' blob: data:${ZENDESK_CONNECT_SRC}${PENPOT_CSP_CONNECT_SRC_EXTRA:+ ${PENPOT_CSP_CONNECT_SRC_EXTRA}}\
 ; frame-src 'self'${PENPOT_CSP_FRAME_SRC_EXTRA:+ ${PENPOT_CSP_FRAME_SRC_EXTRA}}\
 ; worker-src 'self' blob:\
-; media-src 'self' blob:${PENPOT_CSP_REPORT_URI:+; report-uri ${PENPOT_CSP_REPORT_URI}}"
+; media-src 'self' blob:${ZENDESK_MEDIA_SRC}${PENPOT_CSP_REPORT_URI:+; report-uri ${PENPOT_CSP_REPORT_URI}}"
 else
     for _var in SCRIPT_SRC_EXTRA STYLE_SRC_EXTRA IMG_SRC_EXTRA FONT_SRC_EXTRA \
                 CONNECT_SRC_EXTRA FRAME_SRC_EXTRA REPORT_URI; do

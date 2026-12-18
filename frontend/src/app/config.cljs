@@ -98,6 +98,10 @@
   (-> (obj/get global "penpotVersion")
       (v/parse)))
 
+(defn- parse-zendesk-widget-key
+  [global]
+  (some-> (obj/get global "penpotZendeskWidgetKey") str/trim not-empty))
+
 (defn parse-build-date
   [global]
   (let [date (obj/get global "penpotBuildDate")]
@@ -177,6 +181,9 @@
 ;; Where an organization (a Taskclan workspace) is managed: its people,
 ;; roles and billing.
 (def business-center-uri  (obj/get global "penpotBusinessCenterURI" "https://business.taskclan.com/"))
+;; The Zendesk messaging widget of the support chat. A public identifier,
+;; not a secret. Without it the chat is off.
+(def zendesk-widget-key   (parse-zendesk-widget-key global))
 (def plugins-whitelist    (into #{} (obj/get global "penpotPluginsWhitelist" [])))
 (def templates-uri        (obj/get global "penpotTemplatesURI"))
 (def upload-chunk-size    (obj/get global "penpotUploadChunkSize" (* 1024 1024 25))) ;; 25 MiB

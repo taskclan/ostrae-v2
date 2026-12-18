@@ -642,6 +642,27 @@ PENPOT_FLAGS: [...] enable-air-gapped-conf
 When Penpot starts, it will leave out the Nginx configuration related to external requests. This means that,
 with this flag enabled, the Penpot configuration will disable as well the libraries and templates dashboard and the use of Google fonts.
 
+## Support chat
+
+The frontend can show a Zendesk messaging widget, the chat button in the bottom-right
+corner. It is off by default, and nothing is requested from Zendesk until you set the key
+of the widget, which you find in the Zendesk admin center under Channels, Messaging:
+
+```bash
+PENPOT_ZENDESK_WIDGET_KEY: "00000000-0000-0000-0000-000000000000"
+```
+
+The button appears on the login and registration pages, the dashboard and the settings. It
+does not appear in the workspace or the viewer, nor on a page whose address carries a
+recovery or invitation token. Colours, texts and who answers are set in Zendesk.
+
+Penpot does not identify the user to Zendesk, but the widget itself sends the address and
+the title of the page. In the dashboard these hold the ids and the names of the team or
+project on screen.
+
+Setting the key also adds the origins of Zendesk to the default Content Security Policy
+described below. If you replace that policy with `PENPOT_CSP_POLICY`, add them yourself.
+
 ## Security headers
 
 The frontend container always emits `X-Content-Type-Options`, `Referrer-Policy`,
@@ -990,6 +1011,23 @@ PENPOT_OBJECTS_STORAGE_S3_ENDPOINT: <endpoint-uri>
 <p class="advice">
 These settings are equally useful if you have a Minio storage system.
 </p>
+
+By default the frontend's nginx follows the backend's redirect to a signed
+URL of the bucket and streams the file, so the browser only talks to Penpot.
+When nginx cannot reach the bucket (a deployment running on Cloudflare
+cannot fetch the S3 API endpoint of R2, for instance), let the browser fetch
+the file itself:
+
+```bash
+# Frontend
+PENPOT_ASSETS_REDIRECT_MODE: client   # proxy (default) | client
+PENPOT_CSP_IMG_SRC_EXTRA: <bucket-origin>
+PENPOT_CSP_CONNECT_SRC_EXTRA: <bucket-origin>
+PENPOT_CSP_FONT_SRC_EXTRA: <bucket-origin>
+```
+
+The bucket then needs a CORS rule allowing `GET` and `HEAD` from the origin
+of `PENPOT_PUBLIC_URI`; without it images and fonts fail to load.
 
 ### File Data Storage
 

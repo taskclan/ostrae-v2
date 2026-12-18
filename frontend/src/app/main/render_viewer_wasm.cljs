@@ -9,6 +9,8 @@
   (:require
    [app.common.data.macros :as dm]
    [app.common.exceptions :as ex]
+   [app.common.files.helpers :as cfh]
+   [app.common.math :as mth]
    [app.common.render-wasm.api.select :as wselect]
    [app.common.render-wasm.wasm :as wasm]
    [app.render-wasm.api :as wasm.api]
@@ -44,6 +46,100 @@
            :canvas-h 0
            :dpr 1}))
 
+;; --- Canvas size
+;;
+;; The renderer caps its surface at `gpu_state::MAX_SURFACE_SIZE` per side. On
+;; a larger canvas it shrinks the board to fit and, the GL origin being the
+;; bottom-left corner, leaves the top of the canvas empty. A long web page at
+;; DPR 2 is over the cap, so boards are drawn in sections that stay under it.
+
+(def ^:private max-section-side
+  "Largest side of a section, in physical pixels."
+  4096)
+
+(def ^:private section-overlap
+  "Physical pixels that a section repeats of the previous one. The renderer
+  works with whole CSS pixels, so it may leave out the last ones of a section."
+  8)
+
+(def ^:private max-canvas-side
+  "Largest side of the visible canvas, in physical pixels."
+  16384)
+
+(def ^:private max-canvas-area
+  "Largest area of the visible canvas, in physical pixels. Browsers leave a
+  canvas over their own limit blank."
+  (* 8192 8192))
+
+(defn get-canvas-dpr
+  "Physical pixels per CSS pixel for a canvas of the given CSS size: `dpr`, or
+  less when the canvas would be too large for the browser."
+  [css-w css-h dpr]
+  (let [css-w (mth/max 1 css-w)
+        css-h (mth/max 1 css-h)]
+    (mth/min dpr
+             (/ max-canvas-side (mth/max css-w css-h))
+             (mth/sqrt (/ max-canvas-area (* css-w css-h))))))
+
+(defn get-canvas-dimensions
+  "Physical size of the canvas that shows a board of `size` at `scale`. `:zoom`
+  is the zoom that makes the renderer, which applies `dpr` itself, fill it."
+  [scale size dpr]
+  (let [css-w      (mth/round (* scale (:base-width size)))
+        css-h      (mth/round (* scale (:base-height size)))
+        canvas-dpr (get-canvas-dpr css-w css-h dpr)]
+    {:width  (mth/round (* css-w canvas-dpr))
+     :height (mth/round (* css-h canvas-dpr))
+     :zoom   (* scale (/ canvas-dpr dpr))}))
+
+(defn get-canvas-sections
+  "Top-left corners, in physical pixels and from top to bottom, of the sections
+  that cover a canvas."
+  [width height]
+  (letfn [(starts [side]
+            (if (<= side max-section-side)
+              [0]
+              (range 0 (- side section-overlap) (- max-section-side section-overlap))))]
+    (for [y (starts height)
+          x (starts width)]
+      {:x x :y y})))
+
+(defn- get-frame-shapes
+  [objects frame-id]
+  (into [] (keep #(get objects %)) (cfh/get-children-ids-with-self objects frame-id)))
+
+(defn get-linked-image-ids
+  "Ids of the images in the boards that the interactions of `frame-id` open."
+  [objects frame-id]
+  (into #{}
+        (comp (mapcat :interactions)
+              (keep :destination)
+              (distinct)
+              (remove #(= frame-id %))
+              (filter #(contains? objects %))
+              (mapcat #(get-frame-shapes objects %))
+              (mapcat cfh/collect-shape-media-refs))
+        (get-frame-shapes objects frame-id)))
+
+(defonce ^:private prefetched-image-ids (atom #{}))
+
+(defn prefetch-linked-images
+  "Downloads ahead the images of the boards one click away from `frame-id`, so
+  that following a link does not wait for the network."
+  [objects frame-id]
+  (doseq [image-id (remove @prefetched-image-ids (get-linked-image-ids objects frame-id))]
+    (swap! prefetched-image-ids conj image-id)
+    (wasm.api/prefetch-image image-id)))
+
+(defn- raise-canvas-failed!
+  [cause]
+  (ts/schedule
+   (fn []
+     (ex/raise :type :wasm-error
+               :code :viewer-canvas-failed
+               :hint "Viewer canvas failed"
+               :cause cause))))
+
 (defn- draw-bitmap!
   "Blit the rendered OffscreenCanvas onto the visible 2D `canvas`. Firefox+NVIDIA
   can't `drawImage` a managed OffscreenCanvas directly (yields transparent
@@ -62,14 +158,9 @@
               (dom/set-attribute! canvas "id" (str "screenshot-" object-id))
               (finish))))))
       (p/catch
-       (fn [e]
+       (fn [cause]
          (finish)
-         (ts/schedule
-          (fn []
-            (ex/raise :type :wasm-error
-                      :code :viewer-canvas-failed
-                      :hint "Viewer canvas failed"
-                      :cause e)))))))
+         (raise-canvas-failed! cause)))))
 
 (defn- viewer-disable-wasm-ui-overlay!
   "Workspace WASM UI (rulers + rounded viewport frame) is composited in
@@ -94,15 +185,54 @@
     (wselect/use-shape id)
     (wasm.api/set-shape-fills id (get-in page-objects [id :fills] []) false)))
 
+(defn- render-section!
+  "Renders into `os-canvas` the section of the board whose top-left corner is
+  `section`, and draws it on the visible canvas. Returns a promise."
+  [page-objects canvas os-canvas object-id zoom size section include-ids clear-fills-ids]
+  (let [dpr    (wasm.api/get-dpr)
+        pixels (* zoom dpr)
+        vbox   (-> size
+                   (update :x + (/ (:x section) pixels))
+                   (update :y + (/ (:y section) pixels)))]
+    (viewer-disable-wasm-ui-overlay!)
+    (viewer-apply-layer-mask! include-ids clear-fills-ids)
+    ;; Sizing the surface rounds the DPR. Sections only line up with the exact one.
+    (wasm.api/set-render-options! dpr)
+    (wasm.api/set-viewer-viewport! zoom vbox)
+    (wasm.api/render-sync-shape object-id)
+    (viewer-restore-layer-mask! page-objects clear-fills-ids)
+    (-> (js/createImageBitmap os-canvas)
+        (p/then
+         (fn [bitmap]
+           (p/create
+            (fn [resolve _reject]
+              (ts/raf
+               (fn []
+                 (let [ctx2d (.getContext canvas "2d")]
+                   (when (and (zero? (:x section)) (zero? (:y section)))
+                     (.clearRect ctx2d 0 0 (.-width canvas) (.-height canvas)))
+                   (.clearRect ctx2d (:x section) (:y section) (.-width bitmap) (.-height bitmap))
+                   (.drawImage ctx2d bitmap (:x section) (:y section))
+                   (.close bitmap)
+                   (resolve nil)))))))))))
+
 (defn- viewer-do-render!
-  [page-objects canvas os-canvas object-id vis-w vis-h scale size
-   include-ids clear-fills-ids finish]
-  (viewer-disable-wasm-ui-overlay!)
-  (viewer-apply-layer-mask! include-ids clear-fills-ids)
-  (wasm.api/set-viewer-viewport! scale size)
-  (wasm.api/render-sync-shape object-id)
-  (viewer-restore-layer-mask! page-objects clear-fills-ids)
-  (draw-bitmap! canvas os-canvas object-id vis-w vis-h finish))
+  [page-objects canvas os-canvas object-id zoom size include-ids clear-fills-ids finish]
+  (-> (reduce (fn [chain section]
+                (p/then chain
+                        (fn [_]
+                          ;; The GL context may be lost between sections.
+                          (when (wasm.api/initialized?)
+                            (render-section! page-objects canvas os-canvas object-id
+                                             zoom size section include-ids clear-fills-ids)))))
+              (p/resolved nil)
+              (get-canvas-sections (.-width canvas) (.-height canvas)))
+      (p/then (fn [_]
+                (dom/set-attribute! canvas "id" (str "screenshot-" object-id))
+                (finish)))
+      (p/catch (fn [cause]
+                 (finish)
+                 (raise-canvas-failed! cause)))))
 
 (defn- render-to-canvas*
   [objects canvas bounds scale object-id on-render]
@@ -154,19 +284,32 @@
                           (reset! wasm/disable-request-render? prev-disable)
                           (when (fn? on-render) (on-render))
                           (resolve nil))
-           vis-w        (.-width canvas)
-           vis-h        (.-height canvas)
            dpr          (wasm.api/get-dpr)
+           zoom         (:zoom (get-canvas-dimensions scale size dpr))
+           ;; One section at a time: see `get-canvas-sections`.
+           os-w         (mth/min max-section-side (.-width canvas))
+           os-h         (mth/min max-section-side (.-height canvas))
            snap         @viewer-snapshot
            same-page?   (and (some? page-key) (identical? page-key (:page-key snap)))
-           same-size?   (and (= vis-w (:canvas-w snap))
-                             (= vis-h (:canvas-h snap))
+           same-size?   (and (= os-w (:canvas-w snap))
+                             (= os-h (:canvas-h snap))
                              (= dpr (:dpr snap)))
            os           (:os-canvas snap)
+           ;; The images of the other boards of the page are not loaded here:
+           ;; a prototype can have hundreds, and the first board must not wait
+           ;; for them.
            do-render!   (fn [os-canvas]
-                          (viewer-do-render! page-objects canvas os-canvas object-id
-                                             vis-w vis-h scale size include-ids
-                                             clear-fills-ids finish))]
+                          (-> (wasm.api/fetch-shape-images (get-frame-shapes page-objects object-id))
+                              (p/then (fn [_]
+                                        ;; The GL context may be lost while the images load.
+                                        (if (wasm.api/initialized?)
+                                          (viewer-do-render! page-objects canvas os-canvas object-id
+                                                             zoom size include-ids
+                                                             clear-fills-ids finish)
+                                          (finish))))
+                              (p/catch (fn [cause]
+                                         (js/console.error "viewer-snapshot: render error" cause)
+                                         (finish)))))]
 
        (reset! wasm/disable-request-render? true)
 
@@ -174,10 +317,10 @@
          (if (and same-page? (wasm.api/initialized?) os)
            (do
              (when-not same-size?
-               (wasm.api/resize-offscreen-canvas! os vis-w vis-h)
-               (swap! viewer-snapshot assoc :canvas-w vis-w :canvas-h vis-h :dpr dpr))
+               (wasm.api/resize-offscreen-canvas! os os-w os-h)
+               (swap! viewer-snapshot assoc :canvas-w os-w :canvas-h os-h :dpr dpr))
              (do-render! os))
-           (let [os-canvas (js/OffscreenCanvas. vis-w vis-h)]
+           (let [os-canvas (js/OffscreenCanvas. os-w os-h)]
              (when (wasm.api/initialized?)
                (wasm.api/clear-canvas {:lose-browser-context? false}))
              (if (wasm.api/init-canvas-context os-canvas)
@@ -185,13 +328,14 @@
                  (reset! viewer-snapshot
                          {:os-canvas os-canvas
                           :page-key  page-key
-                          :canvas-w  vis-w
-                          :canvas-h  vis-h
+                          :canvas-w  os-w
+                          :canvas-h  os-h
                           :dpr       dpr})
                  (wasm.api/initialize-viewport
-                  page-objects scale size
+                  page-objects zoom size
                   :background-opacity 0
                   :force-sync true
+                  :skip-images true
                   :on-render #(do-render! os-canvas)))
                (finish))))
          (catch :default e
@@ -272,7 +416,9 @@
                                                                    canvas render-size scale frame-id
                                                                    nil opts)))
                                   (p/resolved nil)
-                                  passes))))))))))))))
+                                  passes)))
+                       (enqueue-wasm-render!
+                        #(prefetch-linked-images page-objects frame-id)))))))))))))
 
 (defn use-viewer-wasm-viewport!
   "WASM render passes and fixed-scroll DOM sync for the viewer viewport."

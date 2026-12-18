@@ -7218,7 +7218,7 @@ msgstr "संस्करण मेनू खोलें"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr "यदि आप इस सीमा को बढ़ाना चाहते हैं, तो हमें [support@ostrae.ai](%s) पर लिखें"
+msgstr "यदि आप इस सीमा को बढ़ाना चाहते हैं, तो हमें [support@taskclan.com](%s) पर लिखें"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"

@@ -20,6 +20,7 @@
    [app.main.ui.shapes.attrs :as attrs]
    [app.main.ui.shapes.embed :as embed]
    [app.main.ui.shapes.gradients :as grad]
+   [app.main.ui.shapes.svg-image :refer [svg-image*]]
    [app.util.object :as obj]
    [cuerdas.core :as str]
    [rumext.v2 :as mf]))
@@ -255,7 +256,7 @@
                   :viewBox "0 0 1 1"
                   :preserveAspectRatio "xMidYMid slice"
                   :patternTransform (when (cfh/path-shape? shape) (gsh/transform-str shape))}
-        [:> :image image-props]])
+        [:> svg-image* image-props]])
 
      (cond
        (and (not open-path?)

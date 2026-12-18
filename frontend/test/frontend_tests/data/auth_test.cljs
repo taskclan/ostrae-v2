@@ -52,6 +52,18 @@
        (t/is (= [:create-demo-profile {:skip-onboarding true}] @request))))))
 
 
+(t/deftest ^:async login-with-sso-reports-a-failure-to-the-caller
+  (let [reported (atom nil)
+        cause    (ex-info "not configured" {:type :restriction
+                                            :code :provider-not-configured})
+        params   (with-meta {:provider "oidc"}
+                   {:on-error #(reset! reported %)})]
+    (await
+     (mock/with-mocks*
+       {rp/cmd! (mock/stub (fn [_ _] (rx/throw cause)))}
+       (await (async/observe (ptk/watch (da/login-with-sso params) {} (rx/empty))))
+       (t/is (= cause @reported))))))
+
 (t/deftest auth-origin-keeps-only-the-fields-that-apply
   (t/is (= {:source "login" :auth-backend "penpot"}
            (da/auth-origin {:source "login" :auth-backend "penpot"})))

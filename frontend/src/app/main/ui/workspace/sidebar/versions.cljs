@@ -57,7 +57,7 @@
   (let [subscription-type   (get-subscription-type (:subscription team))
         is-owner?           (-> team :permissions :is-owner)
         email-owner         (:email (some #(when (:is-owner %) %) (:members team)))
-        support-email       "support@ostrae.ai"
+        support-email       "support@taskclan.com"
         go-to-subscription  (dm/str cfg/public-uri "?screen=settings-subscription")]
 
     (if (contains? cfg/flags :subscriptions)
@@ -66,7 +66,7 @@
           (tr "subscription.workspace.versions.warning.enterprise.subtext-owner" support-email support-email)
           (tr "subscription.workspace.versions.warning.subtext-owner" go-to-subscription))
         (tr "subscription.workspace.versions.warning.subtext-member" email-owner email-owner))
-      (tr "workspace.versions.warning.subtext" support-email))))
+      (tr "workspace.versions.warning.subtext" (dm/str "mailto:" support-email)))))
 
 (defn- group-snapshots
   "History entries of `data`: each pinned version, and the system

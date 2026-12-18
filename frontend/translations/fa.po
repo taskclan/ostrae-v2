@@ -9311,7 +9311,7 @@ msgstr "باز کردن منوی نسخه"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr "اگر می‌خواهید این حد را افزایش دهید، به نشانی [support@ostrae.ai](%s) برای ما بنویسید"
+msgstr "اگر می‌خواهید این حد را افزایش دهید، به نشانی [support@taskclan.com](%s) برای ما بنویسید"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"

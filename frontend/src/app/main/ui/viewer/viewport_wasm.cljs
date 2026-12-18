@@ -15,15 +15,6 @@
    [app.render-wasm.api :as wasm.api]
    [rumext.v2 :as mf]))
 
-(defn- canvas-dimensions
-  "Physical canvas pixels (CSS layout size × DPR), matching the workspace WASM path."
-  [scale size]
-  (let [css-w (js/Math.round (* scale (:base-width size)))
-        css-h (js/Math.round (* scale (:base-height size)))
-        dpr   (wasm.api/get-dpr)]
-    {:width  (js/Math.round (* css-w dpr))
-     :height (js/Math.round (* css-h dpr))}))
-
 (mf/defc wasm-hotspots-svg*
   [{:keys [vbox size class prepared prepared-all prepared-frame shape-filter]}]
   [:svg {:view-box vbox
@@ -46,7 +37,7 @@
 (mf/defc wasm-layer*
   [{:keys [canvas-ref scale size vbox
            prepared prepared-all prepared-frame class shape-filter]}]
-  (let [{:keys [width height]} (canvas-dimensions scale size)]
+  (let [{:keys [width height]} (rwv/get-canvas-dimensions scale size (wasm.api/get-dpr))]
     [:div {:style {:position "absolute"
                    :top 0
                    :left 0

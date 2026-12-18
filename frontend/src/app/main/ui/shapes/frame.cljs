@@ -15,6 +15,7 @@
    [app.main.ui.context :as muc]
    [app.main.ui.shapes.attrs :as attrs]
    [app.main.ui.shapes.custom-stroke :refer [shape-fills shape-strokes]]
+   [app.main.ui.shapes.fills :as fills]
    [app.main.ui.shapes.filters :as filters]
    [app.util.debug :as dbg]
    [app.util.object :as obj]
@@ -64,6 +65,8 @@
         children      (unchecked-get props "children")
 
         render-id     (mf/use-ctx muc/render-id)
+        direct-fills? (and (mf/use-ctx muc/direct-image-fills)
+                           (fills/direct-fills? shape))
 
         filter-id-blur     (dm/fmt "filter-blur-%" render-id)
         filter-id-shadows  (dm/fmt "filter-shadow-%" render-id)
@@ -111,10 +114,12 @@
             ;; rendered. See main.ui.shapes.attrs/add-style-attrs.
             :fill "none"}
 
-        [:& shape-fills {:shape shape}
-         (if ^boolean path?
-           [:> :path props]
-           [:> :rect props])]
+        (if ^boolean direct-fills?
+          [:> fills/direct-fills* {:shape shape :render-id render-id}]
+          [:& shape-fills {:shape shape}
+           (if ^boolean path?
+             [:> :path props]
+             [:> :rect props])])
         children]]
 
       [:& shape-strokes {:shape shape}

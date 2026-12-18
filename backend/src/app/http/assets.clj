@@ -18,6 +18,7 @@
    [app.metrics :as mtx]
    [app.rpc.permissions :as perms]
    [app.storage :as sto]
+   [cuerdas.core :as str]
    [integrant.core :as ig]
    [yetti.response :as-alias yres]))
 
@@ -57,6 +58,29 @@
   [{:keys [query-params]}]
   (some-> query-params :share-id d/parse-uuid))
 
+;; The longest name a download can ask for: past it the name is cut.
+(def ^:private max-filename-length 200)
+
+(defn- attachment-disposition
+  "The `content-disposition` of a download, naming the file it is saved
+  as when the request asks for one with the optional `filename` query
+  param. A browser ignores the `download` attribute of a link to another
+  origin (the object store), so the name has to travel with the bytes.
+  The name is cleaned of quotes, slashes and control characters; the
+  ASCII fallback replaces anything else, and `filename*` keeps the UTF-8
+  original."
+  [{:keys [query-params]}]
+  (if-let [name (some-> (:filename query-params)
+                        (str/replace #"[\\\"/\p{Cntrl}]" "")
+                        (str/trim)
+                        (not-empty))]
+    (let [name     (subs name 0 (min (count name) max-filename-length))
+          fallback (str/replace name #"[^\x20-\x7E]" "_")]
+      (str "attachment; filename=\"" fallback "\"; filename*=UTF-8''"
+           (-> (java.net.URLEncoder/encode ^String name "UTF-8")
+               (str/replace "+" "%20"))))
+    "attachment"))
+
 (defn- get-file-media-object
   [pool id]
   (db/get* pool :file-media-object {:id id} {::db/remove-deleted false}))
@@ -84,7 +108,7 @@
                      (result-label status)]))
 
 (defn- serve-object-from-s3
-  [{:keys [::sto/storage ::signature-max-age ::cache-max-age] :as cfg} obj]
+  [{:keys [::sto/storage ::signature-max-age ::cache-max-age] :as cfg} obj disposition]
   (let [sig-max-age (or signature-max-age default-signature-max-age)
         cch-max-age (or cache-max-age default-cache-max-age)
         bucket  (-> obj meta :bucket)
@@ -96,18 +120,18 @@
         {:keys [host port] :as url} (sto/get-object-url storage obj
                                                         (cond-> {:max-age sig-max-age}
                                                           (not public?)
-                                                          (assoc :content-disposition "attachment")))
+                                                          (assoc :content-disposition disposition)))
         headers (cond-> {"location" (str url)
                          "x-host"   (cond-> host port (str ":" port))
                          "x-mtype"  (-> obj meta :content-type)
                          "cache-control" (str "max-age=" (ct/seconds cch-max-age))}
                   (not public?)
-                  (assoc "content-disposition" "attachment"))]
+                  (assoc "content-disposition" disposition))]
     {::yres/status  307
      ::yres/headers headers}))
 
 (defn- serve-object-from-fs
-  [{:keys [::path ::cache-max-age]} obj]
+  [{:keys [::path ::cache-max-age]} obj disposition]
   (let [cch-max-age (or cache-max-age default-cache-max-age)
         purl    (u/join (u/uri path)
                         (sto/object->relative-path obj))
@@ -117,20 +141,23 @@
                          "content-type" (:content-type mdata)
                          "cache-control" (str "max-age=" (ct/seconds cch-max-age))}
                   (not (public-bucket? bucket))
-                  (assoc "content-disposition" "attachment"))]
+                  (assoc "content-disposition" disposition))]
     {::yres/status 204
      ::yres/headers headers}))
 
 (defn- serve-object
   "Helper function that returns the appropriate response depending on
-  the storage object backend type."
-  [cfg {:keys [backend] :as obj}]
-  (case backend
-    (:s3 :assets-s3) (serve-object-from-s3 cfg obj)
-    (:fs :assets-fs) (serve-object-from-fs cfg obj)
-    (ex/raise :type :internal
-              :hint "unknown storage backend"
-              :backend backend)))
+  the storage object backend type. `disposition` is the
+  `content-disposition` of a download from a private bucket."
+  ([cfg obj]
+   (serve-object cfg obj "attachment"))
+  ([cfg {:keys [backend] :as obj} disposition]
+   (case backend
+     (:s3 :assets-s3) (serve-object-from-s3 cfg obj disposition)
+     (:fs :assets-fs) (serve-object-from-fs cfg obj disposition)
+     (ex/raise :type :internal
+               :hint "unknown storage backend"
+               :backend backend))))
 
 (defn- requires-auth?
   "Check if the storage object requires authentication based on its bucket."
@@ -170,14 +197,16 @@
 (defn- serve-object-measured
   "Serve `obj`, recording one asset metric per outcome. A failure is
   counted and then rethrown: never swallowed, never counted twice."
-  [cfg route obj]
-  (try
-    (let [response (serve-object cfg obj)]
-      (emit-asset! cfg route obj (::yres/status response))
-      response)
-    (catch Throwable cause
-      (emit-asset! cfg route obj 500)
-      (throw cause))))
+  ([cfg route obj]
+   (serve-object-measured cfg route obj "attachment"))
+  ([cfg route obj disposition]
+   (try
+     (let [response (serve-object cfg obj disposition)]
+       (emit-asset! cfg route obj (::yres/status response))
+       response)
+     (catch Throwable cause
+       (emit-asset! cfg route obj 500)
+       (throw cause)))))
 
 (defn objects-handler
   "Handler that serves storage objects by id.
@@ -210,7 +239,7 @@
         {::yres/status 404})
 
       :else
-      (serve-object-measured cfg "by-id" obj))))
+      (serve-object-measured cfg "by-id" obj (attachment-disposition request)))))
 
 (defn- generic-handler
   "A generic handler helper/common code for file-media based handlers."

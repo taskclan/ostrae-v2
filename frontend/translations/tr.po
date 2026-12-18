@@ -9487,7 +9487,7 @@ msgstr "Sürüm menüsünü aç"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr "Bu sınırı artırmak isterseniz, bize [support@ostrae.ai](%s) adresinden yazın"
+msgstr "Bu sınırı artırmak isterseniz, bize [support@taskclan.com](%s) adresinden yazın"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"

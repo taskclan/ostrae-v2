@@ -6991,7 +6991,7 @@ msgstr "Deschide meniul de versiuni"
 #: src/app/main/ui/workspace/sidebar/versions.cljs:65
 #, markdown
 msgid "workspace.versions.warning.subtext"
-msgstr "Dacă dorești să crești această limită, scrie-ne la [support@ostrae.ai](%s)"
+msgstr "Dacă dorești să crești această limită, scrie-ne la [support@taskclan.com](%s)"
 
 #: src/app/main/ui/workspace/sidebar/versions.cljs:462
 msgid "workspace.versions.warning.text"
