@@ -36,7 +36,9 @@ jobs:
   test:
     name: "GPU Worker Unit Tests"
     if: ${{ !github.event.pull_request.draft }}
-    runs-on: ubuntu-latest
+    # Same Ubuntu as the worker image. The pinned onnxruntime has no build for
+    # the Python on newer ones.
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
 
