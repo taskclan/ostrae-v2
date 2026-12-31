@@ -44,14 +44,15 @@
 (defn stop-on
   "Helper function to be used with async version of run-store.
 
-  Will stop the execution after event with `event-type` has completed."
-  [event-type]
+  Will stop the execution after event with `event-type` has completed, or
+  after `timeout` milliseconds without it."
+  [event-type & {:keys [timeout] :or {timeout 200}}]
   (fn [stream]
     (->> stream
          #_(rx/tap #(prn (ptk/type %)))
          (rx/filter #(ptk/type? event-type %))
          ;; Safeguard timeout
-         (rx/timeout 200 (rx/of :the/end)))))
+         (rx/timeout timeout (rx/of :the/end)))))
 
 (def stop-on-send-update-indices
   "Stops on `send-update-indices` function being called, which should be the last function of an event chain."

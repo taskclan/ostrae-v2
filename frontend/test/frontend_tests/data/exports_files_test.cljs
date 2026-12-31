@@ -124,7 +124,7 @@
            (await done)
 
            (t/is (= {:file-id  (:id target)
-                     :uri      "http://assets/export"
+                     :uri      "http://assets/export?filename=My+file.ostrae"
                      :filename "My file"
                      :size     120}
                     (last @seen)))))))))
@@ -165,7 +165,7 @@
 
          (t/testing "the failure does not touch the file that worked"
            (t/is (= {:file-id  (:id one)
-                     :uri      "http://assets/first"
+                     :uri      "http://assets/first?filename=First.ostrae"
                      :filename "First"
                      :size     nil}
                     (first (filter #(and (= (:id one) (:file-id %))
