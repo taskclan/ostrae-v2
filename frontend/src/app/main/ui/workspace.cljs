@@ -20,6 +20,7 @@
    [app.main.router :as-alias rt]
    [app.main.store :as st]
    [app.main.ui.context :as ctx]
+   [app.main.ui.dashboard.first-steps :refer [first-steps*]]
    [app.main.ui.ds.product.loader :refer [loader*]]
    [app.main.ui.hooks :as hooks]
    [app.main.ui.hooks.resize :refer [use-resize-observer]]
@@ -138,7 +139,10 @@
                      :scroll-store scroll-store
                      :selected selected
                      :section options-mode
-                     :drawing-tool (get drawing :tool)}])]))
+                     :drawing-tool (get drawing :tool)}])
+
+     (when-not hide-ui?
+       [:> first-steps* {:place "editor"}])]))
 
 (mf/defc workspace-loader*
   {::mf/private true}

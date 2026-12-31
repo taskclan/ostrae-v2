@@ -190,6 +190,7 @@
      [:aside {:ref parent-ref
               :id "left-sidebar-aside"
               :data-testid "left-sidebar"
+              :data-onboarding "editor-left"
               :data-width (str width)
               :class aside-class
               :on-context-menu dom/prevent-default-context-menu
@@ -370,6 +371,7 @@
 
         :id "right-sidebar-aside"
         :data-testid "right-sidebar"
+        :data-onboarding "editor-right"
         :data-size (str width)
         :on-context-menu dom/prevent-default-context-menu
         :style {:--right-sidebar-width (cond

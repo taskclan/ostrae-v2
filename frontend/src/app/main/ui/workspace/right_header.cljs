@@ -216,7 +216,8 @@
         :on-zoom-fit on-zoom-fit
         :on-zoom-selected on-zoom-selected}]]
 
-     [:div {:class (stl/css :comments-section)}
+     [:div {:data-onboarding "editor-comments"
+            :class (stl/css :comments-section)}
       [:> icon-button* {:variant "action"
                         :class (stl/css :comments-btn)
                         :tooltip-placement "bottom-left"
@@ -229,7 +230,8 @@
          [:div {:class (stl/css :unread)}])]]
 
      (when-not ^boolean read-only?
-       [:div {:class (stl/css :history-section)}
+       [:div {:data-onboarding "editor-history"
+              :class (stl/css :history-section)}
         [:> icon-button* {:variant "action"
                           :tooltip-placement "bottom-left"
                           :aria-pressed (contains? layout :document-history)
@@ -242,11 +244,13 @@
                          :tooltip-placement "bottom-left"
                          :aria-label (tr "workspace.header.share")
                          :icon i/share
+                         :data-onboarding "editor-share"
                          :on-click open-share-dialog}])
 
      [:> icon-button* {:variant "action"
                        :tooltip-placement "bottom-left"
                        :aria-label (tr "workspace.header.viewer" (get-tt :open-viewer))
                        :icon i/play
+                       :data-onboarding "editor-view"
                        :on-click nav-to-viewer}]]))
 
