@@ -682,6 +682,7 @@ export async function copyAssets() {
   log.info("init: copy assets");
 
   await syncDirs("resources/images/", "resources/public/images/");
+  await syncDirs("resources/onboarding/", "resources/public/js/onboarding/");
   // The font preview sprite is generated into public/fonts/ (not committed), so
   // exclude it from --delete to keep it across builds (see compileFontsPreviewSprite).
   await syncDirs("resources/fonts/", "resources/public/fonts/", [

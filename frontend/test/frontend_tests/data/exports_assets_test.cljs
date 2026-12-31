@@ -9,6 +9,7 @@
    [app.common.uuid :as uuid]
    [app.main.data.exports.assets :as de]
    [app.main.data.exports.wasm :as wasm.exports]
+   [app.main.data.first-steps :as dfs]
    [app.main.data.persistence :as dwp]
    [app.main.errors :as errors]
    [app.main.repo :as repo]
@@ -73,7 +74,8 @@
                                                        :mtype "image/png"
                                                        :uri "blob:export"})))
                         dwp/force-persist-files-and-wait (mock/stub (fn [_ _] (rx/of ::force-persisted)))
-                        dom/trigger-download-uri (mock/stub (fn [& _] nil))}
+                        dom/trigger-download-uri (mock/stub (fn [& _] nil))
+                        dfs/enabled? (mock/stub (fn [] false))}
         (fn [done']
           (let [completed (fn [_state]
                             (t/is (= (export-with-name (str (:object-id export)))
