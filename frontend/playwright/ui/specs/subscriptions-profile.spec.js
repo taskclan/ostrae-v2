@@ -9,104 +9,82 @@ test.beforeEach(async ({ page }) => {
     ["enable-subscriptions", "disable-onboarding"],
     { penpotIsSaas: true },
   );
+
+  await SubscriptionProfilePage.mockRPC(
+    page,
+    "get-profile",
+    "logged-in-user/get-profile-logged-in.json",
+  );
 });
 
 test.describe("Subscriptions: profile", () => {
-  test("When subscription is professional there is no manage subscription link", async ({
+  test("On the free plan there is no billing to manage, and plans to upgrade to", async ({
     page,
   }) => {
     await SubscriptionProfilePage.mockRPC(
       page,
-      "get-profile",
-      "logged-in-user/get-profile-logged-in.json",
+      "get-plans",
+      "subscription/get-plans-free.json",
     );
 
     const subscriptionProfilePage = new SubscriptionProfilePage(page);
-
     await subscriptionProfilePage.goToSubscriptions();
 
+    const current = page.getByTestId("plan-free");
+    await expect(current.getByText("Current plan")).toBeVisible();
+    await expect(current.getByText("$0")).toBeVisible();
     await expect(
-      page.getByRole("button", { name: "Manage your subscription" }),
-    ).not.toBeVisible();
+      page.getByRole("button", { name: "Manage billing" }),
+    ).toHaveCount(0);
 
+    const pro = page.getByTestId("plan-pro");
+    await expect(pro.getByText("$20", { exact: true })).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: "Other Penpot plans", level: 3 }),
-    ).toBeVisible();
-
-    await expect(page.getByText("$7")).toBeVisible();
-
-    await expect(page.getByText("$950")).toBeVisible();
-
-    await expect(
-      page.getByRole("button", { name: "Try it free for 14 days" }).first(),
+      pro.getByRole("button", { name: "Upgrade to Pro" }),
     ).toBeVisible();
   });
 
-  test("When subscription is unlimited there is manage subscription link", async ({
+  test("On a paid plan billing can be managed, and the plan switched", async ({
     page,
   }) => {
     await SubscriptionProfilePage.mockRPC(
       page,
-      "get-profile",
-      "subscription/get-profile-unlimited-subscription.json",
+      "get-plans",
+      "subscription/get-plans-pro.json",
     );
 
     const subscriptionProfilePage = new SubscriptionProfilePage(page);
-
     await subscriptionProfilePage.goToSubscriptions();
 
+    const current = page.getByTestId("plan-pro");
+    await expect(current.getByText("Current plan")).toBeVisible();
     await expect(
-      page.getByRole("button", { name: "Manage your subscription" }),
+      current.getByRole("button", { name: "Manage billing" }),
     ).toBeVisible();
 
     await expect(
-      page.getByRole("heading", { name: "Other Penpot plans", level: 3 }),
-    ).toBeVisible();
-
-    await expect(page.getByText("$0")).toBeVisible();
-
-    await expect(page.getByText("$950")).toBeVisible();
-
-    await expect(
-      page.getByRole("button", { name: "Try it free for 14 days" }).first(),
-    ).not.toBeVisible();
-
-    await expect(
-      page.getByRole("button", { name: "Subscribe" }).first(),
+      page
+        .getByTestId("plan-free")
+        .getByRole("button", { name: "Switch to Free" }),
     ).toBeVisible();
   });
 
-  test("When subscription is enteprise there is manage subscription link", async ({
+  test("A plan that is not sold online says to contact sales", async ({
     page,
   }) => {
     await SubscriptionProfilePage.mockRPC(
       page,
-      "get-profile",
-      "subscription/get-profile-enterprise-subscription.json",
+      "get-plans",
+      "subscription/get-plans-pro.json",
     );
 
     const subscriptionProfilePage = new SubscriptionProfilePage(page);
-
     await subscriptionProfilePage.goToSubscriptions();
 
+    const enterprise = page.getByTestId("plan-enterprise");
+    await expect(enterprise.getByText("Custom")).toBeVisible();
     await expect(
-      page.getByRole("button", { name: "Manage your subscription" }),
-    ).toBeVisible();
-
-    await expect(
-      page.getByRole("heading", { name: "Other Penpot plans", level: 3 }),
-    ).toBeVisible();
-
-    await expect(page.getByText("$0")).toBeVisible();
-
-    await expect(page.getByText("$7")).toBeVisible();
-
-    await expect(
-      page.getByRole("button", { name: "Try it free for 14 days" }).first(),
-    ).not.toBeVisible();
-
-    await expect(
-      page.getByRole("button", { name: "Subscribe" }).first(),
+      enterprise.getByRole("button", { name: "Contact sales" }),
     ).toBeVisible();
   });
 });

@@ -328,10 +328,6 @@ export class DashboardPage extends BaseWebSocketPage {
   async openProfileMenu() {
     await this.userAccount.click();
   }
-
-  async clickProfileMenuItem(menuSection) {
-    await this.sidebarMenu.getByText(menuSection).click();
-  }
 }
 
 export default DashboardPage;
