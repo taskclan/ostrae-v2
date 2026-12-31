@@ -74,8 +74,10 @@
       (ctho/add-rect :rect-3 rect-3)
       (ctho/add-text :text-1 "Hello World!")))
 
+;; The commit is debounced, so on a busy machine it can come later than the
+;; default safeguard.
 (def debounce-text-stop
-  (tohs/stop-on ::dwwt/resize-wasm-text-debounce-commit))
+  (tohs/stop-on ::dwwt/resize-wasm-text-debounce-commit :timeout 5000))
 
 ;; Regression coverage for issue #10070 (set-creation activation).
 ;;

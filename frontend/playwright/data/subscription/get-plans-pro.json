@@ -1,0 +1,40 @@
+{
+  "~:personal": {
+    "~:workspace-id": null,
+    "~:plan": "pro"
+  },
+  "~:plans": [
+    {
+      "~:id": "free",
+      "~:name": "Free",
+      "~:monthly-usd": 0,
+      "~:included-usd": 0,
+      "~:blurb": "The Free plan.",
+      "~:max-members": 2,
+      "~:monthly-spend-usd": 5,
+      "~:self-serve": true
+    },
+    {
+      "~:id": "pro",
+      "~:name": "Pro",
+      "~:monthly-usd": 20,
+      "~:included-usd": 20,
+      "~:blurb": "The Pro plan.",
+      "~:max-members": 5,
+      "~:monthly-spend-usd": 100,
+      "~:self-serve": true
+    },
+    {
+      "~:id": "enterprise",
+      "~:name": "Enterprise",
+      "~:monthly-usd": null,
+      "~:included-usd": 0,
+      "~:blurb": "The Enterprise plan.",
+      "~:max-members": null,
+      "~:monthly-spend-usd": null,
+      "~:self-serve": false
+    }
+  ],
+  "~:organizations": [],
+  "~:business-center-billing-url": "https://business.example.com/#billing"
+}

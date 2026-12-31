@@ -83,6 +83,7 @@ $tc-warn: #9a6500;
 $tc-warn-soft: #fdf1d8;
 $tc-info: #2a78d6;
 $tc-info-soft: #e3eefb;
+
 // Dark
 $tc-dark-bg: #0f0e12;
 $tc-dark-surface: #18161c;
@@ -171,6 +172,7 @@ $tc-dark-info-soft: #13233a;
   --color-background-success: #{$tc-dark-up-soft};
   --color-accent-warning: #{$tc-dark-warn};
   --color-background-warning: #{$tc-dark-warn-soft};
+
   // Destructive buttons put light text on this, so it keeps the deeper red; text and icons use foreground-error.
   --color-accent-error: #{$tc-down};
   --color-background-error: #{$tc-dark-down-soft};

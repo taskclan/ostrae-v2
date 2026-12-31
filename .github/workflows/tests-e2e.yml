@@ -66,6 +66,8 @@ on:
       - '.github/workflows/tests-e2e.yml'
 
     types:
+      - opened
+      - reopened
       - labeled
       - synchronize
       - ready_for_review
@@ -74,6 +76,7 @@ on:
     branches:
       - develop
       - staging
+      - main
 
     paths:
       - 'frontend/**'
@@ -95,20 +98,19 @@ jobs:
     if: >-
       ${{
         !github.event.pull_request.draft &&
-        (github.event_name == 'push' ||
-         github.event_name == 'workflow_dispatch' ||
+        (github.event_name != 'pull_request' ||
+         github.event.pull_request.head.repo.full_name == github.repository ||
          contains(github.event.pull_request.labels.*.name, 'ci:run')) &&
-        (github.event.action != 'labeled' || github.event.label.name == 'ci:run')
+        (github.event.action != 'labeled' ||
+         (github.event.label.name == 'ci:run' &&
+          github.event.pull_request.head.repo.full_name != github.repository))
       }}
     name: "Build Integration Bundle"
-    runs-on: penpot-extended-runner
+    runs-on: ubuntu-latest
     timeout-minutes: 30
 
     container:
       image: penpotapp/devenv:latest
-      volumes:
-        - /var/cache/github-runner/m2:/root/.m2
-        - /var/cache/github-runner/gitlib:/root/.gitlibs
 
     outputs:
       bundle_key: ${{ steps.vars.outputs.bundle_key }}
@@ -154,13 +156,15 @@ jobs:
     if: >-
       ${{
         !github.event.pull_request.draft &&
-        (github.event_name == 'push' ||
-         github.event_name == 'workflow_dispatch' ||
+        (github.event_name != 'pull_request' ||
+         github.event.pull_request.head.repo.full_name == github.repository ||
          contains(github.event.pull_request.labels.*.name, 'ci:run')) &&
-        (github.event.action != 'labeled' || github.event.label.name == 'ci:run')
+        (github.event.action != 'labeled' ||
+         (github.event.label.name == 'ci:run' &&
+          github.event.pull_request.head.repo.full_name != github.repository))
       }}
     name: "Integration Tests (${{ matrix.shard }})"
-    runs-on: penpot-extended-runner
+    runs-on: ubuntu-latest
     timeout-minutes: 40
 
     needs: build-bundle
@@ -172,10 +176,6 @@ jobs:
 
     container:
       image: penpotapp/devenv:latest
-      volumes:
-        - /var/cache/github-runner/m2:/root/.m2
-        - /var/cache/github-runner/gitlib:/root/.gitlibs
-        - /var/cache/github-runner/ms-playwright:/ms-playwright
       env:
         PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
 
@@ -241,16 +241,13 @@ jobs:
   composable-test-suite:
     if: ${{ github.event_name != 'workflow_dispatch' && !github.event.pull_request.draft }}
     name: "Run composable test suite (mocked backend)"
-    runs-on: penpot-extended-runner
+    runs-on: ubuntu-latest
     timeout-minutes: 30
 
     needs: build-bundle
 
     container:
       image: penpotapp/devenv:latest
-      volumes:
-        - /var/cache/github-runner/m2:/root/.m2
-        - /var/cache/github-runner/gitlib:/root/.gitlibs
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -281,16 +278,13 @@ jobs:
   api-test-suite-mocked:
     if: ${{ github.event_name != 'workflow_dispatch' && !github.event.pull_request.draft }}
     name: "Run Plugin API Test Suite (mocked)"
-    runs-on: penpot-extended-runner
+    runs-on: ubuntu-latest
     timeout-minutes: 30
 
     needs: build-bundle
 
     container:
       image: penpotapp/devenv:latest
-      volumes:
-        - /var/cache/github-runner/m2:/root/.m2
-        - /var/cache/github-runner/gitlib:/root/.gitlibs
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -328,16 +322,13 @@ jobs:
   merge-reports:
     if: ${{ !cancelled() && !github.event.pull_request.draft && needs.test-integration.result != 'skipped' }}
     name: "Merge Integration Reports"
-    runs-on: penpot-extended-runner
+    runs-on: ubuntu-latest
     timeout-minutes: 15
 
     needs: test-integration
 
     container:
       image: penpotapp/devenv:latest
-      volumes:
-        - /var/cache/github-runner/m2:/root/.m2
-        - /var/cache/github-runner/gitlib:/root/.gitlibs
 
     steps:
       - name: Checkout Repository
