@@ -429,6 +429,7 @@
           'app.rpc.commands.audit
           'app.rpc.commands.auth
           'app.rpc.commands.feedback
+          'app.rpc.commands.first-steps
           'app.rpc.commands.fonts
           'app.rpc.commands.templates
           'app.rpc.commands.binfile

@@ -10,6 +10,7 @@
    [app.common.time :as ct]
    [app.common.uuid :as uuid]
    [app.main.data.event :as ev]
+   [app.main.data.first-steps :as dfs]
    [app.main.data.helpers :as dsh]
    [app.main.data.modal :as modal]
    [app.main.data.notifications :as ntf]
@@ -273,7 +274,8 @@
     ptk/WatchEvent
     (watch [_ _ _]
       (when (= status "ended")
-        (dom/trigger-download-uri filename mtype resource-uri)))))
+        (dom/trigger-download-uri filename mtype resource-uri)
+        (rx/of (dfs/design-exported))))))
 
 (def ^:private local-export-job-id*
   "Job id of the in-flight worker multi-export, if any."
@@ -390,9 +392,10 @@
                                           (tr "workspace.export.unsaved-changes")))
 
              (->> (rp/cmd! :export params)
-                  (rx/map (fn [{:keys [filename mtype uri]}]
-                            (dom/trigger-download-uri filename mtype uri)
-                            (clear-export-state uuid/zero)))
+                  (rx/mapcat (fn [{:keys [filename mtype uri]}]
+                               (dom/trigger-download-uri filename mtype uri)
+                               (rx/of (clear-export-state uuid/zero)
+                                      (dfs/design-exported))))
                   (rx/catch (fn [cause]
                               (rx/of (clear-export-state uuid/zero)
                                      (export-failed cause))))))))))))

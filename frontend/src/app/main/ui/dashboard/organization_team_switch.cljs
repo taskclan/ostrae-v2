@@ -623,7 +623,8 @@
         on-organization-leave-requested
         (mf/use-fn #(do (reset! context-menu* nil) (reset! show-menu* false)))]
 
-    [:div {:class (stl/css :organization-team-switch)}
+    [:div {:data-onboarding "team"
+           :class (stl/css :organization-team-switch)}
      [:div {:class (stl/css :switch-button-row)}
       [:button {:class (stl/css-case :current-selection true
                                      :no-options-button (not show-team-options-button?))

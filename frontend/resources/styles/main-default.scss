@@ -30,3 +30,16 @@
 // TODO: remove this stylesheet once the new text editor is in place
 //       https: //tree.taiga.io/project/penpot/us/8165
 @forward "main/partials/texts";
+
+// The shared onboarding checklist takes this app's colours, in both themes.
+.light,
+.default {
+  --tc-onboarding-surface: var(--color-background-tertiary);
+  --tc-onboarding-ink: var(--color-foreground-primary);
+  --tc-onboarding-muted: var(--color-foreground-secondary);
+  --tc-onboarding-line: var(--color-background-quaternary);
+  --tc-onboarding-control: var(--color-foreground-secondary);
+  --tc-onboarding-track: var(--color-background-quaternary);
+  --tc-onboarding-brand: var(--color-accent-primary);
+  --tc-onboarding-brand-ink: var(--color-background-primary);
+}

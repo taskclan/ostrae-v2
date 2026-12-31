@@ -207,7 +207,8 @@
            (when (kbd/enter? event)
              (on-clear-click event))))]
 
-    [:form {:class (stl/css :sidebar-search)}
+    [:form {:data-onboarding "search"
+            :class (stl/css :sidebar-search)}
      [:input {:class (stl/css :input-text)
               :key "images-search-box"
               :id "search-input"
@@ -339,7 +340,8 @@
 
        [:div {:class (stl/css :sidebar-content-section)}
         [:ul {:class (stl/css :sidebar-nav)}
-         [:li {:class (stl/css-case :recent-projects true
+         [:li {:data-onboarding "projects"
+               :class (stl/css-case :recent-projects true
                                     :sidebar-nav-item true
                                     :current projects?)}
           [:> link* {:action go-projects
@@ -347,7 +349,8 @@
                      :keyboard-action go-projects-with-key}
            [:span {:class (stl/css :element-title)} (tr "labels.projects")]]]
 
-         [:li {:class (stl/css-case :current drafts?
+         [:li {:data-onboarding "drafts"
+               :class (stl/css-case :current drafts?
                                     :sidebar-nav-item true)}
           [:> link* {:action go-drafts
                      :class (stl/css :sidebar-link)
@@ -358,14 +361,16 @@
         [:div {:class (stl/css :sidebar-section-title)}
          (tr "labels.sources")]
         [:ul {:class (stl/css :sidebar-nav)}
-         [:li {:class (stl/css-case :sidebar-nav-item true
+         [:li {:data-onboarding "fonts"
+               :class (stl/css-case :sidebar-nav-item true
                                     :current fonts?)}
           [:> link* {:action go-fonts
                      :class (stl/css :sidebar-link)
                      :keyboard-action go-fonts-with-key
                      :data-testid "fonts"}
            [:span {:class (stl/css :element-title)} (tr "labels.fonts")]]]
-         [:li {:class (stl/css-case :current libs?
+         [:li {:data-onboarding "libraries"
+               :class (stl/css-case :current libs?
                                     :sidebar-nav-item true)}
           [:> link* {:action go-libs
                      :data-testid "libs-link-sidebar"
@@ -470,7 +475,8 @@
          :on-show-comments handle-show-comments
          :on-hide-comments handle-hide-comments}])
 
-     [:div {:class (stl/css :profile-section)}
+     [:div {:data-onboarding "account"
+            :class (stl/css :profile-section)}
       [:button {:class (stl/css :profile)
                 :tab-index "0"
                 :on-click handle-click

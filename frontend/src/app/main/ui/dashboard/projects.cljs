@@ -21,6 +21,7 @@
    [app.main.store :as st]
    [app.main.ui.components.mcp-menu :refer [dashboard-mcp-menu*]]
    [app.main.ui.dashboard.deleted :as deleted]
+   [app.main.ui.dashboard.first-steps :refer [first-steps*]]
    [app.main.ui.dashboard.grid :refer [line-grid*]]
    [app.main.ui.dashboard.import :as udi]
    [app.main.ui.dashboard.inline-edition :refer [inline-edition]]
@@ -406,6 +407,7 @@
                     :default-team? default-team?}]
        [:div {:class (stl/css :projects-container)}
         [:*
+         [:> first-steps*]
          (when (and show-team-hero?
                     can-invite
                     (not default-team?))

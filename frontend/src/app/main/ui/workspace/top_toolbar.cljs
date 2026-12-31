@@ -359,6 +359,7 @@
 
     (when-not ^boolean read-only?
       [:div {:role "toolbar"
+             :data-onboarding "editor-tools"
              :aria-label (tr "workspace.toolbar.label")
              :tab-index "0"
              :class (stl/css-case :toolbar true
